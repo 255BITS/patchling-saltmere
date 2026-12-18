@@ -97,7 +97,7 @@ def copy_public_site(out):
     (out / "saltmere.js").write_text(static_loader(demo, target="demo"), encoding="utf-8")
     types = {
         "captions": (".vtt",), "fonts": (".woff2", ".txt"),
-        "images": (".webp", ".jpg"), "vendor/patchling": (".js",),
+        "images": (".webp", ".jpg", ".svg"), "vendor/patchling": (".js",),
     }
     for directory, suffixes in types.items():
         dest = out / directory
@@ -105,6 +105,11 @@ def copy_public_site(out):
         for src in sorted((WEB / directory).iterdir()):
             if not src.name.startswith(".") and (src.suffix in suffixes or src.name == "LICENSE"):
                 shutil.copyfile(src, dest / src.name)
+    (out / "scenes").mkdir()
+    for officer in ("bram", "linn", "odo", "maud"):
+        for codec in ("mp4", "webm"):
+            name = f"{officer}.{codec}"
+            shutil.copyfile(WEB / "scenes" / name, out / "scenes" / name)
     (out / ".nojekyll").touch()
     (out / "replay/before").mkdir(parents=True)
     for name in SOURCES:

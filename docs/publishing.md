@@ -17,6 +17,8 @@ Use an empty output directory each time. Visit **http://127.0.0.1:8000/**. Hosti
 
 The [exporter](../tools/build.py) reads a fixed list of game images and films from the archive, verifies [SHA-256 digests](../edition/media.json) and sources all executable files from the checkout. It extracts the network study template as text from `bootstrap.sh` and brings in the same rendering primitives as the preview server. It installs a small, numerical survey and rewrites local preview links for static hosting. Nothing requires the studio’s work directories.
 
+The checkout also supplies the [cover art, portraits and flow diagram](../web/images/) and [four silent battle clips](../web/scenes/) for the redesigned landing page. The clips are cropped excerpts of Bell Bridge from the gameplay recording. They ship in both MP4 and WebM. The commander buttons preview the promotion paths in [the game](../edition/roster.odin) without accessing the player's save. The fixed release archives retain the original cover.
+
 ## Optional smaller delivery images
 
 The edition ZIP uses the full PNG set. The public Pages deployment uses WebP for 55 sprites and landscapes and keeps `realm.png` for the game shell. The asset pipeline checks the exact alpha plane and image dimensions. RGB compression is lossy. The Wasm and weights are unchanged. To make a second build, use Node 24 and the PNGs from the first build.
@@ -38,7 +40,7 @@ python3 tools/build.py --media dist --webp art-webp --webm downloads/webm --out 
 
 ## Test the build
 
-After `./bootstrap.sh --setup-only`, start the static server above. In another shell run the smoke test. The test uses fresh Chrome contexts at 1366 × 768 and 390 × 844. It plays each recording, loads the captions, checks the patch results and exercises the game and network comparisons without a provider call.
+After `./bootstrap.sh --setup-only`, start the static server above. In another shell run the smoke test. The test uses fresh Chrome contexts at 1366 × 768 and 390 × 844. It switches commanders and classes, plays the recordings, loads the captions, checks the patch results and exercises the game and network comparisons without a provider call.
 
 ```bash
 .isekai/venv/bin/python -I tools/smoke.py http://127.0.0.1:8000/

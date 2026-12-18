@@ -86,9 +86,9 @@ cinema.addEventListener('close', () => {
 // Both takes are in one movie, stacked vertically. Selecting a take never
 // changes the clock. The poster shows the same two frames before decoding.
 const seek = $('seek');
-const useWebM = document.documentElement.hasAttribute('data-webm') &&
-  !player.canPlayType('video/mp4; codecs="avc1.640028"') &&
+const preferWebM = !player.canPlayType('video/mp4; codecs="avc1.640028"') &&
   player.canPlayType('video/webm; codecs="vp9"');
+const useWebM = preferWebM && document.documentElement.hasAttribute('data-webm');
 const movieURL = url => useWebM ? url.replace(/\.mp4$/, '.webm') : url;
 if (useWebM) pair.src = movieURL(pair.src);
 const icon = id => '<svg aria-hidden="true"><use href="#icon-' + id + '"/></svg>';
@@ -236,3 +236,127 @@ $('copy').onclick = async () => {
   $('copy').textContent = message;
   setTimeout(() => { $('copy').innerHTML = icon('copy') + 'Copy'; }, 1800);
 };
+
+// The public preview follows edition/roster.odin and choices.odin. It never
+// loads the game or writes its save. Each clip is from the released run.
+const roster = {
+  bram: {
+    name: 'Bram',
+    move: 'Shield Leap',
+    ability: 'Bram throws himself between a nearby ally and a killing blow. Give him the Gull Pin and he can reach one hex farther.',
+    shot: 'Bram intercepts Vey’s arrow for Linn, then charges Holt.',
+    choices: [
+      ['Knight', 'Ride across dry ground to protect an ally two hexes away.', 'Griffin Rider or Lancer'],
+      ['Sentinel', 'Stand your ground and block twice on the same flank.', 'Paladin or Siege Guard'],
+    ],
+  },
+  linn: {
+    name: 'Linn',
+    move: 'Fire Arrow',
+    ability: 'Linn can set fire to the reeds her enemies hide in. Spend two gold on the Oil Flask and those shots deal two extra damage.',
+    shot: 'Linn draws her bow and fires across the bridge at Vey.',
+    choices: [
+      ['Scout', 'Shoot, then step out of danger next turn if the way is clear.', 'Falconer or Horse Archer'],
+      ['Sniper', 'Hold still to hit a target four hexes away for five damage.', 'Siege Archer or Wind Archer'],
+    ],
+  },
+  odo: {
+    name: 'Odo',
+    move: 'Fireball',
+    ability: 'Odo can burn through cover from three hexes away. Give him the Silk Fan and the blast catches a second soldier.',
+    shot: 'Holt steps into the path of Odo’s fireball.',
+    choices: [
+      ['Fire Mage', 'Leave a wall of fire that can burn the enemy for two more waves.', 'Dragon Rider or Sun Priest'],
+      ['Frost Mage', 'Trade fire for ice. Freeze a path across the shoals and slow a foe.', 'Ice Knight or Storm Caller'],
+    ],
+  },
+  maud: {
+    name: 'Maud',
+    move: 'Mend',
+    ability: 'Maud heals allies within two hexes. A Hymnal lets her reach another wounded ally each time the companies clash.',
+    shot: 'Vey targets Maud. Bram gets there in time to take the hit.',
+    choices: [
+      ['Priestess', 'Heal an ally and give them two points of guard for the wave.', 'Abbess or Angel'],
+      ['Bard', 'Trade the extra guard for a step of movement next turn.', 'War Drummer or Swan Rider'],
+    ],
+  },
+};
+
+const officers = [...document.querySelectorAll('[data-captain]')];
+const paths = [...$('paths').querySelectorAll('button')];
+const clash = $('clash');
+const watch = $('watchScene');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let captain = 'bram';
+
+function showPath(index) {
+  const options = roster[captain].choices;
+  paths.forEach((button, i) => {
+    button.setAttribute('aria-pressed', String(i === index));
+    button.textContent = options[i][0];
+  });
+  $('perk').textContent = options[index][1];
+  $('later').textContent = 'Next · ' + options[index][2];
+}
+function clipState() {
+  const paused = clash.paused || clash.ended;
+  watch.innerHTML = icon(!paused ? 'pause' : clash.ended ? 'reset' : 'play');
+  watch.setAttribute('aria-label', !paused ? 'Pause battle clip' :
+    clash.ended ? 'Replay battle clip' : 'Play battle clip');
+}
+function showScene() {
+  if (cinema.open || document.hidden) return;
+  // The short scenes always ship in both formats, even in the MP4-only film export.
+  if (!clash.hasAttribute('src')) clash.src = 'scenes/' + captain + (preferWebM ? '.webm' : '.mp4');
+  if (clash.ended) clash.currentTime = 0;
+  startClip(clash).catch(clipState);
+}
+function selectCaptain(button) {
+  stopClip(clash);
+  captain = button.dataset.captain;
+  const profile = roster[captain];
+  for (const tab of officers) tab.setAttribute('aria-pressed', String(tab === button));
+  $('clashName').textContent = profile.name + '’s signature move';
+  $('clashTitle').textContent = profile.move;
+  $('clashInfo').textContent = profile.ability;
+  $('sceneNote').textContent = profile.shot;
+  clash.setAttribute('aria-label', profile.name + ' in battle');
+  showPath(0);
+  clash.poster = 'images/clash-' + captain + '.webp';
+  clash.removeAttribute('src');
+  clash.load();
+  clipState();
+  if (!reduced.matches && !navigator.connection?.saveData) showScene();
+}
+paths.forEach((button, index) => button.onclick = () => showPath(index));
+officers.forEach(button => button.onclick = () => selectCaptain(button));
+for (const event of ['play', 'pause', 'ended', 'emptied']) clash.addEventListener(event, clipState);
+watch.onclick = () => clash.paused ? showScene() : stopClip(clash);
+let introduced = false;
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return stopClip(clash);
+  if (!introduced && entry.intersectionRatio > .45) {
+    introduced = true;
+    if (!reduced.matches && !navigator.connection?.saveData && !clash.hasAttribute('src')) showScene();
+  }
+}, {threshold:[0, .5]}).observe(clash);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopClip(clash); });
+cinema.addEventListener('toggle', () => { if (cinema.open) stopClip(clash); });
+
+const nav = $('navToggle');
+function showMenu(open) {
+  nav.setAttribute('aria-expanded', String(open));
+  $('menu').classList.toggle('open', open);
+  if (open) $('menu').querySelector('a').focus({preventScroll:true});
+}
+nav.onclick = () => showMenu(nav.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', event => { if (!nav.contains(event.target)) showMenu(false); });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.getAttribute('aria-expanded') === 'true') {
+    showMenu(false);
+    nav.focus();
+  }
+});
+document.addEventListener('focusin', event => {
+  if (!event.target.closest('.mast')) showMenu(false);
+});

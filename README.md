@@ -1,12 +1,20 @@
 # The Bells of Saltmere
 
-[![Bram on the coast of Saltmere](web/images/share.jpg)](https://255bits.github.io/patchling-saltmere/)
+[![The Bells of Saltmere · Bram, Linn, Odo and Maud at the bridge](web/images/share.jpg)](https://255bits.github.io/patchling-saltmere/)
 
 **[Play the game](https://255bits.github.io/patchling-saltmere/play/)** · [Watch the films](https://255bits.github.io/patchling-saltmere/#films) · [Try the real patch](https://255bits.github.io/patchling-saltmere/#patch) · [Download edition 2](https://github.com/255BITS/patchling-saltmere/releases/tag/edition-2)
 
 Four commanders have four turns to hold Bell Bridge. You decide who gets the equipment, which formation to field and when to intervene. The company does the fighting. Survivors can change class. A dead officer leaves an expensive hole in the party.
 
 This repository contains **the build loop and the game it produced**. [Patchling](https://patchling.app/) turns a goal and a selection of source files into an inspectable diff. Two Bash scripts organize the passes, run the simulator, train networks, check the browser and feed the results into the next edition. There is no second coding agent. Play, films, model comparisons and the recorded patch need no credentials.
+
+## Build a game that improves with each run
+
+[Watch the example and follow the diagram](https://gptdiff.255labs.xyz/examples/saltmere/) · [Read the short scripts](mini/) · [Explore the full loop](docs/loop.md)
+
+Write two briefs. The first tells the author what stays true across games. The second tells it how to improve a single edition using the last playtest. Keep the scripts, change the goal and you can take the same game in different directions.
+
+The [four-turn practice game](mini/) runs without a key. [Bootstrap](mini/bootstrap.sh) gives you three routes and three formations. [Run](mini/run.sh) applies a practice patch to a copy. A [referee](mini/lab.py) plays every matchup and keeps changes that make more formations worth choosing. Try both endings from the same save. The [full game](edition/) uses Odin, browser tests and [40 trained networks](docs/networks.md) to tackle bigger questions.
 
 ## Try a decision
 
