@@ -22,3 +22,5 @@ networks/*
 /*.zip
 /art-webp/
 /.verification/
+/.demo/
+/.venv/

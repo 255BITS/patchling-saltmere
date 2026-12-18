@@ -84,6 +84,19 @@ def validate(page, root, phone):
     page.locator("body:not([data-cut])").wait_for()
     assert snapshot == page.evaluate("JSON.stringify(localStorage)")
     print("  Paired battle replay passed")
+    # A visible button is not necessarily ready. Click as soon as possible
+    # to cover the first load on a small screen with a cold Wasm cache.
+    for model in ("flight", "director"):
+        go()
+        go("play/networks/#" + model)
+        press("#compareArt")
+        page.wait_for_function("document.getElementById('artCheck').textContent.length > 0")
+        result = page.inner_text("#artCheck")
+        if model == "director":
+            assert "Reduced motion" in result, result
+        else:
+            assert "13 frames" in result, result
+    print("  Flight and reduced-motion director comparison passed")
 
 
 if __name__ == "__main__":

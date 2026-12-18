@@ -3550,9 +3550,12 @@ async function bestShot(){
    for(let i=0;i<a.length;i+=4)error+=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);
    if(error>best){best=error;spot=tick}
   }
-  set('artCheck',best?'The two views differ at '+seconds(spot)+'. Selected from 13 frames near first contact.':'No visible difference in these 13 samples near first contact. Try another seed.');
+  const still=picked.model.name==='director' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const advice=still?'Reduced motion is on. Both cameras stay fixed. Play the paired film below to see the director move.':
+    'No visible difference in these 13 samples near first contact. Try another seed.';
+  set('artCheck',best?'The two views differ at '+seconds(spot)+'. Selected from 13 frames near first contact.':advice);
   seek(spot)
- }finally{btn.disabled=false}
+ }finally{if(serial===v)btn.disabled=false}
 }
 
 async function illustration(){
@@ -3653,6 +3656,9 @@ async function run(opening,featured){
  stop();
  const id=++serial;
  $('decision').hidden=true;
+ // Mobile visitors can reach the comparison before the first Wasm
+ // download finishes. Do not accept a tap until both results exist.
+ $('compareArt').disabled=true;
  set('seed','Replaying both starts in this browser…');
  try{
   if(!engineReady)engineReady=loadEngine();
@@ -3667,6 +3673,7 @@ async function run(opening,featured){
   const matches=(a,b)=>a.won===b.won&&a.lost===b.lost&&a.ally===b.ally&&a.gold===b.cp&&JSON.stringify(a.party)===JSON.stringify(b.party);
   if(featured&&!(matches(result[0],opening.full)&&matches(result[1],opening.without)))throw Error('Outcome mismatch');
   pair=result;
+  $('compareArt').disabled=false;
   const {seed,mission,formation,layout:road}=opening;
   set('seed',(featured?(opening.disabled?'Trial reproduced':'Lab result reproduced'):'Browser comparison')+'  ·  Seed '+seed+'  ·  Scenario '+(mission+1)+'  ·  Formation '+(formation+1)+'  ·  '+(road?'Layout '+(road-2):'Default layout'));
   layout=bounds();
@@ -3690,6 +3697,7 @@ async function run(opening,featured){
   if(serial!==id)return;
   marks=[];makeMarks();$('jump').disabled=true;set('moment','');set('artCheck','');
   if(cut){cut.busy=false;set('cutTitle','Could not verify both endings')}
+  $('compareArt').disabled=true;
   pair=[];set('seed','Paired replay unavailable. '+e.message+'. Refresh to load matching game files.');
   for(const key of ['first','second'])$(key).getContext('2d').clearRect(0,0,880,530);
   for(const key of ['trace0','trace1','on','off','summary'])set(key,'');

@@ -94,7 +94,7 @@ def copy_public_site(out):
         shutil.copyfile(ROOT / name, out / name)
 
 
-def build(media, out, webp=None):
+def build(media, out, webp=None, webm=None):
     require(not out.exists() or not any(out.iterdir()), "Choose an empty output directory.")
     meta = read_json("edition.json")
     hashes = read_json("media.json")
@@ -146,8 +146,25 @@ def build(media, out, webp=None):
                         '<script src="bridge.js"', 1)
     (play / "index.html").write_text(page, encoding="utf-8")
     shutil.copyfile(WEB / "loading.js", play / "loading.js")
-    (play / "networks/index.html").write_text(study_page(meta), encoding="utf-8")
+    study = study_page(meta)
     copy_public_site(out)
+    if webm:
+        for stem in FILMS:
+            filename = stem + ".webm"
+            data = (webm / filename).read_bytes()
+            require(data.startswith(bytes.fromhex("1a45dfa3")) and len(data) < 60_000_000,
+                    f"Invalid WebM {filename}")
+            (out / "media" / filename).write_bytes(data)
+        home = out / "index.html"
+        home.write_text(home.read_text(encoding="utf-8").replace('<html lang="en">',
+                        '<html lang="en" data-webm>', 1), encoding="utf-8")
+        # Keep the standalone study independent of the homepage script.
+        snippet = "$('clips').querySelector('video').src=film;"
+        require(study.count(snippet) == 1, "Study video loader has changed")
+        study = study.replace(snippet, """const player=$('clips').querySelector('video');
+  const fallback=!player.canPlayType('video/mp4; codecs="avc1.640028"') && player.canPlayType('video/webm; codecs="vp9"');
+  player.src=fallback?film.slice(0,-4)+'.webm':film;""")
+    (play / "networks/index.html").write_text(study, encoding="utf-8")
     print(f"Wrote {len(allow)} verified media files, game, network explorer and patch replay to {out}")
 
 
@@ -157,5 +174,6 @@ if __name__ == "__main__":
                         help="saltmere-edition-2.zip or its unpacked root")
     parser.add_argument("--out", type=Path, default=ROOT / "dist")
     parser.add_argument("--webp", type=Path, help="optional delivery copies made by tools/webp.mjs")
+    parser.add_argument("--webm", type=Path, help="optional VP9 copies made by tools/webm.py")
     args = parser.parse_args()
-    build(args.media, args.out, args.webp)
+    build(args.media, args.out, args.webp, args.webm)

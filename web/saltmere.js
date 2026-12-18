@@ -19,7 +19,7 @@ function playFilm(link) {
   $('film-description').textContent = note;
   $('download').href = link.href;
   player.poster = 'images/' + key + '.webp';
-  player.src = link.href;
+  player.src = movieURL(link.href);
   player.setAttribute('aria-label', title);
   const track = document.createElement('track');
   track.kind = 'captions';
@@ -54,6 +54,11 @@ cinema.addEventListener('close', () => {
 // Both takes are in one movie, stacked vertically. Selecting a take never
 // changes the clock. The poster shows the same two frames before decoding.
 const seek = $('seek');
+const useWebM = document.documentElement.hasAttribute('data-webm') &&
+  !player.canPlayType('video/mp4; codecs="avc1.640028"') &&
+  player.canPlayType('video/webm; codecs="vp9"');
+const movieURL = url => useWebM ? url.replace(/\.mp4$/, '.webm') : url;
+if (useWebM) pair.src = movieURL(pair.src);
 const icon = id => '<svg aria-hidden="true"><use href="#icon-' + id + '"/></svg>';
 function take(patched) {
   pair.parentElement.classList.toggle('patched', patched);
