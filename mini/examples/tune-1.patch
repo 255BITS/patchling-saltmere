@@ -1,0 +1,12 @@
+diff --git a/game.json b/game.json
+--- a/game.json
++++ b/game.json
+@@ -7,7 +7,7 @@
+   },
+   "formations": {
+     "Shield Line": [4, 2, 2],
+-    "Fire Arrows": [3, 3, 2],
++    "Fire Arrows": [2, 4, 2],
+     "Outriders": [4, 1, 3]
+   }
+ }

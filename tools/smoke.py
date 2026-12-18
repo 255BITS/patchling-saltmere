@@ -21,6 +21,39 @@ def validate(page, root, phone):
     page.wait_for_function("!document.getElementById('apply').disabled")
     fits()
     assert page.evaluate("document.querySelectorAll('[id]').length===new Set(Array.from(document.querySelectorAll('[id]'), n=>n.id)).size")
+    snapshot = page.evaluate("JSON.stringify(localStorage)")
+    if phone:
+        press("#navToggle")
+        assert page.get_attribute("#navToggle", "aria-expanded") == "true"
+        assert page.evaluate("document.activeElement.getAttribute('href')") == "#company"
+        page.keyboard.press("Escape")
+        assert page.evaluate("document.activeElement.id") == "navToggle"
+        press("#navToggle")
+    press('#menu a[href="#company"]')
+    assert page.get_attribute("#navToggle", "aria-expanded") == "false"
+    for captain, move, first, second in (
+        ("bram", "Shield Leap", "Griffin Rider", "Siege Guard"),
+        ("linn", "Fire Arrow", "Falconer", "Wind Archer"),
+        ("odo", "Fireball", "Dragon Rider", "Storm Caller"),
+        ("maud", "Mend", "Abbess", "Swan Rider"),
+    ):
+        press(f'[data-captain="{captain}"]')
+        assert page.inner_text("#clashTitle") == move
+        assert first in page.inner_text("#later")
+        press("#paths button:last-child")
+        assert second in page.inner_text("#later")
+        assert page.locator("#clash").evaluate("v=>v.paused")  # Reduced motion.
+        press("#watchScene")
+        page.wait_for_function('document.querySelector("#clash").currentTime>0.05')
+        assert f"/scenes/{captain}." in page.locator("#clash").evaluate("v=>v.currentSrc")
+        press("#watchScene")
+        fits()
+    assert snapshot == page.evaluate("JSON.stringify(localStorage)")
+    page.locator("#how picture img").scroll_into_view_if_needed()
+    page.locator("#how picture img").evaluate("img=>img.decode()")
+    assert page.locator("#how picture img").evaluate("img=>img.currentSrc").endswith(
+        "loop-mobile.svg" if phone else "loop.svg")
+    print("  Commander clips, promotions, no-save preview and loop diagram passed")
     assert "burning_core" in page.inner_text("#sample")
     press("#apply")
     page.locator("#status.ok").wait_for()

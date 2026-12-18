@@ -1,8 +1,77 @@
 # From brief to browser
 
-[Play the result](https://255bits.github.io/patchling-saltmere/play/) · [Apply the recorded patch](https://255bits.github.io/patchling-saltmere/#patch) · [Build instructions](../README.md)
+[Play Saltmere](https://255bits.github.io/patchling-saltmere/play/) · [Watch the before and after](https://gptdiff.255labs.xyz/examples/saltmere/) · [Try the short scripts](../mini/) · [Build instructions](../README.md)
 
-![Two sides of the fight at Bell Bridge](../web/images/gameplay.webp)
+You can use a model to invent a game once. The more interesting part is teaching it **how to make the next edition**. Write down the design rules that should survive every run. Separately, describe how to find a weak decision, change it and tell whether the change worked. Keep those instructions and give each run the last playable version.
+
+<picture>
+  <source media="(max-width: 660px)" srcset="../web/images/loop-mobile.svg">
+  <img src="../web/images/loop.svg" alt="Bootstrap a game, read the last playtest, ask Patchling for a focused patch, test a copy and feed an accepted build and its report back into the next run. Repair failures or keep the previous game.">
+</picture>
+
+The scripts carry the process. The source, blueprint, measurements and screenshots carry the history. The author receives fresh context on every request. Its weights stay fixed. Separately, Python trains [40 ParticleGAN networks](networks.md) inside the game development loop. They influence actual tactics, terrain, projectiles, camera framing and forecasts.
+
+## Two scripts you can read in a minute
+
+Try [the tiny game](../mini/) first. It uses real Patchling commands with small, hand-written example diffs by default. From the repository root with `patchling==0.9.9` installed, run the following without credentials.
+
+```bash
+cd mini
+./bootstrap.sh          # Create the game and play all nine matchups.
+./run.sh                # Improve one decision using the first report.
+cp -R . ../sprint       # Save this version to try a different direction.
+./run.sh                # Keep the ordinary finish.
+(cd ../sprint && FINISH=sprint ./run.sh)
+python3 lab.py play
+```
+
+### The first brief sets the boundaries
+
+[mini/bootstrap.sh](../mini/bootstrap.sh) describes a game in terms of choices the player makes and rules the referee can check. This shortened version leaves out the JSON example.
+
+```bash
+exec ./run.sh --init "$@" <<BRIEF
+Design a four-turn tactics game about ${THEME:-holding a bridge at dawn}.
+Invent three routes. Each tests one trait three times and another once.
+Invent three formations. Give each eight points in guard, range and speed.
+Score the tested trait each turn. Twelve or more points wins.
+BRIEF
+```
+
+Changing the theme can give you a different world and cast. Keeping the rules lets every new world use the same referee. Saltmere’s [original brief](../run.sh#L1390) defines the player’s role and the boundaries of the engine. The [generated blueprint](../edition/blueprint.json) describes one specific world that fits.
+
+### The second brief defines how to improve
+
+This is the feedback step from [mini/run.sh](../mini/run.sh), shortened. The actual numbers in `goal` come from the current game each time you call it.
+
+```bash
+goal="Reallocate the eight points of ONE formation.
+Keep the routes and names. Increase the number of formations
+that win at least one route alone. Here is the last playtest:
+$(python3 lab.py report)"
+```
+
+In live mode, Patchling gets that goal and the current `game.json`. In the practice run, the script chooses a [prepared diff](../mini/examples/) instead. Both paths apply a patch in a temporary copy, then call [the same referee](../mini/lab.py). A wrong stat budget, a changed route or a score that fails to improve leaves the last game alone.
+
+| Edition | What happened | What to try next |
+| --- | --- | --- |
+| First game | All three formations can take Bell Bridge. None can take Twin Mills. | Move one point from guard to range for Fire Arrows. |
+| First improvement | Fire Arrows wins at the mills, 14 instead of 11. Two formations still win at the bridge. | Turn Outriders into a specialist for Gull Abbey. |
+| Second improvement | Each route has one winner. The ordinary Outriders score 14 at the abbey. The sprint version scores 19 there but only 4 at the bridge. | Play both 3/3 games. Decide how punishing a poor deployment should be. |
+
+Run again when you know what to ask of the next edition. The example stops at 3/3 to avoid spending money on a solved test. [Live generation](../mini/#grow-a-different-game) can invent new starting games and proposals. If you want a different experience, change the test along with the brief.
+
+## Choosing a direction in Saltmere
+
+Take a real observation from [the campaign survey](networks.md). At Twin Mills the two roads produced **64 and 26 victories on 84 starts each**. You could explore two possible next editions from this point.
+
+- **Change the tactical problem.** Give the exposed route cover. Replay the same parties and equipment. Look for a new way to win that still rewards positioning.
+- **Change what the player can see.** Keep every rule and show the first enemy volley when choosing a road. Check that the outcomes for identical deployments stay fixed. Watch players choose again.
+
+These are proposals. A win rate alone cannot tell you which game feels better. Compare the same decision before and after the change. Keep the edition you prefer and feed its results to the next run.
+
+[![A battle at Bell Bridge](../web/images/gameplay.webp)](https://255bits.github.io/patchling-saltmere/#patch)
+
 
 A wizard shoots across a crowded screen. A player needs to see where the fireball starts, who takes the hit and when the next attacker can move. This is a useful editing goal because you can change the drawing while checking that damage, timing and the target stay the same.
 
