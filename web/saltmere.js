@@ -119,6 +119,18 @@ function excerpt(patch) {
     return line;
   }));
 }
+function offerReplayReload() {
+  // Browser module maps remember failed imports for the life of a page.
+  // A user-initiated reload gives the example a clean module map.
+  const button = $('apply');
+  button.textContent = 'Reload example';
+  button.disabled = false;
+  $('status').textContent = 'The patch demo could not load.';
+  button.onclick = () => {
+    history.replaceState(null, '', '#patch');
+    location.reload();
+  };
+}
 async function initReplay() {
   const names = ['flourish.odin', 'volley_art.odin'];
   const button = $('apply');
@@ -139,14 +151,19 @@ async function initReplay() {
     $('after').disabled = true;
     take(false);
   }
-  button.addEventListener('click', async () => {
+  button.onclick = async () => {
     if (matched) return reset();
     button.disabled = true;
     status.textContent = 'Applying and checking…';
     try {
-      const {planAnchored} = await import('./vendor/patchling/applydiff.js');
+      let patchling;
+      try {
+        patchling = await import('./vendor/patchling/applydiff.js');
+      } catch {
+        return offerReplayReload();
+      }
       const files = Object.fromEntries(names.map((name, i) => [name, texts[i]]));
-      const plan = planAnchored(patch, files);
+      const plan = patchling.planAnchored(patch, files);
       if (plan.pending.length || plan.hunks.length !== 14 || Object.keys(plan.files).length !== 2 ||
           !plan.hunks.every(h => h.status === 'matched')) throw Error('Unmatched hunk');
       for (const name of names) {
@@ -170,12 +187,12 @@ async function initReplay() {
     } catch {
       status.textContent = crypto.subtle ? 'Could not verify this patch. Reload to retry.' : 'Open over HTTPS or localhost to check hashes.';
     } finally { button.disabled = false; }
-  });
+  };
   button.disabled = false;
 }
 initReplay().catch(() => {
   $('sample').textContent = 'The saved diff is available on GitHub.';
-  $('status').textContent = 'Reload to retry.';
+  offerReplayReload();
 });
 $('copy').onclick = async () => {
   let message = 'Copied';

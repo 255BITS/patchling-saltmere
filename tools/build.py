@@ -38,6 +38,26 @@ def between(text, start, stop):
     return text[i:text.index(stop, i)]
 
 
+def static_loader(source, *, target):
+    """Adapt only the delivery copy's asset reads, never the studio snapshot."""
+    helper = (WEB / "transfer.js").read_text(encoding="utf-8")
+    require("</script" not in helper.lower(), "Unsafe inline loader")
+    args = {"game": "path,config", "study": "prefix+url,opts", "demo": "url"}[target]
+    call = f"await fetch({args})"
+    require(source.count(call) == 1, f"{target} download has changed")
+    source = source.replace(call, f"await downloadFile({args})")
+    if target != "demo":
+        image = "prefix+path" if target == "study" else "path"
+        old = f"const im=new Image();im.src={image};await im.decode();"
+        require(source.count(old) == 1, "Image loader has changed")
+        source = source.replace(old, f"const im=await downloadArt({image});")
+    if target == "study":
+        tag = '<script type="module">'
+        require(source.count(tag) == 1, "Study entry point has changed")
+        return source.replace(tag, tag + "\n" + helper)
+    return helper + "\n" + source
+
+
 def study_page(meta):
     """Port the local /networks document to relative links at /play/networks/."""
     studio = (ROOT / "bootstrap.sh").read_text(encoding="utf-8")
@@ -71,8 +91,10 @@ def study_page(meta):
 
 
 def copy_public_site(out):
-    for single in ("index.html", "mark.svg", "saltmere.css", "saltmere.js"):
+    for single in ("index.html", "mark.svg", "saltmere.css"):
         shutil.copyfile(WEB / single, out / single)
+    demo = (WEB / "saltmere.js").read_text(encoding="utf-8")
+    (out / "saltmere.js").write_text(static_loader(demo, target="demo"), encoding="utf-8")
     types = {
         "captions": (".vtt",), "fonts": (".woff2", ".txt"),
         "images": (".webp", ".jpg"), "vendor/patchling": (".js",),
@@ -135,10 +157,11 @@ def build(media, out, webp=None, webm=None):
         write_json(play / "edition.json", meta)
     else:
         shutil.copyfile(EDITION / "edition.json", play / "edition.json")
-    for name in ("game.wasm", "actors.bin", "networks.json", "study.json", "bridge.js", "bridge.css", "index.html"):
+    for name in ("game.wasm", "actors.bin", "networks.json", "study.json", "bridge.css"):
         shutil.copyfile(EDITION / name, play / name)
-    # Add only a host icon and a download counter to the release HTML.
-    # The game bridge, Wasm and model files are identical to the snapshot.
+    # The snapshot, compiled game, checksums and network weights stay intact.
+    bridge = (EDITION / "bridge.js").read_text(encoding="utf-8")
+    (play / "bridge.js").write_text(static_loader(bridge, target="game"), encoding="utf-8")
     page = (EDITION / "index.html").read_text(encoding="utf-8")
     page = page.replace("</head>", '<link rel="icon" href="../mark.svg"></head>', 1)
     page = page.replace('<script src="bridge.js"',
@@ -146,7 +169,7 @@ def build(media, out, webp=None, webm=None):
                         '<script src="bridge.js"', 1)
     (play / "index.html").write_text(page, encoding="utf-8")
     shutil.copyfile(WEB / "loading.js", play / "loading.js")
-    study = study_page(meta)
+    study = static_loader(study_page(meta), target="study")
     copy_public_site(out)
     if webm:
         for stem in FILMS:
