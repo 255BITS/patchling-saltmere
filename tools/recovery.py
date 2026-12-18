@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Interrupt downloads in a disposable Chrome context. No API keys or paid calls."""
+import argparse
+from collections import Counter
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+
+from playwright.sync_api import sync_playwright
+
+
+def check(page, base):
+    # A real purchase should survive an outage without charging the party twice.
+    play = urljoin(base, "play/")
+    page.goto(play, wait_until="domcontentloaded")
+    page.locator('#sheet[open][data-kind="deploy"]').wait_for()
+    assert page.inner_text("#wallet") == "5 Gold"
+    for code in (8, 11, 19):
+        page.locator(f'#sheet[open] button[data-code="{code}"]').click()
+    page.locator("#authorize").click()
+    assert page.inner_text("#wallet") == "3 Gold"
+    saved = page.evaluate("JSON.stringify(localStorage)")
+    assert saved != "{}"
+
+    counts = Counter()
+    failures = {}
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+
+    def intercept(route):
+        name = urlsplit(route.request.url).path.split("/")[-1]
+        if name in failures:
+            counts[name] += 1
+            if counts[name] <= failures[name]:
+                route.abort("internetdisconnected")
+                return
+        route.continue_()
+
+    page.route("**/*", intercept)
+    failures.update({"edition.json": 1, "game.wasm": 1, "actors.bin": 1, "realm.png": 2})
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_function("document.querySelector('#loading').hidden")
+    assert counts == {name: n + 1 for name, n in failures.items()}, counts
+    assert page.inner_text("#wallet") == "3 Gold"
+    assert page.evaluate("JSON.stringify(localStorage)") == saved
+    print("Recovered the game, model bundle and artwork with the purchase intact")
+
+    counts.clear()
+    failures.clear()
+    failures.update({"study.json": 1, "game.wasm": 1, "realm.png": 1})
+    page.goto(urljoin(play, "networks/#turning-point"), wait_until="domcontentloaded")
+    page.locator("body[data-cut][data-ready]").wait_for()
+    assert "Lab result reproduced" in page.inner_text("#seed")
+    assert page.get_attribute("#painted", "aria-pressed") == "true"
+    assert all(counts[name] >= 2 for name in failures), counts
+    print("Recovered the paired replay after interrupted data and image requests")
+
+    counts.clear()
+    failures.clear()
+    failures["edition.json"] = 99
+    page.goto(play, wait_until="domcontentloaded")
+    page.wait_for_function("document.querySelector('#loading').textContent.includes('Refresh to retry')")
+    assert counts == {"edition.json": 3}, counts
+    assert page.evaluate("JSON.stringify(localStorage)") == saved
+    print("A persistent outage stopped after three attempts without changing the save")
+
+    counts.clear()
+    failures.clear()
+    failures.update({"motion.patch": 2, "text.js": 1})
+    page.goto(urljoin(base, "#patch"), wait_until="domcontentloaded")
+    page.locator("#apply").click()
+    page.get_by_role("button", name="Reload example").wait_for()
+    assert counts == {"motion.patch": 3, "text.js": 1}, counts
+    with page.expect_navigation(wait_until="domcontentloaded"):
+        page.get_by_role("button", name="Reload example").click()
+    page.locator("#apply").click()
+    page.locator("#status.ok").wait_for()
+    assert "14/14" in page.inner_text("#status")
+    assert page.evaluate("JSON.stringify(localStorage)") == saved
+    assert not errors, errors
+    print("Replayed all 14 hunks after an interrupted patch download and module import")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("url", help="root URL of a local static build")
+    args = parser.parse_args()
+    target = urlsplit(args.url)
+    if target.scheme != "http" or target.hostname not in ("localhost", "127.0.0.1", "::1"):
+        parser.error("use the server on your own machine for fault injection")
+    with sync_playwright() as api:
+        browser = api.chromium.launch(
+            channel="chrome" if Path("/opt/google/chrome/chrome").is_file() else None,
+            chromium_sandbox=True, args=["--mute-audio", "--disable-background-networking"])
+        context = browser.new_context(service_workers="block", reduced_motion="reduce")
+        check(context.new_page(), args.url.rstrip("/") + "/")
+        context.close()
+        browser.close()

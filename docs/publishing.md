@@ -19,7 +19,7 @@ The [exporter](../tools/build.py) reads a fixed list of game images and films fr
 
 ## Optional smaller delivery images
 
-The download uses the full PNG set. The public Pages deployment uses WebP for 55 sprites and landscapes and keeps `realm.png` for the game shell. The asset pipeline checks the exact alpha plane and image dimensions. RGB compression is lossy. The Wasm and weights are unchanged. To make a second build, use Node 24 and the PNGs from the first build.
+The edition ZIP uses the full PNG set. The public Pages deployment uses WebP for 55 sprites and landscapes and keeps `realm.png` for the game shell. The asset pipeline checks the exact alpha plane and image dimensions. RGB compression is lossy. The Wasm and weights are unchanged. To make a second build, use Node 24 and the PNGs from the first build.
 
 ```bash
 npm install --no-save --package-lock=false --ignore-scripts sharp@0.35.6
@@ -42,8 +42,13 @@ After `./bootstrap.sh --setup-only`, start the static server above. In another s
 
 ```bash
 .isekai/venv/bin/python -I tools/smoke.py http://127.0.0.1:8000/
+.isekai/venv/bin/python -I tools/recovery.py http://127.0.0.1:8000/
 python3 tools/replay.py --compile
 ```
+
+The static exporter adds a [download helper](../web/transfer.js) to the browser copies of the game, network study and patch demo. After an interrupted data or artwork request it waits 350 ms before trying again, then 1.2 seconds before the last attempt. The game and model downloads keep their integrity checks. An interrupted JavaScript import can persist in the browser's module cache, so the demo offers **Reload example** for that case.
+
+The [recovery test](../tools/recovery.py) uses a disposable browser on a local server. It spends two Gold, cuts off selected requests and verifies that the same save comes back. It also tests a sustained outage, a paired battle and recovery of the recorded Patchling edit. These checks leave the original game under `edition/` untouched.
 
 For the full lab, load the release in a clean studio as described in the [README](../README.md#run-the-published-edition-locally) and run `./run.sh --check`. Keep keys, raw jobs, receipts, working copies, local saves and `.isekai/` outside the public source and deployment. Publish only the contents of the reviewed export, including `.nojekyll`.
 
