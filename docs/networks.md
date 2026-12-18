@@ -20,7 +20,7 @@ The browser loads [146,468 bytes of trained parameters](../edition/actors.bin) a
 
 Odin owns the clock, collision rules, legal choices, inventory and saves. On each tactical call it evaluates six observations with a learned latent particle. For each score, the gate assigns the specialist a share of `0.5 + 0.4 × gate`. The shared score fills the rest. A choice still has to be legal. The 64 latent particles per generator are stored alongside the weights.
 
-The camera and projectile generators influence presentation. Compare [the two cameras](https://255bits.github.io/patchling-saltmere/media/director.mp4). A still, wide shot appears below the director’s view. The fighters, actions and timing are the same. To inspect the models directly, open [Director](https://255bits.github.io/patchling-saltmere/play/networks/#director) or [Flight](https://255bits.github.io/patchling-saltmere/play/networks/#flight) and compare the first volley.
+The camera and projectile generators influence presentation. Compare [the two cameras](https://255bits.github.io/patchling-saltmere/media/director.mp4). A still, wide shot appears below the director’s view. The fighters, actions and timing are the same. To inspect the models directly, open [Director](https://255bits.github.io/patchling-saltmere/play/networks/#director) or [Flight](https://255bits.github.io/patchling-saltmere/play/networks/#flight) and compare the first volley. When your device requests reduced motion, both live cameras stay fixed. The paired recording still shows the director’s movements.
 
 The five outlooks estimate later outcomes. The shop’s **Try before choosing** preview actually forks the current simulation. A forecast and an observed ending are different kinds of evidence.
 

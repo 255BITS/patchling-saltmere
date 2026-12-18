@@ -4,7 +4,7 @@ The [published site](https://255bits.github.io/patchling-saltmere/) runs under a
 
 ## Reproduce the release
 
-From a shallow clone of the source, use Python 3.10+ and the [release ZIP](https://github.com/255BITS/patchling-saltmere/releases/tag/edition-2). The ZIP is also a self-contained static site. Its root has `index.html`, `play/`, `media/` and `replay/`.
+From a shallow clone of the source, use Python 3.10+ and the [release ZIP](https://github.com/255BITS/patchling-saltmere/releases/tag/edition-2). The ZIP is also a self-contained static site. Use the edition ZIP for input to the exporter. The additional `saltmere-browser.zip` is the finished WebP, MP4 and WebM delivery copy. Its root has `index.html`, `play/`, `media/` and `replay/`.
 
 ```bash
 mkdir -p downloads
@@ -25,6 +25,15 @@ The download uses the full PNG set. The public Pages deployment uses WebP for 55
 npm install --no-save --package-lock=false --ignore-scripts sharp@0.35.6
 node tools/webp.mjs dist/play/art art-webp
 python3 tools/build.py --media dist --webp art-webp --out downloads/pages
+```
+
+## Optional WebM video
+
+The hosted site supplies VP9 and Opus for browsers without H.264 playback. The original MP4 download links stay available. To prepare these extra files with FFmpeg built with libvpx and libopus, use a separate output directory.
+
+```bash
+python3 tools/webm.py dist/media downloads/webm
+python3 tools/build.py --media dist --webp art-webp --webm downloads/webm --out downloads/portable
 ```
 
 ## Test the build

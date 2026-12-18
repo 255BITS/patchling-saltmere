@@ -40,7 +40,9 @@ The dry run prints the prompts, file rules and pass order. Setup installs tools 
 
 ## Run the published edition locally
 
-The [release ZIP](https://github.com/255BITS/patchling-saltmere/releases/download/edition-2/saltmere-edition-2.zip) is the complete static site with the original PNGs, films, patch replay and trained weights. No studio installation is needed to play. From the repository root on Linux or macOS, use an empty destination.
+For a ready-to-serve copy of the live website with both MP4 and WebM playback, unpack [saltmere-browser.zip](https://github.com/255BITS/patchling-saltmere/releases/download/edition-2/saltmere-browser.zip) and serve its root with a local HTTP server.
+
+For the **studio and rebuild commands below**, the [edition ZIP](https://github.com/255BITS/patchling-saltmere/releases/download/edition-2/saltmere-edition-2.zip) is the complete static site with the original PNGs, films, patch replay and trained weights. No studio installation is needed to play. From the repository root on Linux or macOS, use an empty destination.
 
 ```bash
 mkdir -p downloads
