@@ -79,6 +79,36 @@ def check(page, base):
     assert not errors, errors
     print("Replayed all 14 hunks after an interrupted patch download and module import")
 
+    counts.clear()
+    failures.clear()
+    ext = page.locator("#pair").get_attribute("src").rsplit(".", 1)[1]
+    failures.update({f"spell.{ext}": 1, f"trailer.{ext}": 1, "trailer.vtt": 1})
+    page.locator("#motion").click()
+    page.wait_for_function("document.querySelector('#pair').currentTime > 0.05")
+    page.locator('a[data-film="trailer"]').click()
+    page.wait_for_function("document.querySelector('#player').currentTime > 0.05")
+    page.locator("#player").evaluate("v => v.textTracks[0].mode = 'showing'")
+    page.wait_for_function("document.querySelector('#player').textTracks[0]?.cues?.length > 0")
+    assert all(counts[name] >= 2 for name in failures), counts
+    page.locator("#close").click()
+    page.wait_for_function("!document.querySelector('#player').hasAttribute('src')")
+    print("Recovered the comparison, trailer and English captions after dropped requests")
+
+    # Close during the backoff, then make sure the stale timer never restarts playback.
+    failures[f"farewell.{ext}"] = 99
+    page.locator('a[data-film="farewell"]').click()
+    page.wait_for_function("!!document.querySelector('#player').error")
+    page.locator("#close").click()
+    page.wait_for_function("!document.querySelector('#player').hasAttribute('src')")
+    requests = counts[f"farewell.{ext}"]
+    page.wait_for_timeout(650)
+    assert requests == counts[f"farewell.{ext}"], counts
+    # currentSrc can still name the old film after the player releases it.
+    assert page.locator("#player").evaluate(
+        "v => v.paused && !v.hasAttribute('src') && v.networkState === v.NETWORK_EMPTY")
+    assert not errors, errors
+    print("Closing the film canceled the pending retry")
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

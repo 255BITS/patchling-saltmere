@@ -9,11 +9,35 @@ const filmNotes = {
 const cinema = $('cinema');
 const player = $('player');
 const pair = $('pair');
+const starts = new WeakMap();
+
+function stopClip(video) {
+  starts.delete(video);
+  video.pause();
+}
+
+async function startClip(video) {
+  // Chrome can report a dropped first range request as a format error.
+  // Retry startup only. Never rewind an active film or override a pause.
+  const token = Symbol();
+  starts.set(video, token);
+  for (const delay of [350, 1200, 0]) {
+    try {
+      return await video.play();
+    } catch (error) {
+      if (!delay || !video.error || video.currentTime > 0 || error.name === 'NotAllowedError') throw error;
+      await new Promise(resolve => setTimeout(resolve, delay));
+      if (starts.get(video) !== token || document.hidden || !video.error ||
+          (video === player && !cinema.open)) return;
+      video.load();
+    }
+  }
+}
 
 function playFilm(link) {
   const key = link.dataset.film;
   const [title, note] = filmNotes[key];
-  pair.pause();
+  stopClip(pair);
   cinema.dataset.film = key;
   $('film-title').textContent = title;
   $('film-description').textContent = note;
@@ -25,10 +49,18 @@ function playFilm(link) {
   track.kind = 'captions';
   track.label = 'English';
   track.srclang = 'en';
-  track.src = 'captions/' + key + '.vtt';
+  const captions = 'captions/' + key + '.vtt';
+  let retries = 0;
+  track.onerror = () => {
+    const delay = [350, 1200][retries++];
+    if (delay) setTimeout(() => {
+      if (track.isConnected && cinema.open) track.src = captions + '?retry=' + retries;
+    }, delay);
+  };
+  track.src = captions;
   player.replaceChildren(track);
   cinema.showModal();
-  player.play().catch(() => {}); // Native controls still allow playback.
+  startClip(player).catch(() => {}); // Native controls still allow playback.
 }
 
 for (const link of document.querySelectorAll('a[data-film]')) {
@@ -45,7 +77,7 @@ cinema.addEventListener('click', event => {
   if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) cinema.close();
 });
 cinema.addEventListener('close', () => {
-  player.pause();
+  stopClip(player);
   player.removeAttribute('src');
   player.replaceChildren();
   player.load();
@@ -73,8 +105,8 @@ function motionLabel() {
   $('motion').setAttribute('aria-label', (pair.paused ? 'Play' : 'Pause') + ' comparison clip');
 }
 $('motion').onclick = async () => {
-  if (!pair.paused) return pair.pause();
-  try { await pair.play(); }
+  if (!pair.paused) return stopClip(pair);
+  try { await startClip(pair); }
   catch { $('motion').title = 'Cannot play the clip. The still comparison is available.'; }
 };
 pair.addEventListener('play', motionLabel);
@@ -84,7 +116,7 @@ pair.addEventListener('timeupdate', () => {
 });
 function seekFrame() { pair.currentTime = (Number(seek.value) + 0.3) / 15; }
 seek.addEventListener('input', () => {
-  pair.pause();
+  stopClip(pair);
   if (pair.readyState) seekFrame();
   else {
     pair.addEventListener('loadedmetadata', seekFrame, {once:true});
@@ -92,9 +124,9 @@ seek.addEventListener('input', () => {
   }
 });
 new IntersectionObserver(entries => {
-  if (!entries[0].isIntersecting) pair.pause();
+  if (!entries[0].isIntersecting) stopClip(pair);
 }).observe(pair);
-document.addEventListener('visibilitychange', () => { if (document.hidden) pair.pause(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopClip(pair); });
 
 // Apply to an allowlisted set of inputs. The patch, preimages and expected
 // hashes all ship with the static site. No model or account is involved.
@@ -182,7 +214,7 @@ async function initReplay() {
       take(true);
       matched = true;
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches && pair.paused) {
-        pair.play().catch(() => {});
+        startClip(pair).catch(() => {});
       }
     } catch {
       status.textContent = crypto.subtle ? 'Could not verify this patch. Reload to retry.' : 'Open over HTTPS or localhost to check hashes.';
