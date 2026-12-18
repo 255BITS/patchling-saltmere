@@ -1,0 +1,415 @@
+diff --git a/flourish.odin b/flourish.odin
+--- a/flourish.odin
++++ b/flourish.odin
+@@ -5,20 +5,21 @@
+ // The two branches keep different hems even when their wearer is at rest.
+-class_train :: proc(id:int,x,y,z,wind,drive,a:f32) {
++class_train :: proc(id:int,x,y,z,wind,drive,a:f32,facing:f32=1) {
+     if id<1 || id>4 {return}
+     job:=class_of(id)
+     if job==0 {return}
+     first:=job==1 || job==3 || job==4
+     c:=livery(id)
+     if id==3 {c=first ? 0xf78638 : 0x85d8ea}
+     if id==4 {c=first ? 0xf7e7ba : 0x80c4a1}
+     rim:=first ? Honey : Ivory
+-    u,v:=x-z*.09,y-z*.53
++    back:=z*facing
++    u,v:=x-back*.09,y-z*.53
+     lift:=.09*math.sin(wind*3.6+f32(id))+.19*drive
+     if job==3 && (id==1 || id==2 || id==3) || (id==4 && (job==4 || job==6)) {
+-        wing(u,v,z*.49,-1,.36+lift,c,a*.87)
++        wing(u,v,z*.49,-facing,.36+lift,c,a*.87)
+         return
+     }
+     if id==1 && !first {
+         for j in 0..<2+int(job==6) {
+-            span:=z*(.18+.082*f32(j))
++            span:=back*(.18+.082*f32(j))
+             q:=u-span
+@@ -31,10 +32,10 @@ class_train :: proc(id:int,x,y,z,wind,drive,a:f32) {
+     // Long narrow streamers for the mobile branch, a split stole for the other.
+     count:=1+int(!first)+int(job>=3)
+     for j in 0..<count {
+-        dx:=z*((first ? .50 : .34)+.04*f32(j))
++        dx:=back*((first ? .50 : .34)+.04*f32(j))
+         dy:=z*((first ? .06 : .29)+.088*f32(j)-lift)
+-        tri(u,v,u-dx,v+dy,u-z*.14,v+z*.18,0x352824,a)
+-        tri(u,v,u-dx*.96,v+dy,u-z*.13,v+z*.15,c,a*.92)
++        tri(u,v,u-dx,v+dy,u-back*.14,v+z*.18,0x352824,a)
++        tri(u,v,u-dx*.96,v+dy,u-back*.13,v+z*.15,c,a*.92)
+         line(u,v,u-dx*.96,v+dy,max(.7,z*.009),rim,a*.91)
+     }
+ }
+@@ -42,20 +43,30 @@ class_train :: proc(id:int,x,y,z,wind,drive,a:f32) {
+ // A footprint is tied to displacement rather than to an idle time oscillator.
+ footwork :: proc(v:Stage,id:int,x,y,z,a:f32) {
+     f:=&g.b.f[id]
+     if v.reduced || g.b.mourning!=0 {return}
+-    dx,dy:=(f.x-f.old_x)*v.sx,(f.y-f.old_y)*v.sy
++    if f.x==f.old_x && f.y==f.old_y {return}
++    lift:=guard_lift(id,v.now-f32(g.b.meet)-1)
++    if lift>=5 {return}
++    x0,y0:=stage_foot(v,id,f.old_x,f.old_y)
++    x1,y1:=stage_foot(v,id,f.x,f.y)
++    dx,dy:=x1-x0,y1-y0
+     speed:=math.sqrt(dx*dx+dy*dy)
+     if speed<1.45 {return}
+-    side:=dx<0 ? f32(-1) : f32(1)
++    nx,ny:=dx/speed,dy/speed
++    ground:=y+lift*v.sy
+     wet:=g.s.mission==1
+     tint:=wet ? 0xc6e9e8 : 0xe7bf82
+     length:=min(z*.33,speed*1.4)
+-    k:=clamp(speed/12,.14,.82)*a
++    k:=clamp(speed/12,.14,.82)*a*(1-smooth_step(lift/5))
++    since:=g.s.frame-f.last_hit
++    if f.last_hit>0 && since>2 && since<=10 {
++        line(x-nx*length,ground-ny*length,x,ground,max(.7,z*.012),wet ? Ivory : Honey,k)
++    }
+     for j in 0..<2 {
+         t:=f32(j)*.49+.35
+-        u:=x-side*(z*.09+length*t)
+-        w:=y-z*(.015+.027*f32(j))
++        u:=x-nx*(z*.09+length*t)
++        w:=ground-ny*length*t-z*(.015+.027*f32(j))
+         oval(u,w,z*(.073+.046*t),z*.022,tint,k*(1-t*.45))
+-        if wet {line(u,w,u-side*z*.07,w-z*.055,max(.65,z*.009),Ivory,k)}
++        if wet {line(u,w,u-nx*z*.07,w-z*.055,max(.65,z*.009),Ivory,k)}
+     }
+ }
+@@ -79,16 +90,24 @@ steel_arc :: proc(x,y,nx,ny,r,depth,width:f32,c:int,a:f32) {
+ // Warm reflected light on the ground and armour, never a face wash.
+ spill :: proc(v:Stage,x,y,z:f32,c:int,a:f32) {
+-    if a<=.015 {return}
++    if a<=.015 || z<=0 {return}
++    gain:=min(1,a)*(v.reduced ? .68 : 1)
+     feet:=min(v.h-z*.042,y+z*.47)
+-    glow(x,feet,z*.69,z*.118,c,a*.29)
++    glow(x,feet,z*.69,z*.118,c,gain*.32)
++    if g.s.mission==1 && !v.reduced {
++        ripple:=z*.055*math.sin(v.wind*5+x*.032)
++        line(x-z*.23+ripple,feet,x+z*.17+ripple,feet,max(.7,z*.011),Ivory,gain*.31)
++    }
+     for id in 1..<9 {
+         f:=&g.b.f[id]
+         if !f.present || f.hp<=0 {continue}
+         bx,by:=v.feet[id][0],v.feet[id][1]
+-        gap:=abs(bx-x)+abs(by-z*.37-y)
+-        if gap>z*1.15 {continue}
+-        t:=(1-gap/(z*1.15))*a
+-        glow(bx,by-z*.31,z*.30,z*.29,0xffbd68,t*.34)
+-        line(bx-z*.19,by-z*.16,bx-z*.09,by-z*.25,max(.8,z*.012),Ivory,t*.47)
++        h:=stage_size(v,id,v.now)
++        span:=.68*z+.52*h
++        gap:=abs(bx-x)+abs(by-h*.37-y)
++        if gap>=span {continue}
++        t:=(1-gap/span)*gain
++        side:=clamp((x-bx)/max(1,h*.31),-1,1)
++        glow(bx+side*h*.13,by-h*.31,h*.26,h*.22,0xffbd68,t*.40)
++        line(bx+side*h*.19,by-h*.16,bx+side*h*.09,by-h*.25,max(.8,h*.012),Ivory,t*.57)
+     }
+ }
+@@ -96,16 +115,25 @@ spill :: proc(v:Stage,x,y,z:f32,c:int,a:f32) {
+ // The core splits into lifted tongues or angular hail, then exposes the pose.
+ blossom :: proc(x,y,r,dt,a:f32,c:int,ice:bool) {
+     if dt>=13 {return}
+     heat:=1-smooth_step((dt-2)/11)
++    bloom:=smooth_step(dt/4)
++    hot:=1-smooth_step((dt-1)/5)
+     for j in 0..<5 {
+         t:=f32(j-2)*.5
+         u:=x+t*r*(.31+dt*.038)
+         v:=y+r*(.14+.08*abs(t))
+-        extent:=r*(.72+.27*f32(j%2))*(.6+.47*heat)
+-        tx:=u+t*r*.26+r*.10*math.sin(dt*.34+f32(j))
+-        tri(u-r*.20,v,tx,v-extent,u+r*.21,v,c,a*heat*.88)
+-        tri(u-r*.10,v,tx,v-extent*(ice ? .87 : .61),u+r*.11,v,ice ? Ivory : 0xffd566,a*heat)
++        extent:=r*(.49+.32*f32(j%2))*(.74+.26*bloom)*heat
++        tx:=u+t*r*(.13+.23*bloom)
++        if ice {
++            tri(u-r*.17,v,tx,v-extent,u+r*.17,v,0x62adce,a*heat*.9)
++            tri(u,v+r*.09,tx,v-extent,u+r*.12,v,c,a*heat)
++            line(u,v,tx,v-extent,max(.7,r*.034),Ivory,a*heat*.87)
++        } else {
++            tx+=r*.10*math.sin(dt*.34+f32(j))
++            tri(u-r*.20,v,tx,v-extent,u+r*.21,v,c,a*heat*.88)
++            tri(u-r*.10,v,tx,v-extent*.61,u+r*.11,v,0xffd566,a*heat)
++        }
+     }
+     glow(x,y,r*.89,r*.73,c,a*heat*.60)
+-    oval(x,y,r*.30*heat,r*.23*heat,Ivory,a*heat*.94)
++    if hot>0 {oval(x,y,r*.34*hot,r*.24*hot,Ivory,a*hot*.94)}
+ }
+diff --git a/volley_art.odin b/volley_art.odin
+--- a/volley_art.odin
++++ b/volley_art.odin
+@@ -7,10 +7,12 @@ force_tint :: proc(l:^Lane)->int {
+     case 0:
+         if captain(l.source)==5 {return 0xffda63}
++        if l.source==2 && l.job==6 {return 0xb9fff1}
++        if l.source==2 && l.job==5 {return 0xffb44a}
+         return l.burn ? 0xff8139 : 0xa5f4ed
+     case 1:
+-        if l.slow || l.job==6 {return 0x9ceaff}
++        if l.slow || (captain(l.source)==3 && l.job==6) {return 0x9ceaff}
+         if captain(l.source)==4 || captain(l.source)==8 {return 0xffdf86}
+         return 0xff752d
+     case 2:
+         if captain(l.source)==6 {return 0x9bd9ff}
+         if captain(l.source)==7 {return 0xffa653}
+@@ -27,16 +29,15 @@ Stream_Frame :: struct {
+ }
+ 
+ stream_frame :: proc(v:Stage,l:^Lane)->Stream_Frame {
+-    s:=&g.b.f[l.source]
+-    z:=v.cel*(l.source>=10 ? .47 : .99)
+-    target_size:=v.cel*(l.target>=10 ? .47 : .99)
++    z:=stage_size(v,l.source,f32(l.launch))
++    target_size:=stage_size(v,l.target,f32(g.b.meet))
+     height:=l.target>=10 ? f32(82) : f32(132)
+-    u,p:=project(v,s.home_x,s.home_y)
+-    ax:=u+(l.sx-s.home_x)*z/l.size
+-    ay:=p+(l.sy-s.home_y)*z/l.size
+-    bx,feet:=project(v,l.tx,l.ty+height*.48)
+-    by:=feet-target_size*.46
++    ax,ay:=stage_release(v,l,z)
++    bx,feet:=stage_foot(v,l.target,l.tx,l.ty+height*.48)
++    chest:=f32(.455)
++    if l.kind==0 && l.ty>l.sy {chest-=.035}
++    by:=feet-target_size*chest
+     if l.block>0 || l.intended!=l.target {bx+=f32(faction(l.target))*target_size*.13}
+     dx,dy:=l.tx-l.sx,l.ty-l.sy
+     inv:=1/max(1,dx*dx+dy*dy)
+     return Stream_Frame{
+@@ -55,41 +56,42 @@ tip_screen :: proc(v:Stage,l:^Lane,p:Stream_Frame,x,y:f32)->(f32,f32) {
+ gather_force :: proc(v:Stage,l:^Lane,p:Stream_Frame,c:int,major:bool,remaining:f32) {
+     x,y:=p.ax,p.ay
+     side:=f32(faction(l.source))
+     r:=p.size*(major ? .18 : .12)
+     q:=smooth_step(1-remaining/17)
++    if l.kind==0 {
++        s:=&g.b.f[l.source]
++        u,h:=body_position(l.source,v.alpha)
++        x+=(u-s.home_x)*v.sx
++        y+=(h-s.home_y)*v.sy
++    }
+     switch l.kind {
+     case 0:
+         if l.source==5 && l.power>=6 {
+-            span:=r*(1.39-.36*q)
+-            beak:=r*(.51-.43*q)
++            span:=r*(1.58-.74*q)
++            beak:=r*(.57-.51*q)
+             wing(x,y-r*.08,span,-side,.68-.44*q,Honey,q*.87)
+             wing(x,y+r*.09,span*.77,-side,-.46+.28*q,0xffae38,q*.83)
+             tri(x,y-beak,x+side*r*.51,y,x,y-r*.05,Ivory,q)
+             tri(x,y+beak,x+side*r*.51,y,x,y+r*.05,Honey,q)
+         }
+         glint:=q*q
+         glow(x,y,r*.58,r*.46,c,glint*.82)
+         oval(x,y,r*.085,r*.065,Ivory,glint)
+     case 1,3:
+         if l.source==8 || l.source==4 {
+             ring:=r*(1.4-.9*q)
+             iris(x,y,ring,ring*.44,-2.8+q,5.3,max(.9,r*.067),c,q*.85)
+             iris(x,y+r*.16,ring*.72,ring*.30,.2-q,4.9,max(.8,r*.04),Ivory,q*.72)
+         }
+         if major {
+             spill(v,x,y,p.size,c,q)
+-            for j in 0..<3 {
+-                rot:=f32(j)*2.094+q*4.4
+-                span:=r*(1.78-q*1.38)
+-                cs,sn:=math.cos(rot),math.sin(rot)
+-                u,w:=x+cs*span,y+sn*span*.73
+-                line(u,w,u-sn*r*.31,w+cs*r*.21,max(.8,r*.068),c,q*.78)
+-                glow(u,w,r*.29,r*.24,Ivory,q*.58)
+-            }
++            coil_cast(v,l,x,y,r,q,c)
+         }
+         glow(x,y,r*(1.3-q*.48),r*(1.3-q*.48),c,q*.71)
+         oval(x,y,r*.21*q,r*.18*q,Ivory,q*.88)
+     case 2:
++        if l.source==7 {x-=side*p.size*.28}
++        if l.source==1 && !mounted(1) {y-=p.size*.16}
+         iris(x,y,r*.76,r*.62,-2.1+q,.98,max(1,r*.09),Ivory,q*.74)
+     }
+ }
+@@ -97,22 +99,26 @@
+ hot_bolt :: proc(x,y,dx,dy,r,d:f32,c:int,a:f32) {
+     bx,by:=x-dx*d,y-dy*d
++    // One feathered shaft, drawn entirely behind the swept incandescent tip.
+     line(bx,by,x,y,max(1.7,r*.68),0x482b21,a)
++    line(bx,by,x,y,max(1.2,r*.43),c,a*.86)
+     line(bx,by,x,y,max(1,r*.28),Ivory,a)
+     tri(x,y,x-dx*2.6*r-dy*r,y-dy*2.6*r+dx*r,x-dx*2.6*r+dy*r,y-dy*2.6*r-dx*r,c,a)
+     tri(x,y,x-dx*2*r,y-dy*2*r,x-dx*2.7*r+dy*r*.7,y-dy*2.7*r-dx*r*.7,Ivory,a)
+     for j in 0..<2 {
+         s:=f32(j*2-1)
+         tri(bx,by,bx+dx*r*2.3,by+dy*r*2.3,bx+dy*r*s,by-dx*r*s,c,a)
+     }
+-    glow(x,y,r*2.7,r*2.7,c,a*.81)
++    glow(x,y,r*3.2,r*2.8,c,a*.86)
++    oval(x-dx*r*.38,y-dy*r*.38,r*.42,r*.36,Ivory,a)
+ }
+ 
+ paint_stream :: proc(v:Stage,i:int) {
+     l:=&g.b.lanes[i]
+     if l.miss {return}
+     waiting:=!l.active && !l.done
+     remaining:=f32(l.launch)-v.now
+     if waiting && (remaining<0 || remaining>=17) {return}
++    if waiting && l.kind==0 && g.b.f[l.source].lane!=i && remaining>2 {return}
+     after:=l.done && g.b.age>l.impact
+     if after && (v.now-f32(l.impact)>=20 || (l.kind==3 && l.amount==0)) {return}
+     major:=i==g.b.lead || l.source<10 || l.block>0
+@@ -133,11 +139,15 @@ paint_stream :: proc(v:Stage,i:int) {
+     t:=clamp((v.now-f32(l.launch))/f32(max(1,l.duration)),0,1)
+     f:=flight(l.kind,l.key,p.ax,p.ay,p.bx,p.by,t,l.strength,p.size)
+     f.x,f.y=x,y
+-    intensity:=major ? f32(.91) : f32(.59)
++    intensity:=major ? f32(.91) : f32(.54)
+     if i==g.b.lead {intensity=1}
+-    f.radius=clamp(f.radius*.72,major ? 2.1 : 1.25,p.size*.079)
++    f.radius=clamp(f.radius*.78,major ? 2.25 : 1.25,p.size*.079)
+     trail(l.source,l.target,l.kind,f,px,py,c,intensity)
++    if major && !l.done && t<.19 && l.kind!=2 && !v.reduced {
++        flash:=(1-t/.19)*f.energy
++        glow(p.ax,p.ay,p.size*.086,p.size*.067,c,flash*.76)
++    }
+     if l.done {
+         impact_art(v,i,x,y,px,py,c)
+         return
+     }
+@@ -148,22 +158,14 @@ paint_stream :: proc(v:Stage,i:int) {
+     r:=f.radius
+     d:=min(p.size*.43,max(1,t*f32(l.duration))*speed)
+     tail:=min(d,speed*f.tail*f32(l.duration))
+-    tx,ty:=x-dx*tail,y-dy*tail
+     switch l.kind {
+     case 0:
+         shaft:=p.size*(l.source==5 ? .38 : .42)
+         shaft*=1-.25*abs(dy)
++        shaft=min(shaft,p.size*.17+math.sqrt((x-p.ax)*(x-p.ax)+(y-p.ay)*(y-p.ay)))
+         hot_bolt(x,y,dx,dy,max(1.55,r*.61),shaft,c,intensity)
+     case 1:
+-        if major {spill(v,x,y,p.size,c,f.energy*.82)}
+-        glow(x,y,r*3.9,r*3.9,c,intensity*f.energy*.78)
+-        tri(tx,ty,x-dy*r,y+dx*r,x+dy*r,y-dx*r,c,intensity*.87)
+-        oval(x,y,r*1.18,r*1.18,0xffdf83,intensity)
+-        oval(x-dx*r*.17,y-dy*r*.17,r*.69,r*.69,Ivory,intensity)
+-        for j in 1..<4 {
+-            p:=f32(j)*.24
+-            oval(x-dx*tail*p-dy*r*f.spin,y-dy*tail*p+dx*r*f.spin,r*(1-p)*.6,r*(1-p)*.6,c,intensity)
+-        }
++        burning_core(v,l,f,dx,dy,tail,t,intensity,c,major)
+     case 2:
+         if l.source==6 {
+             // A narrow wake behind the painted point, not another pike.
+@@ -186,18 +188,22 @@ impact_art :: proc(v:Stage,i:int,x,y,px,py:f32,c:int) {
+     dt:=v.now-f32(l.impact)
+     if dt<0 || dt>=20 || l.miss {return}
+     victim:=&g.b.f[l.target]
+-    lethal:=victim.hp<=0 && victim.killer==l.source && l.amount>0 && l.target<=4
+-    focus:=i==g.b.lead || lethal || l.block>0
++    lethal:=victim.hp<=0 && victim.killer==l.source && l.amount>0 && l.target<=4 &&
++            g.s.hero[l.target-1].dead!=0
++    focus:=i==g.b.lead || lethal || l.block>0 || (l.intended!=l.target && l.source<10)
+     major:=focus || l.source<10
+-    a:=1-smooth_step((dt-3)/17)
+-    if !focus {a*=major ? .58 : .43}
++    life:=focus ? f32(17) : (major ? f32(13) : f32(8))
++    a:=1-smooth_step((dt-3)/life)
++    if !focus {a*=major ? .65 : .36}
++    if a<=.01 {return}
+     if g.b.deaths>g.b.shown && !lethal {a*=.57}
+     if l.kind==3 {
+         if l.amount==0 {return}
+         k:=smooth_step(dt/16)
+         r:=v.cel*(major ? .15 : .072)
+         if l.heal>0 && int(g.reserve[Hit_Share_Byte+i])>1 {
+             iris(x,y-r*k,r*(.55+k),r*.36,0,6.283,max(.9,r*.059),c,a)
+             glow(x,y+r*.35,r*1.45,r*1.09,c,a*.42)
++            if major {healing_bells(v,l,x,y,r,dt,a,c)}
+         } else {
+             side:=f32(faction(l.target))
+@@ -211,34 +217,33 @@ impact_art :: proc(v:Stage,i:int,x,y,px,py:f32,c:int) {
+     stopped:=blocked>0 && (l.block>0 || l.amount==0 || glass>0)
+-    energy:=clamp(.49+l.hit.j*.023,.56,1.46)
+-    r:=v.cel*(focus ? .219 : (major ? .128 : .071))*(.68+.32*l.guide.energy)*energy
++    energy:=clamp(.54+l.hit.j*.024,.58,1.38)
++    r:=v.cel*(focus ? .236 : (major ? .135 : .066))*(.68+.32*l.guide.energy)*energy
+     if lethal {r*=1.25}
+     if l.amount==0 && !focus {r*=.72}
+-    peak:=1-smooth_step((dt-2)/5)
++    peak:=1-smooth_step((dt-2)/(stopped ? f32(7) : f32(4)))
+     if v.reduced {peak*=.68}
+     dx,dy:=x-px,y-py
+     speed:=math.sqrt(dx*dx+dy*dy)
+     nx,ny:=-l.hit.nx,-l.hit.ny
+     if speed>.001 {nx,ny=dx/speed,dy/speed}
+     tint:=stopped ? (glass>0 ? 0xa0edff : 0xffdf95) : c
+     if peak>0 {
+-        glow(x,y,r*1.18,r*.91,tint,a*peak*.68)
++        glow(x,y,r*1.24,r*.83,tint,a*peak*.74)
+     }
+     if stopped {
+         bend:=r*(.24+.32*peak)
+         steel_arc(x,y,nx,ny,r*(.79+dt*.019),bend,max(1,r*.16),tint,a)
+         if glass>0 {steel_arc(x-nx*r*.13,y-ny*r*.13,nx,ny,r*.81,bend,r*.063,Ivory,a*.79)}
+         if l.block>0 && peak>0 {wing(x,y,r*.91,-nx,.50,tint,a*peak*.86)}
++        if focus && peak>0 {ink_shock(x,y,nx,ny,r,tint,a*peak,true)}
+     } else if l.kind==0 && peak>0 {
+-        // A single advancing chip with an ink edge, not a second arrow.
+-        chip:=r*(.11+.18*peak)
+-        span:=r*(.39+.86*peak)
+-        gx,gy:=x+nx*span*.44,y+ny*span*.44
+-        tri(gx,gy,x-nx*span-ny*chip,y-ny*span+nx*chip,x-nx*span+ny*chip,y-ny*span-nx*chip,0x512d24,a*peak)
+-        tri(gx,gy,x-nx*span*.84-ny*chip*.69,y-ny*span*.84+nx*chip*.69,x-nx*span*.66+ny*chip*.55,y-ny*span*.66-nx*chip*.55,Ivory,a*peak)
+-        line(x-ny*span*.62,y+nx*span*.62,x+ny*span*.42,y-nx*span*.42,max(.8,r*.055),c,a*peak)
++        ink_shock(x,y,nx,ny,r*(.68+.32*peak),c,a*peak,false)
+     } else if l.kind==1 {
+         if major {spill(v,x,y,v.cel,c,a*.82)}
+-        blossom(x,y,r,dt,a,c,l.slow || l.job==6)
++        if chime_lane(l) {
++            wave:=r*(.36+smooth_step(dt/12))
++            iris(x,y,wave,wave*.67,-2.6,5.6,max(.9,r*.09),c,a)
++            iris(x,y,wave*.68,wave*.46,.1,5.1,max(.8,r*.043),Ivory,a*.86)
++        } else {blossom(x,y,r,dt,a,c,l.slow || l.job==6)}
+     } else if peak>0 {
+         if l.source==6 {
+             steel_arc(x,y,nx,ny,r*.52,r*.78,max(1,r*.13),c,a*peak)
+@@ -251,25 +256,26 @@ impact_art :: proc(v:Stage,i:int,x,y,px,py:f32,c:int) {
+         glow(x,y+r*.83,r*1.25,r*.23,c,a*peak*.43)
+     }
+     if v.reduced || dt>=18 || a<=.025 {return}
+-    count:=focus ? 8 : (major ? 4 : 2)
++    count:=focus ? 8 : (major ? 4 : 1)
++    ash:=l.kind==1 && !stopped && !chime_lane(l) && !l.slow && l.job!=6
+     for j in 0..<count {
+-        age:=clamp(dt/(10+f32(j%4)*2.6),0,1)
++        age:=clamp(dt/((ash ? f32(11) : f32(8))+f32(j%4)*2.3),0,1)
+         if age>=1 {continue}
+         k:=f32(j)
+         angle:=k*2.399+f32(l.key%23)*.11
+-        reach:=r*(.76+f32(j%3)*.33)
+-        along:=stopped ? -abs(math.cos(angle)) : .28+math.cos(angle)*.71
++        reach:=r*(.78+f32(j%3)*.37)
++        along:=stopped ? -abs(math.cos(angle)) : .42+math.cos(angle)*.65
+         across:=math.sin(angle)
+         ex:=x+(nx*along-ny*across)*reach
+         ey:=y+(ny*along+nx*across)*reach*.69+r*.51
+-        if l.kind==1 && !stopped {ey+=r*.53}
++        if ash {ey+=r*(.67+.23*f32(j%3))}
+         shard:=flight(l.kind,l.key+991+j*43,x,y,ex,ey,age,l.strength,r)
+         length:=max(.01,math.sqrt(shard.dx*shard.dx+shard.dy*shard.dy))
+-        span:=r*(stopped ? .41 : (l.kind==1 ? .14 : .24))*(1-age)
++        span:=r*(stopped ? .44 : (l.kind==1 ? .15 : .26))*(1-age)
+         u,q:=shard.dx/length*span,shard.dy/length*span
+         fade:=a*(1-age)
+-        if l.kind==1 && !stopped {glow(shard.x,shard.y,r*.14,r*.12,tint,fade*.68)}
++        if ash {glow(shard.x,shard.y,r*.17,r*.14,tint,fade*.79)}
+         line(shard.x-u,shard.y-q,shard.x,shard.y,max(.7,shard.radius*.49),tint,fade)
+         if major {oval(shard.x,shard.y,max(.6,shard.radius*.34),max(.6,shard.radius*.34),Ivory,fade)}
+     }
+ }

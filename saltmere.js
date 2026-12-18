@@ -1,0 +1,184 @@
+const $ = id => document.getElementById(id);
+const filmNotes = {
+  trailer: ['The Bells of Saltmere', 'A 30-second cut of the released game, with its own score and sound effects.'],
+  gameplay: ['Hold the bridge', 'The full Bell Bridge scenario, from five Gold and a party of four to a new job for Bram.'],
+  director: ['Two cameras, one clash', 'The trained view plays above the fixed view. Both show the same actions at the same time.'],
+  farewell: ['Farewell, Odo', 'A separate run at Gull Abbey. Watch how Odo’s loss carries over to the party screen.'],
+};
+
+const cinema = $('cinema');
+const player = $('player');
+const pair = $('pair');
+
+function playFilm(link) {
+  const key = link.dataset.film;
+  const [title, note] = filmNotes[key];
+  pair.pause();
+  cinema.dataset.film = key;
+  $('film-title').textContent = title;
+  $('film-description').textContent = note;
+  $('download').href = link.href;
+  player.poster = 'images/' + key + '.webp';
+  player.src = link.href;
+  player.setAttribute('aria-label', title);
+  const track = document.createElement('track');
+  track.kind = 'captions';
+  track.label = 'English';
+  track.srclang = 'en';
+  track.src = 'captions/' + key + '.vtt';
+  player.replaceChildren(track);
+  cinema.showModal();
+  player.play().catch(() => {}); // Native controls still allow playback.
+}
+
+for (const link of document.querySelectorAll('a[data-film]')) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !cinema.showModal) return;
+    event.preventDefault();
+    playFilm(link);
+  });
+}
+$('close').onclick = () => cinema.close();
+cinema.addEventListener('click', event => {
+  if (event.target !== cinema) return;
+  const box = cinema.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) cinema.close();
+});
+cinema.addEventListener('close', () => {
+  player.pause();
+  player.removeAttribute('src');
+  player.replaceChildren();
+  player.load();
+});
+
+// Both takes are in one movie, stacked vertically. Selecting a take never
+// changes the clock. The poster shows the same two frames before decoding.
+const seek = $('seek');
+const icon = id => '<svg aria-hidden="true"><use href="#icon-' + id + '"/></svg>';
+function take(patched) {
+  pair.parentElement.classList.toggle('patched', patched);
+  $('before').setAttribute('aria-pressed', String(!patched));
+  $('after').setAttribute('aria-pressed', String(patched));
+  $('take-label').textContent = patched ? 'After' : 'Before';
+}
+$('before').onclick = () => take(false);
+$('after').onclick = () => take(true);
+function motionLabel() {
+  $('motion').innerHTML = icon(pair.paused ? 'play' : 'pause');
+  $('motion').setAttribute('aria-label', (pair.paused ? 'Play' : 'Pause') + ' comparison clip');
+}
+$('motion').onclick = async () => {
+  if (!pair.paused) return pair.pause();
+  try { await pair.play(); }
+  catch { $('motion').title = 'Cannot play the clip. The still comparison is available.'; }
+};
+pair.addEventListener('play', motionLabel);
+pair.addEventListener('pause', motionLabel);
+pair.addEventListener('timeupdate', () => {
+  if (!pair.paused) seek.value = Math.floor(pair.currentTime * 15);
+});
+function seekFrame() { pair.currentTime = (Number(seek.value) + 0.3) / 15; }
+seek.addEventListener('input', () => {
+  pair.pause();
+  if (pair.readyState) seekFrame();
+  else {
+    pair.addEventListener('loadedmetadata', seekFrame, {once:true});
+    if (pair.networkState !== pair.NETWORK_LOADING) pair.load();
+  }
+});
+new IntersectionObserver(entries => {
+  if (!entries[0].isIntersecting) pair.pause();
+}).observe(pair);
+document.addEventListener('visibilitychange', () => { if (document.hidden) pair.pause(); });
+
+// Apply to an allowlisted set of inputs. The patch, preimages and expected
+// hashes all ship with the static site. No model or account is involved.
+async function read(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw Error('Missing replay data');
+  return response.text();
+}
+async function sha256(text) {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+}
+function excerpt(patch) {
+  const rows = patch.split('\n');
+  const end = rows.findIndex(line => line.startsWith('+') && line.includes('burning_core('));
+  if (end < 1) throw Error('Missing fireball hunk');
+  const begin = rows.lastIndexOf('     case 1:', end);
+  $('sample').replaceChildren(...rows.slice(begin, end + 1).map(raw => {
+    const line = document.createElement('span');
+    line.className = raw.startsWith('-') ? 'del' : raw.startsWith('+') ? 'add' : '';
+    line.textContent = raw.slice(0, 1) + ' ' + raw.slice(1).replace(/^    /, '');
+    return line;
+  }));
+}
+async function initReplay() {
+  const names = ['flourish.odin', 'volley_art.odin'];
+  const button = $('apply');
+  const status = $('status');
+  const [patch, manifest, ...texts] = await Promise.all([
+    read('replay/motion.patch'), read('replay/expected.json'),
+    ...names.map(name => read('replay/before/' + name)),
+  ]);
+  const expected = JSON.parse(manifest);
+  excerpt(patch);
+  let matched = false;
+  function reset() {
+    matched = false;
+    button.innerHTML = icon('play') + 'Apply patch';
+    status.className = '';
+    status.textContent = 'Local replay · no API calls';
+    $('digests').replaceChildren();
+    $('after').disabled = true;
+    take(false);
+  }
+  button.addEventListener('click', async () => {
+    if (matched) return reset();
+    button.disabled = true;
+    status.textContent = 'Applying and checking…';
+    try {
+      const {planAnchored} = await import('./vendor/patchling/applydiff.js');
+      const files = Object.fromEntries(names.map((name, i) => [name, texts[i]]));
+      const plan = planAnchored(patch, files);
+      if (plan.pending.length || plan.hunks.length !== 14 || Object.keys(plan.files).length !== 2 ||
+          !plan.hunks.every(h => h.status === 'matched')) throw Error('Unmatched hunk');
+      for (const name of names) {
+        const digest = await sha256(plan.files[name]);
+        if (digest !== expected[name]) throw Error('Different output');
+      }
+      $('digests').replaceChildren(...names.map(name => {
+        const item = document.createElement('li');
+        item.textContent = name + ' · SHA-256 ' + expected[name];
+        return item;
+      }));
+      status.className = 'ok';
+      status.textContent = plan.hunks.length + '/14 hunks · both files match';
+      button.innerHTML = icon('reset') + 'Reset';
+      $('after').disabled = false;
+      take(true);
+      matched = true;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && pair.paused) {
+        pair.play().catch(() => {});
+      }
+    } catch {
+      status.textContent = crypto.subtle ? 'Could not verify this patch. Reload to retry.' : 'Open over HTTPS or localhost to check hashes.';
+    } finally { button.disabled = false; }
+  });
+  button.disabled = false;
+}
+initReplay().catch(() => {
+  $('sample').textContent = 'The saved diff is available on GitHub.';
+  $('status').textContent = 'Reload to retry.';
+});
+$('copy').onclick = async () => {
+  let message = 'Copied';
+  try { await navigator.clipboard.writeText($('commands').textContent); }
+  catch {
+    getSelection().selectAllChildren($('commands'));
+    message = 'Text selected';
+  }
+  $('copy').textContent = message;
+  setTimeout(() => { $('copy').innerHTML = icon('copy') + 'Copy'; }, 1800);
+};

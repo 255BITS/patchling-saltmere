@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a2c">
+<title>Campaign</title>
+<link rel="stylesheet" href="bridge.css">
+<link rel="icon" href="../mark.svg"></head><body>
+<main id="frame">
+<header>
+<div id="status"><strong id="title"></strong><span id="wallet"></span><span id="tally"></span></div>
+<div id="goal"></div>
+<nav id="tools" aria-label="Playback">
+<button id="pause" type="button">Pause</button>
+<button id="speed" type="button" title="Playback speed">1×</button>
+<button id="mute" type="button" aria-pressed="false">Sound off</button>
+</nav>
+<nav id="extra" aria-label="Campaign"></nav>
+</header>
+<section id="stage">
+<div id="order" aria-label="Turn order">
+<div id="current"><b>Now</b><img hidden alt=""><span></span></div>
+<div id="following"><b>Next</b><img hidden alt=""><span></span></div>
+</div>
+<canvas id="screen" aria-label="Campaign field"></canvas></section>
+<section id="ribbon" aria-live="polite" aria-atomic="true">
+<img id="avatar" alt="" hidden><div><strong id="action"></strong><span id="detail"></span></div>
+</section>
+</main>
+<dialog id="sheet" aria-labelledby="sheettitle" aria-describedby="body">
+<div id="bar">
+<div id="rowtitle"><div id="barcopy"><div id="chapter"></div><h2 id="sheettitle" tabindex="-1" autofocus></h2></div>
+<span id="funds"></span><button id="close" type="button">Field</button></div>
+<nav id="tabs" aria-label="Between battles"></nav>
+</div>
+<div id="spread">
+<div id="officers" role="group" aria-label="Company roster" hidden></div>
+<div id="reading">
+<div id="debrief" hidden><img hidden alt=""><div><strong></strong><span></span></div></div>
+<article><img id="portrait" hidden alt=""><div><div id="profile"></div><p id="body"></p><div id="loadout" hidden></div>
+<button id="pathLink" type="button" hidden>Class paths</button></div><i id="duelist" aria-hidden="true" hidden></i></article>
+<div id="baggage" hidden></div>
+<div id="sceneEntry" hidden><canvas id="preview" aria-label="Selected hex layout" hidden></canvas>
+<button type="button" id="lookAhead">Preview clash</button></div></div>
+<div id="cards" role="group" aria-label="Actions"></div>
+</div>
+<div id="receipt" role="status" aria-live="polite" hidden></div>
+</dialog>
+<dialog id="commit" aria-labelledby="verify" aria-describedby="effect">
+<div id="accepthead"><img id="signer" alt=""><div><div id="purpose"></div><h2 id="verify"></h2></div></div>
+<p id="effect"></p><p id="cost"></p>
+<button id="tryIt" type="button">Try before choosing</button>
+<div id="commitbuttons"><button id="cancel" type="button" autofocus>Back</button><button id="authorize" type="button">Confirm</button></div>
+</dialog>
+
+<dialog id="career" class="annex" aria-labelledby="careerName">
+<div class="annexbar"><img id="careerFace" alt=""><div><small>Class paths</small><h2 id="careerName"></h2></div><button type="button" id="treeExit" autofocus>Back</button></div>
+<div id="treeInside">
+<div id="branchArt" aria-hidden="true"><i></i></div>
+<div id="family">
+<div id="trunk"></div>
+<div id="limbs"><section></section><section></section></div>
+<div id="jobDetails" role="status" aria-live="polite"><small></small><h3></h3><p></p><strong></strong></div>
+</div>
+</div>
+</dialog>
+<dialog id="vision" class="annex" aria-labelledby="visionTitle">
+<div class="annexbar"><div><small id="whatIf">Practice • No Gold spent</small><h2 id="visionTitle">A possible clash</h2></div><button type="button" id="visionExit" autofocus>Back</button></div>
+<div id="dreamTabs" role="group" aria-label="Choose a simulation"><button type="button"></button><button type="button"></button></div>
+<div id="projection">
+<section id="theater">
+<canvas id="glimpse" aria-label="Replay of the simulated encounter"></canvas>
+<div id="transport"><button type="button" id="visionPlay">Pause</button><input type="range" min="0" max="1" step="1" value="0" aria-label="Scrub practice replay" id="visionSeek"><output id="visionTime"></output></div>
+<div id="visionCaption"><strong></strong><span></span></div>
+<button type="button" id="laterReveal" hidden></button>
+<div id="tacticTrial" hidden>
+<div id="tacticSwitch" role="group" aria-label="Ally training in this replay">
+<div><b>Ally tactics</b><small>16 networks</small></div>
+<button id="trialOn" type="button" aria-pressed="true">Trained</button>
+<button id="trialOff" type="button" aria-pressed="false">Off</button>
+</div>
+<div id="trialDelta" role="status"></div>
+</div>
+</section>
+<section id="projectionInfo">
+<div id="dreamMatch"><small>After this clash</small><strong id="visionResult"></strong></div>
+<div id="riskTable"></div><div id="comparison"></div>
+<div id="outlook"><strong></strong><span></span></div>
+<details id="activity"><summary>How the vision works</summary><p></p><div></div></details>
+</section>
+</div>
+<p id="visionError" hidden role="status"></p>
+</dialog>
+<div id="loading" role="status">Preparing the campaign…</div>
+<script src="loading.js" data-images="56"></script>
+<script src="bridge.js" type="module"></script>
+</body></html>

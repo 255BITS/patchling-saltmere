@@ -1,0 +1,1661 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071523">
+<title>ParticleGAN • Inside the battle</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#071523;--gold:#ffda92;--jade:#9be6d0;--line:#88b4c34f;--mist:#b6cdd8;--coral:#ffab8a}
+body{margin:0;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#faf0dc;background:radial-gradient(ellipse at 10% -25%,#1a4454,transparent 60%),var(--ink)}
+[hidden]{display:none!important}
+main{width:min(1180px,93vw);margin:24px auto 60px}
+header,nav,.top,.links,.split,.scrub,.line{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:15px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold);font:bold 19px/1.3 Georgia,serif}
+.brand:before{content:"";width:12px;height:12px;background:var(--gold);transform:rotate(45deg);box-shadow:inset 0 0 0 2px #d59850,inset 0 0 0 4px #15364e}
+a{color:var(--jade);font-weight:650;text-decoration-thickness:1px;text-underline-offset:4px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.1;font-weight:600;margin:0;color:#ffefcd}
+h1{font-size:clamp(35px,4vw,56px)}h2{font-size:clamp(26px,2.65vw,34px)}h3{font-size:23px}
+p{margin:7px 0 12px;color:#d4e6ec}small,.label{font:700 12px/1.4 system-ui;letter-spacing:.09em;text-transform:uppercase;color:var(--mist)}
+#hero{display:flex;align-items:center;justify-content:space-between;gap:30px;margin:32px 0 27px}
+#hero p{max-width:670px;font-size:17px;margin:12px 0 0;color:var(--mist)}
+#faces{display:flex;max-width:40%;height:128px;flex:1;gap:3px;justify-content:flex-end}
+#faces img{min-width:0;max-width:23%;object-fit:cover;object-position:50% 37%;border-bottom:3px solid var(--gold);border-radius:3px}
+button,select,input{font:inherit;accent-color:var(--gold)}
+button,select{cursor:pointer;background:#0e3047;border:1px solid #648198;color:#faf3dc;border-radius:5px;padding:8px 14px;font-weight:620;min-height:42px}
+button:hover,a:hover{color:#f9d486}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffe2a3;outline-offset:2px}
+button[aria-pressed=true]{background:#265468;border-color:#deb980;box-shadow:inset 3px 0 var(--gold);color:#fff0cf}
+#controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,350px);align-items:center;gap:10px;border-block:1px solid var(--line);padding:13px 0}
+#tabs{display:flex;gap:6px;flex-wrap:wrap}
+#tabs button{font-size:15px}#model{width:100%;color:#ffe3af;max-width:100%}
+.study{margin-top:18px;padding:24px;border:1px solid #638895;border-radius:7px;background:linear-gradient(128deg,#13354c,#0b2034 80%);box-shadow:0 12px 32px #010d1b47}
+#band{margin-bottom:5px;color:var(--gold)}
+#desc{max-width:820px}
+#metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 22px;margin:20px 0 17px}
+.bar b{font-size:21px;color:#f8e6bd;margin-right:6px}
+.bar span{font-size:14px;color:#c9deea}
+.track{height:6px;width:100%;background:#031626;border-radius:3px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;background:linear-gradient(90deg,#5fabb9,#a5e6d1)}
+#explain,#explain2,#seed,#archive,#modelHash,#summary{font-size:14px;color:var(--mist)}
+#pair{border-top:1px solid var(--line);padding-top:20px}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.trip{min-width:0}
+.trip h3{font-size:20px}
+.trip .split{margin:0 0 9px}
+.trip strong{color:var(--jade);font-size:14px}
+#off{color:var(--coral)}
+canvas{display:block;width:100%;aspect-ratio:1.66;background:#061722;border:1px solid #558192;border-radius:4px}
+.trace{min-height:47px;font-size:15px;border-left:3px solid #8ad3cc;padding:5px 12px;margin:10px 0;background:#091e32}
+#trace1{border-color:var(--coral)}
+.scrub{gap:10px;margin-top:6px}
+#play{width:94px}#cursor{height:42px;flex:1;min-width:95px}
+output{min-width:61px;color:var(--gold);font-weight:700}
+#summary{margin-bottom:17px}
+#effectsView{justify-content:flex-start;gap:8px;margin:4px 0 13px}
+#effectsView button{font-size:14px;color:var(--jade)}
+#effectsView button:disabled{color:#b4c9cf;opacity:.75;cursor:default}
+#beats{gap:6px;justify-content:flex-start;flex-wrap:wrap}
+#beats button{font-size:13px;min-height:36px;padding:7px 11px}
+#beats button[aria-pressed=true]{color:#ffe4ad;background:#604326;border-color:#f5c878}
+#moment,#artCheck{color:#f0fbfa;font-size:15px;line-height:1.52;margin:12px 0}
+#moment{scroll-margin-top:48px;border-left:3px solid #f9cd78;padding:7px 13px;background:#071a2d}
+#artCheck:empty{display:none}
+#effectsView #compareArt,#effectsView #jump{color:#ffda92;border-color:#d5ad72}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:8px;border-bottom:1px solid var(--line)}
+th{color:var(--mist);font-size:14px;font-weight:600}
+td:first-child{font-weight:600;color:#ffdda3}
+tr.changed{background:#28516166}
+#outlooks{padding:20px 0;margin-bottom:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#outlooks #caseSeed,#outlooks .fine{font-size:14px;color:var(--mist)}
+#outlooks #predictionState{color:#fae4b3}
+#outlooks #reveal{margin-top:15px;background:#205350}
+#outlooks #reveal:disabled{background:#112e40;color:#b0c6c8;cursor:default}
+#forecastGrid .mini small{display:block;color:var(--mist);text-transform:none;letter-spacing:normal;font-weight:400}
+#outlooks table{table-layout:fixed}
+#outlooks th:first-child{width:30%}
+#outlooks th:nth-child(2){width:42%}
+#outlooks tr.changed td:first-child{box-shadow:inset 3px 0 #fbd58b}
+#study strong{color:var(--jade)}
+#clips{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:24px;border-top:1px solid var(--line);padding-top:18px}
+#clips video{width:100%;max-height:58vh}
+#secondary{margin:24px 0}
+#secondary p{max-width:870px}
+#modelHash,code{overflow-wrap:anywhere}
+#modelHash{padding-top:15px;border-top:1px solid var(--line);margin-bottom:0}
+#numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:23px 0}
+#numbers strong{font:600 34px/1 Georgia;color:var(--gold);display:block}
+#numbers span{font-size:15px;color:#c3dbe5}
+#leader{margin:0 0 10px}
+#decision{margin:17px 0 4px;padding:0 15px;background:#081a2b;border:1px solid var(--line);border-radius:6px}
+#decision summary{cursor:pointer;color:var(--gold);font-weight:700;padding:14px 0}
+#decision .line{margin:6px 0 12px}
+#decision .fine{font-size:14px;color:var(--mist);margin:12px 0 17px}
+#decision table{table-layout:fixed}
+#decision th,#decision td{text-align:right}
+#decision :is(td,th):first-child{width:8%;text-align:left}
+#decision td:nth-child(5){color:var(--jade)}
+#decision td:nth-child(6){color:var(--coral)}
+.share{display:inline-block;min-width:64%;padding-bottom:5px;background:linear-gradient(90deg,#f2bd67 var(--ratio),#4784ab var(--ratio)) left bottom / 100% 4px no-repeat}
+#sampling{color:var(--jade);font-weight:600}
+#decision .picker{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+#particle{min-width:70px;margin:0;height:38px;flex:1}
+#resetParticle:disabled{opacity:.64;cursor:default}
+@media(max-width:650px){
+ #decision{padding:0 6px;margin-inline:-7px}
+ #decision :is(td,th){padding:8px 1px;font-size:12px;white-space:nowrap}
+ #decision :is(td,th):first-child{width:6%}
+ #decision .line,#decision .picker{gap:6px}
+ #decision span.share{min-width:100%}
+ #decision .fine,#decision p,#decision summary{font-size:13px}
+ #decision button{padding:6px}
+ #decision output{font-size:14px}
+ #resetParticle{width:100%}
+}
+#teams{margin:12px 0 20px;padding:0 18px;border:1px solid #58897f;border-radius:6px;background:#103035}
+body[data-preview] :is(nav a[download],#controls,#rankings,#numbers,#secondary,#foot,#solo){display:none!important}
+body[data-preview]:not([data-teams]) .study{display:none}
+#training{margin:-10px 0 20px;padding:0 18px 0;border-radius:6px;border:1px solid #917043;background:#1b2935}
+#training summary{cursor:pointer;padding:14px 0;color:var(--gold);font-weight:650}
+#training summary:focus-visible{outline:3px solid var(--gold)}
+#training p{font-size:15px;max-width:890px}
+#training h3{font-size:21px;margin-top:20px}
+#training th:not(:first-child),#training td:not(:first-child){text-align:right}
+#training table{max-width:760px}
+#training .fine{font-size:14px;color:var(--mist);margin:12px 0 18px}
+#origins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:760px;margin:16px 0}
+#origins div{background:#0b1c2c;padding:10px;border-top:2px solid var(--line);border-radius:4px}
+#origins b{display:block;color:var(--gold);font-size:18px}
+#origins div[data-new]{border-top-color:var(--jade)}
+#origins div[data-new] b{color:var(--jade)}
+#origins span{font-size:13px;color:#c2dbe9}
+body[data-cut] #training{display:none}
+@media(max-width:650px){
+ #training{padding:0 9px}
+ #training summary{font-size:15px}
+ #training h3{font-size:19px}
+ #training :is(p,.fine){font-size:13px}
+ #training :is(th,td){padding-inline:4px}
+ #origins{gap:5px}
+ #origins div{padding:6px}
+ #origins b{font-size:15px}
+ #origins span{font-size:12px}
+}
+#teams summary{font-weight:650;color:var(--jade);cursor:pointer;padding:14px 0}
+#teams summary:focus-visible{outline:3px solid var(--gold)}
+#teams h3{font-size:21px}
+#teams button{background:#173e47;border-color:#659998}
+#teams #trialButton{background:#ffdc99;border-color:#ffe7c8;color:#1c2627;white-space:nowrap}
+#teams button:disabled{opacity:.7;cursor:progress}
+#trialStatus,#teams .legend{font-size:14px;line-height:1.43;color:#c4d9df;max-width:870px}
+#trialProgress{width:100%;height:12px}
+#impactSheet{padding-bottom:16px}
+#impactSheet td:not(:first-child),#impactSheet th:not(:first-child){text-align:right}
+#impactSheet .count{display:inline-block;min-width:min(12vw,125px);padding-bottom:5px;background:linear-gradient(90deg,#93dac9 var(--score),#071f27 var(--score)) left bottom / 100% 4px no-repeat}
+#impactSheet tr.changed .count{background-image:linear-gradient(90deg,#fcd080 var(--score),#071f27 var(--score))}
+#allyDelta,#rivalDelta{font-size:15px;max-width:830px}
+#teamShots{justify-content:flex-start;gap:8px}
+#survey{padding:4px 0 6px;margin:0 0 16px;border-bottom:1px solid #64958e}
+#groupTabs,#rankTabs{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+#individual{border-bottom:1px solid #64958e;margin:0 0 15px;padding-bottom:4px}
+#individual summary{padding:6px 0 14px}
+#individual table{max-width:840px;margin-bottom:10px;font-variant-numeric:tabular-nums}
+#individual :is(td,th):not(:first-child){text-align:right}
+#individual td{padding-block:4px}
+#individual td:nth-child(2){font-weight:700;color:var(--gold)}
+#individual td:nth-child(3){color:var(--jade)}
+#individual td:nth-child(4){color:var(--coral)}
+#individual td button{min-height:42px;text-align:left;width:100%;font-weight:550;background:#102c3b;
+ border:1px solid #376273;padding:8px 12px;white-space:normal;text-wrap:balance;line-height:1.2}
+#individual td button:hover,#individual td button[aria-current=true]{background:#1c464a;border-color:var(--gold)}
+#rankHead{font:600 clamp(17px,2vw,23px)/1.3 Georgia,serif;color:#fff1ca;margin:10px 0}
+#singleStudy{font-size:14px;line-height:1.45;border-left:3px solid var(--gold);padding:10px 14px;color:#e3f4f4;
+ background:#102839;margin-bottom:14px;max-width:950px}
+#singleStudy a{color:var(--gold);display:inline-block}
+body:is([data-teams],[data-cut]) #singleStudy{display:none}
+@media(max-width:590px){
+ #individual table{font-size:13px}
+ #individual td button{padding:6px}
+ #individual th{font-size:12px}
+}
+:is(#groupTabs,#rankTabs) button{padding:6px 10px;min-height:38px}
+:is(#groupTabs,#rankTabs) button[aria-pressed=true]{color:#122639;background:#fcd080;border-color:#ffda92}
+#surveyHead{font:600 clamp(17px,2vw,23px)/1.3 Georgia,serif;color:#fff1ca;margin:10px 0}
+#survey :is(th,td):not(:first-child){text-align:right}
+#survey table{max-width:840px}
+#survey tbody tr:first-child{color:var(--gold);font-weight:700}
+#survey .count{display:inline-block;min-width:min(14vw,130px);padding-bottom:4px;background:linear-gradient(90deg,#93dac9 var(--score),#071f27 var(--score)) left bottom/100% 3px no-repeat}
+#survey tr:first-child .count{background-image:linear-gradient(90deg,#fcd080 var(--score),#071f27 var(--score))}
+#survey .label{color:var(--jade)}
+@media(max-width:650px){
+ :is(#groupTabs,#rankTabs){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ :is(#groupTabs,#rankTabs) button{min-height:40px;padding:4px;font-size:12px}
+ #teams #surveyHead{font-size:17px}
+ #survey .count{min-width:68px}
+ #survey table{font-size:12px}
+}
+#pair{scroll-margin-top:14px}
+#seeTurn{margin-top:16px;color:#142b3a;border-color:#ffe8a7;background:var(--gold)}
+#shortCut{display:none}
+body[data-cut] #shortCut{display:block;margin-bottom:10px}
+body[data-cut] :is(header,#hero,#numbers,#teams,#controls,.study>.top,#desc,#metrics,#explain,#clips,#accuracy,#modelHash,#effectsView,#beats,#moment,#pair>.line,#pair>table,#decision,#foot,#rankings,#secondary,#artCheck,#explain2){display:none!important}
+body[data-cut] main{margin-top:12px}
+body[data-cut] .study{padding:14px;margin-top:0}
+body[data-cut] #pair{border:0;padding:0}
+body[data-cut] .scrub{flex-wrap:nowrap}
+body[data-cut] .trip .split{margin-bottom:5px;gap:4px}
+body[data-cut] .trace{margin:5px 0;line-height:1.3;min-height:48px}
+body[data-cut] #summary{margin-bottom:0}
+body[data-cut] #seed{margin:0}
+body[data-cut][data-ready] #seed{display:none}
+body[data-cut]:not([data-ready]) :is(.maps,.scrub,#summary){visibility:hidden}
+#shortCut .line{gap:4px 12px}
+#cutSide{float:left;width:70px;height:70px;object-fit:cover;object-position:50% 34%;border:1px solid #ffda92;border-radius:4px;margin:1px 13px 7px 0}
+#shortCut:after{clear:both;content:"";display:block}
+body[data-cut] .trip .split{flex-wrap:nowrap}
+body[data-cut] .trip .split strong{flex-shrink:0}
+body[data-cut] .trip .split h3{font-size:clamp(15px,2.02vw,20px)}
+body[data-cut] .trace{border-left-color:#9bb2cd}
+body[data-cut] .trip[data-won=yes] .trace{border-left-color:var(--gold)}
+body[data-cut] .trip[data-won=yes] strong{color:var(--gold)!important}
+body[data-cut] .trip[data-won=no] strong{color:var(--coral)!important}
+body[data-cut] .trip[data-won=yes] canvas{border-color:#ddb973}
+body[data-cut] .trip[data-won=no] canvas{border-color:#ad755e}
+#shortCut h2{font-size:clamp(20px,2.3vw,31px)}
+#cutLabel{color:var(--gold);margin-bottom:4px}
+#cutLinks{display:flex;align-items:center;gap:14px}
+#closeCut{font-size:15px;padding:5px 9px}
+#cutTitle{margin-right:auto}
+body[data-cut] #next{color:var(--gold)}
+@media(max-width:650px){
+ body[data-cut] main{margin-top:6px;width:97vw}
+ body[data-cut] .study{padding:7px}
+ body[data-cut] .maps{gap:4px}
+ body[data-cut] .trace{font-size:12px!important;height:33px;min-height:33px!important;overflow:auto;line-height:1.2;padding:2px 6px}
+ body[data-cut] canvas{max-width:min(100%,45vh);margin:auto}
+ body[data-cut] .scrub{margin:2px -3px 0;gap:4px;padding:3px}
+ body[data-cut] #play,body[data-cut] #next{padding:5px 7px;font-size:13px}
+ #cutSide{width:55px;height:55px;margin:3px 9px 4px 0}
+ #cutLabel{font-size:11px;letter-spacing:.045em;margin:0}
+ body[data-cut] .trip .split strong{font-size:12px}
+ body[data-cut] .trip .split h3{font-size:15px}
+ #shortCut h2{font-size:18px}
+ #shortCut a,#closeCut{font-size:13px}
+ #cutLinks{gap:9px}
+ #closeCut{min-height:36px}
+ body[data-cut] #shortCut{margin-bottom:6px}
+}
+#solo{display:none}
+body[data-teams] #solo{display:block;margin-bottom:14px}
+body[data-teams] :is(#controls,.study>.top,#desc,#metrics,#explain,#clips,#accuracy,#modelHash){display:none!important}
+@media(max-width:650px){
+ #teams{padding:0 9px}
+ #teams summary{font-size:15px}
+ #teams :is(p,button,#trialStatus,.legend,#allyDelta,#rivalDelta){font-size:13px}
+ #teams :is(th,td){padding-inline:1px}
+ #teams h3{font-size:19px}
+}
+#rankings{padding-top:10px}
+#rankings button{background:none;border:0;padding:3px 0;color:#f6dfa9;font-size:15px;text-align:left;min-height:32px}
+#rankings summary{color:var(--gold);cursor:pointer;font-weight:650;padding:10px 0 14px}
+#loading{background:#122e43;padding:25px;border:1px solid var(--line)}
+#foot{margin-top:20px;border-top:1px solid var(--line);padding-block:15px}
+@media(max-width:910px){
+ #controls{grid-template-columns:1fr}
+ #hero{gap:10px}#faces{height:92px;max-width:31%}
+ #numbers strong{font-size:28px}
+ #metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .study{padding:16px}
+ #tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #tabs button{font-size:14px;padding:6px 3px}
+ #clips{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ main{margin-top:14px;width:94vw}
+ #hero{margin:22px 0 12px;display:block}#hero p{font-size:15px}
+ #faces{display:none}
+ .study{padding:12px}
+ .maps{gap:10px;grid-template-columns:minmax(0,1fr)}
+ .trip .split{display:flex;justify-content:space-between}
+ .trace{min-height:36px!important;font-size:14px!important;margin:5px 0}
+ #effectsView button{padding:6px 8px;font-size:13px}
+ #effectsView,#beats{flex-wrap:wrap}
+ #moment{font-size:13px;padding:6px 8px}
+ #beats button{font-size:12px;padding:5px 6px}
+ .scrub{position:sticky;bottom:0;background:#092036;padding:4px;box-shadow:0 -2px 12px #061527bb}
+ .trip h3{font-size:16px}
+ .trip strong,.trace{font-size:12px}.trace{padding:4px 6px;min-height:55px}
+ #numbers{margin:15px 0;gap:8px}
+ #numbers span{font-size:13px;line-height:1.27;display:block;margin-top:4px}
+ #numbers strong{font-size:25px}
+ #metrics{gap:10px 15px}
+ #metrics b{font-size:18px}#metrics span{font-size:12px}
+ #tabs{gap:4px}#tabs button{font-size:12px}
+ #explain,#explain2,#desc,#seed{font-size:14px}
+ nav{font-size:14px}
+ table{font-size:13px;line-height:1.32}th,td{padding:6px 4px;overflow-wrap:anywhere}
+ th{font-size:12px}
+ #rankings button{font-size:13px}
+ button{font-size:14px}
+ .scrub{gap:4px}#play{width:auto}
+ #cursor{min-width:48px}#next{padding-inline:6px}
+ .scrub button{padding-inline:7px}.scrub output{font-size:13px;min-width:51px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style><link rel="icon" href="../../mark.svg"></head>
+<body><main>
+<header><div class="brand" id="brand">Inside the battle</div><nav><a href="../">Play</a><a href="../../#how">How it works</a><a href="../actors.bin" download>Weights</a><a href="../networks.json" download>Layout</a></nav></header>
+<div id="hero"><div><h1>What changed the battle?</h1><p>Turn off one trained ParticleGAN network and watch the same army face the same field. These comparisons run in isolation. Your campaign stays untouched.</p>
+<button type="button" id="seeTurn" hidden>▶ Watch a battle turn</button></div><div id="faces"></div></div>
+<div id="loading" role="status">Loading the published study…</div>
+<div id="content" hidden>
+<div id="numbers"><div><strong id="total"></strong><span>trained networks</span></div><div><strong id="effects"></strong><span>field models that changed play</span></div><div><strong id="flips"></strong><span>field models that flipped a win</span></div></div>
+<details id="teams">
+<summary>Do trained tactics help? Compare both armies</summary>
+<div id="survey" hidden>
+<div class="label">Published edition · 2,700 starts · 10,800 games</div>
+<div id="groupTabs" role="group" aria-label="Compare by scenario">
+<button>All</button><button>Scenario 1</button><button>Scenario 2</button><button>Scenario 3</button></div>
+<p id="surveyHead" aria-live="polite"></p>
+<table aria-label="Outcome of linked tactics tests"><thead><tr><th>Tactics</th><th>Your wins</th><th>Parties</th><th>Deaths</th></tr></thead>
+<tbody id="surveyRows"></tbody></table>
+<p id="surveyTrade" class="legend"></p>
+<p class="legend">Each scenario starts 900 fresh parties. Each start plays four ways with the same equipment, terrain, physical rules and opening. Parties count distinct combinations of final HP, troop counts and deaths. Deaths count fallen allied officers across every start in the row.</p>
+</div>
+<details id="individual" hidden>
+<summary>Which models changed the winner?</summary>
+<div class="label">One network at a time · 89,100 additional games</div>
+<div id="rankTabs" role="group" aria-label="Individual models by scenario"></div>
+<p id="rankHead" role="status"></p>
+<p class="legend">Select a model to watch an example from the separate replay study. Each row compares all models active with just this one disabled. Gained and lost count your wins with it active, even on enemy rows. The effects overlap.</p>
+<table aria-label="Changed winners by individual network"><thead><tr><th>Model</th><th>Flips</th><th>Gained</th><th>Lost</th></tr></thead><tbody id="rankRows"></tbody></table>
+</details>
+<div class="line"><h3>Play 54 boards four ways</h3><button id="trialButton">Run the comparison</button></div>
+<p class="legend">Each army uses 16 tactical networks. Switch a side off to set its tactical scores to zero. All four trials share the same terrain, physics, flight model, starting equipment and Gold.</p>
+<progress hidden id="trialProgress" max="54" value="0" aria-label="Matched starts played"></progress>
+<p id="trialStatus" role="status">This runs here in your browser. No saved games or credits are used.</p>
+<div id="impactSheet" hidden>
+<h3>Your party’s results</h3>
+<table><thead><tr><th>Tactics</th><th>Wins</th><th>Survivors</th><th>Parties</th></tr></thead><tbody id="impactRows"></tbody></table>
+<p class="legend">Survivors are averaged across the set. Different HP, troop counts or deaths make a distinct final party.</p>
+<p id="allyDelta"></p><p id="rivalDelta"></p>
+<div id="teamShots" class="links" aria-label="Replay a matched board"></div>
+</div>
+</details>
+<details id="training" hidden>
+<summary>How did these armies train?</summary>
+<p id="plays"></p>
+<p id="cohort"></p>
+<h3>What made it into play</h3>
+<div id="origins"></div>
+<p id="candidates"></p>
+<h3>How many games did your party win?</h3>
+<p id="rule"></p>
+<table><thead><tr><th>Your victories</th><th>First set</th><th>Second set</th></tr></thead><tbody id="trainingRows"></tbody></table>
+<p id="fitReading"></p>
+<p class="fine">These were selection matches, before final prices and difficulty. Use <a href="#teams" id="tryTrained">Compare both armies</a> to test a new set on the published game. Terrain, legal moves, the clock and impact physics stay in force throughout.</p>
+</details>
+<div id="controls"><div id="tabs" role="group" aria-label="Network family"></div><select id="model" aria-label="Pick one trained network"></select></div>
+<section class="study">
+<div class="top"><div><div class="label" id="band"></div><h2 id="name"></h2></div><button id="nextModel">Next network →</button></div>
+<p id="desc"></p>
+<aside id="singleStudy" hidden><span id="singleScore"></span> <a href="#impact" id="seeRank">Compare all 33</a></aside>
+<div id="metrics"></div><p id="explain"></p>
+<section id="pair" hidden>
+<div id="shortCut">
+<img id="cutSide" alt="" hidden>
+<div class="line"><div class="label" id="cutLabel">Turning point</div>
+<div id="cutLinks"><a href="../">Play game</a><button type="button" id="closeCut">Explore model</button></div></div>
+<h2 id="cutTitle" aria-live="polite"></h2>
+</div>
+<button id="solo">← Back to one network</button>
+<div class="line"><h3 id="pairedTitle">One board, two replays</h3><div class="links"><button id="restore">Featured start</button><button id="another">Try a new seed</button></div></div>
+<p id="seed"></p>
+<div id="effectsView" class="links"><button id="compareArt" hidden>Compare the first volley</button><button id="jump" disabled>First change</button><button id="painted" aria-pressed="false">Show battle art</button></div>
+<div id="artCheck" role="status"></div>
+<div id="beats" class="links" aria-label="First observed differences" hidden></div>
+<div id="moment"></div>
+<div class="maps">
+<div class="trip"><div class="split"><h3>All models</h3><strong id="on"></strong></div><canvas width="880" height="530" id="first" aria-label="Movement with all models"></canvas><div class="trace" id="trace0"></div></div>
+<div class="trip"><div class="split"><h3 id="secondTitle">One disabled</h3><strong id="off"></strong></div><canvas width="880" height="530" id="second" aria-label="Movement without this model"></canvas><div class="trace" id="trace1"></div></div>
+</div>
+<div class="scrub"><button id="play">Replay</button><input id="cursor" type="range" min="0" max="100" value="100" step="1" aria-label="Seconds into both battles"><output id="time"></output><button id="next">Next hit</button></div>
+<p id="summary"></p>
+<table><thead><tr><th>Final party</th><th>All models</th><th id="secondColumn">One disabled</th></tr></thead><tbody id="results"></tbody></table>
+<details id="decision" hidden>
+<summary>Inside the first decision · 64 trained particles</summary>
+<div class="line"><h3 id="firstCall"></h3><button id="seeChoice">See this moment</button></div>
+<p id="replayMix"></p>
+<div class="picker"><label id="sampling" for="particle">Recorded decision</label><input id="particle" type="range" min="1" max="64" step="1" aria-label="Particle at this decision"><output id="particleId" for="particle"></output>
+<button id="resetParticle">Use recorded particle</button></div>
+<table aria-label="Policy scores"><thead><tr><th></th><th>Team</th><th>Unit</th><th>Share</th><th>Mix</th><th>Off</th></tr></thead><tbody id="decisions"></tbody></table>
+<p class="fine">Each row is one of four scores from −1 to +1. The game uses them to weigh legal actions. Mix shows the combined score. Off shows the same inputs with the selected network disabled. Slide through 64 alternatives for this instant. The two replays stay fixed.</p>
+</details>
+<p id="explain2">Moments show the earliest difference per category. Contacts use the exact simulation tick. The party and positions are sampled five times a second and on phase changes. Blue circles follow your numbered officers. Coral diamonds track opposing officers. Lines trace real hex visits. Darker hexes cost more to cross. Charts show movement and contact in the compiled game. All squads act autonomously.</p>
+</section>
+<section id="clips" hidden><video controls playsinline preload="none"></video><div><h3 id="clipTitle"></h3><p id="clipDetail"></p><a id="direct">Open film</a></div></section>
+<section id="accuracy" hidden>
+<div id="outlooks"><div class="line"><h3>Can it see the outcome?</h3><button id="predictAgain">Try a new start</button></div>
+<p id="caseSeed"></p><p id="predictionState" role="status"></p>
+<div id="forecastGrid" hidden>
+<table><thead><tr><th>First clash report</th><th>Predicted finish</th><th>Actual finish</th></tr></thead><tbody id="forecastRows"></tbody></table>
+<button id="reveal">Finish this scenario</button>
+<p class="fine">A new party takes the default route with no purchases or further orders. Each estimate averages 64 learned samples. We round HP and troops to whole numbers. The independent tests below show how reliable these estimates are across many scenarios.</p>
+</div></div><h3>Prediction error</h3><p id="study"></p><table><thead><tr><th>Metric</th><th>Trained model</th><th>Training average</th></tr></thead><tbody id="scores"></tbody></table></section>
+<p id="modelHash"></p>
+</section>
+<details id="rankings"><summary>Compare all 33 field models</summary><p id="leader">The same starts are replayed for each model. Counts can overlap. Select a row to see the result.</p><table><thead><tr><th>Model</th><th>Routes</th><th>Hits</th><th>Party</th><th>Win flips</th></tr></thead><tbody id="ranks"></tbody></table></details>
+<section id="secondary"><h3>How to read this experiment</h3>
+<p>Four team policies learn from self-play in the same Odin simulation you play. Each turn, a commander or escort reads six inputs about the field. A learned gate decides how much to trust the team policy and how much to trust the specialist in each of four decisions. The game enforces legal movement and physical contact.</p>
+<p>The lab zeros the chosen model’s weights and latent particles in a separate copy of memory. Everything else stays in place. Removing a gate gives equal weight to both policies. Removing terrain changes the battlefield itself. Removing a forecast changes the advice you see. It never gets to spend your Gold.</p>
+<p>Changed outcomes measure influence. An individual change may help or hurt. A quiet model may matter on other maps, builds or seeds. The featured example favors an outcome change, then a different loss or route. Use a new seed to test an unscreened start.</p>
+</section>
+<div id="foot" class="links"><a href="../">Return to the game</a><a href="../study.json" download>Download study</a></div>
+</div></main>
+<script type="module">
+
+const $=id=>document.getElementById(id),set=(id,s)=>$(id).textContent=s;
+// A preview serves only verified team offsets. Published measurements
+// remain tied to the final weights and executable.
+const roster=null,prefix='../';
+const grab=async(url,hash)=>{
+ const opts={cache:'no-store'};
+ if(hash){
+  if(!/^[0-9a-f]{64}$/.test(hash))throw Error('Missing fingerprint');
+  opts.integrity='sha256-'+btoa(String.fromCharCode(...hash.match(/../g).map(x=>parseInt(x,16))));
+ }
+ const r=await fetch(prefix+url,opts);if(!r.ok)throw Error('Missing file '+url);return r
+};
+const labels={ally_map:'Your side • March',enemy_map:'Enemy • March',ally_battle:'Your side • Combat',enemy_battle:'Enemy • Combat',
+ terrain:'Terrain',flight:'Flight',director:'Camera',objective:'Objective outlook'};
+const categories=['Allies','Enemies','Teams','World','Outlook'];
+let doc,meta,manifest,module,pack,all,picked,pair=[],reset,layout=0,animation=0,serial=0,scale=1,selected=0;
+function explain(m,i){
+ const key=m.name,d=doc.models[key];
+ let title=labels[key],label='',category=2,desc='';
+ if(i===4){
+  category=3;desc='A trained terrain generator samples three spatial fields. The campaign uses them to shape the cost and availability of real routes.';
+ }else if(i===5||i===6){
+  category=3;desc=i===5?'The flight network bends physical trajectories and sets the speed, radius and energy of a shot.':'The director learns how to track subjects, frame an impact and release a shot without losing either actor.';
+ }else if(i>=35){
+  category=4;
+  if(i>35)title=doc.actors[i-36]+' • Outlook';
+  desc=i===35?'This network estimates the objective from a simulated clash report. It can influence a player’s decision, never the outcome directly.':
+   'One network for this commander estimates remaining health, followers and survival at the end of the scenario. Each estimate averages all 64 latent samples.';
+ }else if(i>=31){
+  title=labels[key.slice(5)]+' gate';desc='A gate reads the same board as the team and specialist. It learns which one to favor for each of four action scores. With this network removed, the two policies count equally.';
+ }else if(i>=7){
+  const [side,task,id]=key.split('_'),hero=side==='ally'?doc.actors[+id-1]:'Enemy role '+id;
+  category=side==='ally'?0:1;
+  title=hero+' • '+({march:'March',commander:'Combat',escort:'Troops'})[task];
+  desc=({march:'This officer’s map policy scores competing approaches to the objective. A change of route can decide who meets the enemy first.',
+    commander:'This officer’s combat policy ranks physical actions under pressure. Its choices combine with the team’s policy at each decision.',
+    escort:'These soldiers have their own combat policy. An altered target, timing or interception can put a different officer in danger.'})[task];
+ }else{
+  desc='The shared team policy learns from successful '+(i<2?'marches':'fights')+'. Each individual also has a specialist. The learned gate mixes their suggestions for each decision.';
+ }
+ return {title,category,desc,model:m,index:i,...d}
+}
+function line(parent,values,attr){
+ const tr=document.createElement('tr');
+ if(attr)tr.className=attr;
+ for(const v of values){
+  const td=document.createElement('td');
+  if(v instanceof HTMLElement)td.append(v);else td.textContent=v;
+  tr.append(td)
+ }
+ parent.append(tr)
+}
+function bar(value,title,total){
+ const wrap=document.createElement('div'),big=document.createElement('b'),detail=document.createElement('span');
+ wrap.className='bar';big.textContent=value.toLocaleString('en');detail.textContent=title;
+ wrap.append(big,detail);
+ if(total){
+  const bg=document.createElement('div'),fill=document.createElement('i');
+  bg.className='track';fill.style.width=100*value/total+'%';bg.append(fill);wrap.append(bg)
+ }
+ $('metrics').append(wrap)
+}
+const followers=n=>n===1?'1 troop':n+' troops';
+const conditionLabel=h=>h[2]?'Fallen':h[0]<=0?'Withdrew · 0 HP':h[0]+' HP';
+const partyLabel=h=>h[2]?'Fallen':conditionLabel(h)+' · '+followers(h[1]);
+let forecastStart={seed:17,mission:0,formation:0,layout:0},prediction,trialSerial=0;
+function predictionSnapshot(m,q){
+ const v=Array.from(new Float32Array(m.memory.buffer,m.studio_outlook(),52).subarray(32));
+ if(!v.every(Number.isFinite))throw Error('Invalid prediction');
+ const current=[27,34,41,48].map(ix=>Array.from(q.subarray(ix,ix+3)));
+ const turn=q[8];
+ // Leave the instance at the report. No future state exists here until
+ // the viewer explicitly reveals the outcome.
+ function finish(){
+  for(let t=0;t<18000;t++){
+   m.studio_step(1,0);
+   const end=new Int32Array(m.memory.buffer,m.studio_info(),51);
+   if(end[0]===5)return {ally:end[21]>0,party:[27,34,41,48].map(ix=>Array.from(end.subarray(ix,ix+3)))}
+  }
+  throw Error('The scenario did not end')
+ }
+ return {v,current,turn,finish}
+}
+function renderPrediction(){
+ const p=prediction,index=picked.index-35;
+ const pct=x=>x<-.98?'<1%':x>.98?'>99%':Math.round((x+1)*50)+'%';
+ const party=partyLabel;
+ const show=p.result;
+ const {seed,mission,formation}=forecastStart;
+ set('caseSeed','Seed '+seed+'  ·  Scenario '+(mission+1)+'  ·  Formation '+(formation+1)+'  ·  Turn '+p.turn);
+ const body=$('forecastRows');body.replaceChildren();
+ line(body,['Objective',pct(p.v[0])+' win estimate',show?(show.ally?'Victory':'Defeat'):'Pending'],index===0?'changed':'');
+ for(let i=0;i<4;i++){
+  const j=4*(i+1),h=p.current[i];
+  const card=document.createElement('div');card.className='mini';
+  const name=document.createElement('span');name.textContent=doc.actors[i];
+  const detail=document.createElement('small');detail.textContent=party(h);
+  card.append(name,detail);
+  const projection=Math.round((p.v[j]+1)*10)+' HP · '+followers(Math.round((p.v[j+1]+1)*4))+' · '+pct(p.v[j+2])+' survival';
+  line(body,[card,projection,show?party(show.party[i]):'Pending'],index===i+1?'changed':'')
+ }
+ $('reveal').disabled=!!show;
+ set('reveal',show?'Result revealed':'Finish this scenario');
+ set('predictionState',show?'The same battle just ran to the end. Compare the estimates with the final column.':'Paused after the first clash. The five forecasts are locked in. Finish the scenario to see how they do.');
+ $('forecastGrid').hidden=false
+}
+async function predict(reseed=false){
+ const id=++trialSerial,key=serial;
+ if(reseed){
+  prediction=null;
+  const values=crypto.getRandomValues(new Uint32Array(3));
+  forecastStart={seed:1+values[0]%945000000,mission:values[1]%3,formation:values[2]%3,layout:0}
+ }
+ $('forecastGrid').hidden=true;
+ set('predictionState','Playing to the first report…');
+ set('caseSeed','');
+ try{
+  if(!engineReady)engineReady=loadEngine();
+  await engineReady;
+  if(id!==trialSerial||serial!==key)return;
+  if(!prediction)prediction=simulate(forecastStart,false,true);
+  if(!prediction?.finish){prediction=null;set('predictionState','This scenario ended without a clash. Choose a new start.');return}
+  renderPrediction()
+ }catch(e){
+  if(id!==trialSerial||serial!==key)return;
+  prediction=null;set('predictionState','Prediction unavailable. Refresh to check the current release.')
+ }
+}
+function finishPrediction(){
+ const sample=prediction;
+ if(!sample||sample.result||picked.index<35)return;
+ try{sample.result=sample.finish();sample.finish=()=>sample.result;renderPrediction()}
+ catch(e){set('predictionState','This scenario could not finish. Try another start.')}
+}
+
+
+function metricDisplay(m){
+ const avg=m.constant,score=m.validation;
+ const names={hp_mae:'HP • mean absolute error',troop_mae:'Troops • mean absolute error',survival_brier:'Survival • Brier score',brier:'Objective • Brier score'};
+ $('scores').replaceChildren();
+ for(const [id,v] of Object.entries(score))line($('scores'),[names[id],v,avg[id]],v<avg[id]?'changed':'');
+ for(const [group,title] of [['base','Starting classes'],['promoted','After promotion']]){
+  const stats=m.by_class?.[group];if(!stats)continue;
+  for(const [id,v] of Object.entries(stats.validation)){
+   const metric=id==='brier'?'Brier':id==='hp_mae'?'HP error':id==='troop_mae'?'Troop error':'Survival Brier';
+   line($('scores'),[title+' ('+stats.rows+') · '+metric,v,stats.constant[id]],v<stats.constant[id]?'changed':'')
+  }
+ }
+ set('study','Lower is better. Each row compares the model with a constant prediction from the training set. A Brier score is the mean squared error of a probability against a yes or no outcome. Highlighted rows beat the constant.');
+ bar(doc.training,'training reports');bar(doc.holdout,'unseen reports');bar(m.changed,'changed projections',m.views);bar(m.views,'paired previews');
+ set('explain','The model only receives the state at the report. The lab records what actually happened at the end of that scenario. Entire seeds are held out of training.'+(doc.advanced?' The test included '+doc.advanced+' parties after an earned class change, including '+doc.mastered+' with a mastery.':'') )
+}
+function configure(category,index){
+ const list=all.filter(m=>m.category===category);
+ const pick=list.find(m=>m.index===index)||list.slice().sort((a,b)=>(b.result-a.result)||(b.any-a.any))[0];
+ const options=$('model');options.replaceChildren();
+ for(const m of list){options.append(new Option(m.title,m.index))}
+ [...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(category===k)));
+ options.value=String(pick.index);
+ choose(pick)
+}
+// Short, reproducible examples from the same held-out starts as the study.
+// Only the model name is shareable. A link cannot supply a seed, branch,
+// file path, outcome, sample interval or instructions to the simulator.
+let turns=[],cut=null;
+function playerSwings(m){
+ if(!Number.isInteger(m.gained)||!Number.isInteger(m.lost)||m.gained+m.lost!==m.result)return '';
+ return 'Activating it gained your party '+m.gained+' '+(m.gained===1?'win':'wins')+' and cost it '+m.lost+'. '
+}
+function turningList(fields){
+ const changes=fields.filter(m=>m.example&&m.example.full.ally!==m.example.without.ally);
+ const score=m=>{
+  const a=m.example.full,b=m.example.without;
+  const hero=a.party.some((h,i)=>!!h[2]!==!!b.party[i][2]);
+  return 8*Number(hero)+4*Number(m.category===0)+2*Number(m.category===1)+m.result/doc.starts
+ };
+ const pool=changes.sort((a,b)=>score(b)-score(a)),result=[];
+ let favor=true;
+ while(pool.length){
+  const i=pool.findIndex(m=>!!m.example.full.ally===favor);
+  result.push(...pool.splice(Math.max(0,i),1));favor=!favor
+ }
+ return result
+}
+function showTurn(m){
+ if(!m||cut?.busy||$('painted').disabled)return;
+ stop();
+ cut={m,busy:true};
+ document.body.setAttribute('data-cut','');document.body.removeAttribute('data-ready');
+ $('next').disabled=true;set('next','Next example');
+ $('cursor').min='0';$('cursor').setAttribute('aria-label','Moment in this short replay');
+ $('cutSide').hidden=true;
+ set('cutTitle','Checking both endings…');set('cutLabel','Turning point  /  '+m.title);
+ configure(m.category,m.index);
+ scrollTo(0,0)
+}
+function leaveTurn(){
+ if(!cut)return;
+ const m=cut.m;
+ cut=null;stop();serial++;
+ document.body.removeAttribute('data-cut');document.body.removeAttribute('data-ready');
+ $('next').disabled=false;set('next','Next hit');
+ set('secondTitle','One disabled');$('cursor').min='0';$('cursor').setAttribute('aria-label','Seconds into both battles');
+ configure(m.category,m.index);$('controls').scrollIntoView({block:'start'})
+}
+async function cutReplay(id){
+ const {m}=cut;
+ if(!movieMode&&!$('painted').hidden)await illustration();
+ if(!cut||id!==serial)return;
+ const [full,removed]=pair;
+ const flip=full.ally?'Victory with the model':'Defeat with the model';
+ const without=full.ally?'defeat':'victory';
+ // Focus on an officer whose absence lasts to the end on just one side.
+ // Temporary HP changes alone must never be captioned as a saved life.
+ const lost=full.party.findIndex((h,i)=>!!h[2]!==!!removed.party[i][2]);
+ let point;
+ if(lost>=0){
+  const victim=full.party[lost][2]?full:removed;
+  point=victim.samples.find(s=>s.party[lost][2])?.tick
+ }
+ if(point===undefined)point=(marks.find(a=>a.kind==='Hit')||marks.find(a=>a.kind==='Party')||marks[0])?.tick;
+ const center=point??full.contacts[0]?.tick??0;
+ const end=Math.min(Math.max(full.tick,removed.tick),center+72);
+ const begin=Math.max(0,end-150);
+ const name=doc.actors[lost];
+ const portrait=$('cutSide'),face=meta.images[lost+1];
+ portrait.hidden=lost<0||!face;
+ if(!portrait.hidden){portrait.src=prefix+face;portrait.alt=name}
+ const title=lost>=0?name+' falls only '+(full.party[lost][2]?'with this model active':'when this model is off'):flip+' · '+without+' without it';
+ set('cutTitle',title);
+ set('cutLabel','Turning point  /  '+m.title);
+ set('secondTitle',m.title+' off');
+ set('summary',flip+', '+without+' without it. This example was selected for a reversal. Switching this network off changed the winner in '+m.result+' of '+doc.starts+' matched starts. '+playerSwings(m)+'Same starting conditions and clock. '+(movieMode?'':'Showing paths. ')+$('seed').textContent);
+ $('cursor').min=String(begin);$('cursor').max=String(end);
+ $('next').disabled=turns.length<2;
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ display(still?Math.min(end,center+3):begin);stop();
+ document.body.setAttribute('data-ready','');
+ cut.busy=false;
+ if(!still)start()
+}
+function choose(m){
+ stop();pair=[];serial++;picked=m;singleResult(m);
+ document.body.removeAttribute('data-teams');
+ set('secondTitle','One disabled');set('secondColumn','One disabled');set('restore','Featured start');
+ $('second').setAttribute('aria-label','Movement without this model');
+ const hash='#'+(cut?'turning-point/':'')+m.model.name;
+ if(location.hash!==hash)history.replaceState(null,'',hash);
+ $('pair').hidden=m.routes===undefined&&!m.pixels;
+ $('compareArt').hidden=!m.pixels||$('painted').hidden;
+ set('artCheck','');
+ set('pairedTitle',m.pixels?'Compare the same shot':'One board, two replays');
+ $('jump').hidden=!!m.pixels;
+ $('clips').hidden=!m.pixels;
+ $('accuracy').hidden=!m.validation;
+ $('clips').querySelector('video').pause();
+ set('name',m.title);set('band','ParticleGAN   /   '+categories[m.category]+'   /   '+(m.index+1)+' of 40');
+ set('desc',m.desc);set('modelHash',m.model.name+'  ·  '+m.bytes.toLocaleString('en')+' bytes  ·  64 particles  ·  SHA-256  '+m.sha256);
+ $('metrics').replaceChildren();
+ if(m.validation){metricDisplay(m);predict();return}
+ if(m.pixels){
+  const camera=m.index===6;
+  bar(m.pixels.desktop,'desktop pixels');bar(m.pixels.phone,'phone pixels');
+  set('explain','Largest observed change in a matched frame when the generator was removed. The screen sizes differ.');
+  const film=camera?'../../media/director.mp4':'../../media/gameplay.mp4';
+  $('clips').querySelector('video').src=film;$('direct').href=film;
+  set('clipTitle',camera?'Learned and fixed framing':'Flight in the field');
+  set('clipDetail',camera?'Watch two views of the same actions and compare the position of the fighters. The upper view follows the trained director.':'Watch for the paths of the volleys and spells. This film shows the actual campaign. Pixel counts above come from the individual frame test.');
+  reset={seed:17,mission:0,formation:0,layout:0};
+  run(reset,false);return
+ }
+ for(const [name,n] of [['changed routes',m.routes],['changed hit sequences',m.contacts],['changed parties',m.party],['win flips',m.result]])bar(n,name,doc.starts);
+ set('explain',playerSwings(m)+m.uses.toLocaleString('en')+' calls across '+m.starts+' of '+doc.starts+' starts. '+m.any+' of '+doc.starts+' starts changed a route, hit sequence, timing, party, clash count or result. Party includes Gold, HP, deaths and troops.');
+ reset=m.example||{seed:17,mission:0,formation:0,layout:0};
+ run(reset,!!m.example)
+}
+async function loadEngine(){
+ const files=await Promise.all([grab('game.wasm',meta.binary),grab('actors.bin',meta.models)]);
+ const [a,b]=await Promise.all(files.map(v=>v.arrayBuffer()));
+ if(b.byteLength!==manifest.bytes)throw Error('Model layout');
+ pack=new Uint8Array(b);module=await WebAssembly.compile(a)
+}
+let engineReady;
+// Run each board four times. Only the 16 tactical policies for each
+// neutral side are replaced with zeros. Reuse one WASM instance per side.
+function comparisonMachine(onContact){
+ const env={};
+ for(const item of WebAssembly.Module.imports(module)){
+  const key=item.name,base=key.endsWith('f')?key.slice(0,-1):key;
+  if(item.module!=='env'||item.kind!=='function')throw Error('Unexpected imports');
+  if(key==='host_contact')env[key]=onContact;
+  else if(key.startsWith('host_'))env[key]=()=>{};
+  else if(base==='fmod')env[key]=(x,y)=>x%y;
+  else env[key]=base==='fabs'?Math.abs:Math[base]
+ }
+ return new WebAssembly.Instance(module,{env}).exports
+}
+function removeModels(buffer,specs){
+ for(const {offset,bytes} of specs)buffer.fill(0,offset,offset+bytes)
+}
+function startSquad(specs){
+ const m=comparisonMachine(()=>{});
+ const weights=new Uint8Array(m.memory.buffer,m.studio_bundle(),m.studio_size());
+ weights.set(pack);removeModels(weights,specs);
+ function act(code){if(!m.studio_input(code,0,0,0))throw Error('Deployment changed')}
+ return opening=>{
+  m.studio_boot(opening.seed,opening.mission,0,0);
+  for(let f=0;f<opening.formation;f++)act(2);
+  if(opening.layout)act(opening.layout);
+  act(1);
+  for(let t=0,steps=0;t<128&&steps<=18000;t++){
+   const q=new Int32Array(m.memory.buffer,m.studio_info(),51);
+   if(q[0]===5){
+    const party=[27,34,41,48].map(i=>Array.from(q.subarray(i,i+3)));
+    return {party,ally:Math.max(0,q[21]),won:q[5],lost:q[6],cp:q[7]}
+   }
+   steps+=m.studio_until(q[0]===3?1800:3600)
+  }
+  throw Error('A scenario did not finish')
+ }
+}
+let individualReport=null;
+function openRanking(){
+ if(!individualReport)return;
+ $('teams').open=true;$('individual').open=true;
+ history.replaceState(null,'','#impact');
+ $('individual').scrollIntoView({block:'start'})
+}
+function singleResult(m){
+ const info=individualReport?.get(m.index);
+ $('singleStudy').hidden=!info;
+ if(!info)return;
+ const [wins,losses,different]=info[0];
+ set('singleScore','Across 2,700 matched starts, this model changed the winner '+(wins+losses).toLocaleString('en')+
+  ' times. With it on, your army gained '+wins+' wins and lost '+losses+'. The final party changed on '+
+  different.toLocaleString('en')+' starts. The replay study below uses a smaller, separate sample.');
+ for(const b of $('rankRows').querySelectorAll('button'))b.setAttribute('aria-current',String(+b.dataset.index===m.index))
+}
+function showRanking(cells){
+ const roles=all.filter(m=>m.index<=4||m.index>=7&&m.index<35);
+ if(!Array.isArray(cells)||cells.length!==33||roles.length!==33)return;
+ individualReport=new Map();
+ roles.forEach((m,i)=>{
+  const row=cells[i],sum=[0,1,2].map(j=>row.reduce((n,group)=>n+group[j],0));
+  individualReport.set(m.index,[sum,...row])
+ });
+ const switches=Array.from($('groupTabs').children,b=>{
+  const btn=document.createElement('button');btn.textContent=b.textContent;$('rankTabs').append(btn);return btn
+ });
+ const update=i=>{
+  const rows=roles.map(m=>{
+    const [plus,minus]=individualReport.get(m.index)[i];
+    return {m,plus,minus,flips:plus+minus}
+  }).sort((a,b)=>b.flips-a.flips||a.m.index-b.m.index);
+  switches.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+  const hits=rows.filter(row=>row.flips).length;
+  set('rankHead',hits+' of 33 models changed the winner on at least one of '+(i?'900':'2,700')+' starts.');
+  const body=$('rankRows');body.replaceChildren();
+  for(const {m,flips,plus,minus} of rows){
+   const b=document.createElement('button');b.textContent=m.title;b.dataset.index=m.index;
+   b.setAttribute('aria-current',String(m.index===picked?.index));
+   b.onclick=()=>{configure(m.category,m.index);$('model').focus({preventScroll:true});$('controls').scrollIntoView({block:'start'})};
+   line(body,[b,flips,plus,minus])
+  }
+ };
+ switches.forEach((b,i)=>b.onclick=()=>update(i));
+ $('seeRank').onclick=e=>{e.preventDefault();openRanking()};
+ update(0);$('individual').hidden=false
+}
+function showSurvey(d){
+ if(!d||d.bundle!==meta.models||d.binary!==meta.binary||roster)return;
+ const tabs=Array.from($('groupTabs').children);
+ function selectGroup(i){
+  const results=d.groups[i],n=i?900:2700;
+  const count=value=>value.toLocaleString('en');
+  const {trained:a,ally_off:b,enemy_off:e}=results;
+  tabs.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+  $('surveyRows').replaceChildren();
+  for(const [key,name] of [['trained','All trained'],['ally_off','Allies off'],['enemy_off','Enemies off'],['both_off','Both off']]){
+    const row=results[key],wins=document.createElement('span');
+    wins.className='count';wins.style.setProperty('--score',100*row.wins/n+'%');
+    wins.textContent=count(row.wins)+' / '+count(n);
+    line($('surveyRows'),[name,wins,count(row.parties),count(row.deaths)])
+  }
+  const delta=a.wins-b.wins,points=Math.abs(100*delta/n).toFixed(1);
+  set('surveyHead',delta?'Your army won '+count(Math.abs(delta))+' '+(delta>0?'more':'fewer')+' games with its tactics active ('+points+' percentage points).':'Your army won the same number of games with its tactics on and off.');
+  set('surveyTrade','Your tactics turned '+count(b.gained)+' defeats into wins and '+count(b.lost)+' wins into defeats. Enemy tactics turned '+count(e.lost)+' of your wins into defeats and '+count(e.gained)+' defeats into wins.')
+ }
+ tabs.forEach((btn,i)=>btn.onclick=()=>selectGroup(i));
+ selectGroup(0);$('survey').hidden=false;
+ showRanking(d.individual)
+}
+function showTraining(d){
+ if(!d||d.sets?.length!==2)return;
+ $('training').hidden=false;
+ set('plays','The studio ran '+d.starts+' starts in self-play, '+d.equipped+' with equipment purchases. The armies fought '+d.fights+' clashes across those starts.');
+ set('cohort','The lab recorded '+d.decisions.toLocaleString('en')+' tactical decisions in total, including '+d.after_promotion.toLocaleString('en')+' after '+d.parties+' parties earned promotions and paid for them in Gold. It ranked plays separately for each side. ParticleGAN trained on decisions from the stronger runs.');
+ for(const [side,name] of [['allies','Allies'],['enemies','Rivals'],['field','Terrain']]){
+  const tile=document.createElement('div'),role=document.createElement('span'),value=document.createElement('b');
+  role.textContent=name+' · '+(side==='field'?'1':'16');
+  value.textContent={previous:'Retained',new:'New fit',same:'Unchanged'}[d.teams[side]];
+  if(d.teams[side]==='new')tile.setAttribute('data-new','');
+  tile.append(role,value);$('origins').append(tile)
+ }
+ set('candidates','The game tested '+d.combinations+' combinations of existing and newly trained networks for both sides and the field. '+d.compared+' advanced to the paired tests. The lab verified these choices against the published weights.');
+ set('rule','Each set replayed '+d.paired_starts+' starts three ways. Read down a column. Stronger allied tactics raise your win count. Stronger rivals lower it.');
+ const [a,b]=d.sets;
+ for(const [id,label] of [['trained','Both active'],['ally_off','Allies off'],['enemy_off','Rivals off']])
+  line($('trainingRows'),[label,a[id]??'Incomplete',b[id]??'Incomplete'],id==='trained'?'changed':'');
+ const helps=v=>v.ally_off!=null&&v.enemy_off!=null&&v.ally_off<v.trained&&v.trained<v.enemy_off;
+ const result=d.sets.every(helps)?'Both armies won more with their own training in both sets.':'The tests did not establish a consistent advantage for both sides.';
+ set('fitReading',result+(d.switched?' This broke a close balance tie.':' The best balance score held.'));
+ $('tryTrained').onclick=e=>{
+  e.preventDefault();$('teams').open=true;history.replaceState(null,'','#teams');$('teams').scrollIntoView({block:'start'})
+ }
+}
+function teamProfiles(){
+ const side=name=>all.filter(a=>(a.index<4||a.index>=7&&a.index<35)&&a.model.name.includes(name)).map(a=>a.model);
+ const allies=side('ally_'),enemies=side('enemy_');
+ if(allies.length!==16||enemies.length!==16)throw Error('Expected 16 tactical policies per side');
+ return [['All trained',[]],['Allies off',allies],['Enemies off',enemies],['Both off',[...allies,...enemies]]].map(([title,disabled])=>({
+  title,disabled,play:startSquad(disabled),wins:0,survived:0,ends:new Set(),onlyWith:0,onlyOff:0
+ }))
+}
+function newBoard(x,i){
+ return {seed:10001+x%940000000,mission:i%3,formation:Math.floor(i/3)%3,layout:[0,3,4][Math.floor(i/9)%3]}
+}
+function tally(profiles,opening){
+ const rows=profiles.map(p=>p.play(opening));
+ const full=rows[0];
+ profiles.forEach((profile,i)=>{
+  const without=rows[i];
+  profile.wins+=without.ally;
+  profile.ends.add(JSON.stringify(without.party));
+  profile.survived+=without.party.filter(h=>!h[2]).length;
+  if(i===0)return;
+  const diff=full.ally-without.ally;
+  if(diff>0)profile.onlyWith++;
+  if(diff<0)profile.onlyOff++;
+  // Pick the first changed outcome. When none changes show the first
+  // different party, or the first board if parties also stay the same.
+  const rank=diff!==0?2:JSON.stringify(full.party)!==JSON.stringify(without.party)?1:0;
+  if(!profile.example||rank>profile.rank){
+   profile.rank=rank;
+   profile.example={...opening,full,without,disabled:profile.disabled,title:profile.title}
+  }
+ })
+}
+let batchSeed;
+function showBatch(profiles,n){
+ $('impactRows').replaceChildren();
+ $('teamShots').replaceChildren();
+ for(const p of profiles){
+  const wins=document.createElement('span');
+  wins.className='count';wins.style.setProperty('--score',100*p.wins/n+'%');wins.textContent=p.wins+' / '+n;
+  line($('impactRows'),[p.title,wins,(p.survived/n).toFixed(2),p.ends.size],p.disabled.length===0?'changed':'');
+  if(!p.example)continue;
+  const tile=document.createElement('button');
+  tile.textContent=p.title+' · '+(p.rank===2?'First win flip':p.rank===1?'First party change':'First start');
+  tile.onclick=()=>teamReplay(p.example);
+  $('teamShots').append(tile)
+ }
+ const [,a,e]=profiles;
+ set('allyDelta','Your tactics turned '+a.onlyWith+' defeats into wins and '+a.onlyOff+' wins into defeats.');
+ set('rivalDelta','Enemy tactics turned '+e.onlyOff+' of your wins into defeats and '+e.onlyWith+' defeats into wins.');
+ $('impactSheet').hidden=false
+}
+async function fightTeams(){
+ const btn=$('trialButton');if(btn.disabled)return;
+ stop();btn.disabled=true;
+ const total=54;
+ $('impactSheet').hidden=true;
+ if(document.body.hasAttribute('data-teams')){
+  if(roster){pair=[];serial++;document.body.removeAttribute('data-teams')}
+  else choose(picked)
+ }
+ $('trialProgress').hidden=false;$('trialProgress').value=0;
+ try{
+  if(!engineReady)engineReady=loadEngine();
+  await engineReady;
+  const teams=teamProfiles();
+  batchSeed=batchSeed===undefined?501221961:crypto.getRandomValues(new Uint32Array(1))[0];
+  let key=batchSeed,prev=performance.now();
+  set('trialStatus','Playing fresh parties on the same '+total+' boards…');
+  for(let i=0;i<total;i++){
+   key=(Math.imul(key,1664525)+1013904223)>>>0;
+   tally(teams,newBoard(key,i));
+   if(performance.now()-prev>16){
+    $('trialProgress').value=i+1;
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+    prev=performance.now()
+   }
+  }
+  showBatch(teams,total);
+  set('trialStatus','216 scenarios complete   ·   54 matched starts   ·   Set '+batchSeed);
+  btn.textContent='Try 54 new starts'
+ }catch(e){set('trialStatus','Comparison stopped. '+e.message+'. No partial results shown.')}
+ finally{btn.disabled=false;$('trialProgress').hidden=true}
+}
+function teamReplay(opening){
+ $('clips').querySelector('video').pause();
+ $('pair').hidden=false;
+ $('compareArt').hidden=true;$('jump').hidden=false;
+ document.body.setAttribute('data-teams','');
+ set('pairedTitle','Whole teams   /   '+opening.title);
+ set('secondTitle',opening.title);set('secondColumn',opening.title);
+ $('second').setAttribute('aria-label','Movement · '+opening.title);
+ set('restore','Trial start');
+ reset=opening;run(opening,true);
+ $('pair').scrollIntoView({block:'start'})
+}
+
+
+// Record the first use of the selected policy. Trace mode 1 only copies
+// observations. The game still chooses every action in the compiled engine.
+function watchPolicy(m,id){
+ const target=id>=7&&id<31?id-7:-1;
+ const group=target<0?(id<4?id:id-31):Math.floor(target/4)-(target>=16?2:0);
+ const ptr=m.studio_samples();
+ let count=0,found;
+ return tick=>{
+  if(found)return found;
+  const data=new DataView(m.memory.buffer,ptr),end=data.getUint32(group*4,true);
+  if(end-count>256)return found={error:true};
+  for(;count<end;count++){
+   const row=group*256+(count%256),slot=data.getUint32(16+40960+4*row,true);
+   if(target>=0&&target!==slot)continue;
+   const f=Array.from(new Float32Array(m.memory.buffer,ptr+16+40*row,10));
+   return found={tick,group,slot,x:f.slice(0,6),y:f.slice(6)}
+  }
+ }
+}
+// Evaluate the recorded observation at all 64 latent indices. Match both
+// full and ablated scores before assigning a particle to the actual replay.
+function samplesFor(index,inputs){
+ const {offset,bytes,hidden,latent,outputs,particles}=all[index].model;
+ if(bytes!==2240||hidden!==20||latent!==4||outputs!==4||particles!==64)throw Error('Unknown policy shape');
+ const weights=new Float32Array(pack.buffer,pack.byteOffset+offset,bytes/4);
+ const hiddenLayer=new Float32Array(20);
+ const f=Math.fround,product=(x,y)=>f(x*y),add=(x,y,z)=>f(x+product(y,z));
+ // Same operation order as studio_gate in the trusted Odin runtime.
+ const squash=v=>{
+  const x=.5*Math.max(-8,Math.min(8,v)),y=product(x,x);
+  const num=add(135135,y,add(17325,y,f(378+y)));
+  const den=add(135135,y,add(62370,y,add(3150,28,y)));
+  const t=f(product(x,num)/den);
+  return f((2*t)/add(1,t,t))
+ };
+ function one(p){
+  for(let j=0;j<20;j++){
+   let a=weights[200+j];
+   for(let i=0;i<6;i++)a=add(a,weights[10*j+i],inputs[i]);
+   for(let i=0;i<4;i++)a=add(a,weights[10*j+6+i],weights[304+p*4+i]);
+   hiddenLayer[j]=Math.max(a,product(f(.2),a))
+  }
+  return Array.from({length:4},(_,j)=>{
+   let a=weights[300+j];
+   for(let i=0;i<20;i++)a=add(a,weights[220+20*j+i],hiddenLayer[i]);
+   return squash(a)
+  })
+ }
+ return Array.from({length:64},(_,p)=>one(p))
+}
+function tracePolicy(a,b,disabled){
+ if(!a||!b||a.error||b.error||a.tick!==b.tick||a.group!==b.group||a.slot!==b.slot||a.x.some((v,i)=>v!==b.x[i]))return;
+ const t=a.group,u=a.slot+7,r=t+31;
+ if(![t,u,r].includes(disabled))return;
+ const team=samplesFor(t,a.x),unit=samplesFor(u,a.x),gate=samplesFor(r,a.x);
+ const close=[],rows=team.map((v,p)=>{
+  const scores=v.map((shared,j)=>{
+   const f=Math.fround,personal=unit[p][j],share=f(.5+f(f(.4)*gate[p][j]));
+   const mix=(a,b,u)=>f(a+f(f(b-a)*u)),mixed=mix(shared,personal,share);
+   const off=mix(t===disabled?0:shared,u===disabled?0:personal,r===disabled ? .5 : share);
+   return {shared,personal,share,mixed,off}
+  });
+  if(scores.every((s,j)=>s.mixed===a.y[j]&&s.off===b.y[j]))close.push(p);
+  return scores
+ });
+ if(close.length!==1)return;
+ const which=close[0];
+ // The featured row always displays the values read from Odin itself.
+ rows[which].forEach((s,j)=>{s.mixed=a.y[j];s.off=b.y[j]});
+ return {rows,which,off:disabled,index:u,tick:a.tick}
+}
+function inspectPolicy(data){
+ const area=$('decision');
+ if(!data){area.hidden=true;return}
+ const {which,rows,index,tick,off}=data;
+ area.hidden=false;
+ set('firstCall',all[index].title+'   /   '+seconds(tick));
+ const format=value=>Math.abs(value)<.005?'0.00':value.toFixed(2).replace('-','−');
+ function sample(value){
+  const actual=value===which;
+  $('resetParticle').disabled=actual;
+  $('particle').value=String(value+1);
+  set('particleId',(value+1)+' / 64');
+  set('sampling',actual?'Recorded decision':'Alternative sample');
+  $('decisions').replaceChildren();
+  rows[value].forEach((row,j)=>{
+   const {shared,personal,share,mixed,off:missing}=row;
+   const meter=document.createElement('span');
+   meter.className='share';meter.textContent=Math.round(100*share)+'%';
+   meter.style.setProperty('--ratio',(100*share)+'%');
+   line($('decisions'),['ABCD'[j],format(shared),format(personal),meter,format(mixed),format(missing)])
+  })
+ }
+ $('particle').oninput=e=>sample(+e.target.value-1);
+ $('resetParticle').onclick=()=>sample(which);
+ $('seeChoice').onclick=()=>{seek(tick);$('moment').scrollIntoView({block:'center'})};
+ set('replayMix','The first call to '+all[off].title+' used particle '+(which+1)+'. Each score combines the team and unit proposals. The gate gives the unit the share shown in gold. The team gets the rest.');
+ sample(which)
+}
+
+
+function simulate(start,off,predictOnly=false){
+ const contacts=[],samples=[];
+ let tick=0,m;
+ m=comparisonMachine((s,t,k,n)=>contacts.push({tick,s,t,k,n}));
+ const weights=new Uint8Array(m.memory.buffer,m.studio_bundle(),m.studio_size());
+ weights.set(pack);
+ if(off)removeModels(weights,start.disabled||[picked.model]);
+ const record=!predictOnly&&!start.disabled&&(picked.index<4||picked.index>=7&&picked.index<35);
+ m.studio_boot(start.seed,start.mission,record?1:0,0);
+ const trace=record?watchPolicy(m,picked.index):null;
+ let firstUse;
+ function act(code){if(!m.studio_input(code,0,0,0))throw Error('Deployment changed')}
+ for(let i=0;i<start.formation;i++)act(2);
+ if(start.layout)act(start.layout);
+ const terrain=Array.from(new Int32Array(m.memory.buffer,m.studio_grid(),1120));
+ act(1);
+ const inspect=()=>new Int32Array(m.memory.buffer,m.studio_info(),51);
+ const tiles=()=>Array.from({length:9},(_,i)=>m.studio_hex(i+1));
+ let points=tiles(),lastPhase=-1;
+ for(tick=0;tick<=18000;){
+  const q=inspect(),phase=q[0];
+  if(trace&&!firstUse)firstUse=trace(tick);
+  if(predictOnly&&phase===4)return predictionSnapshot(m,q);
+  if(phase!==3||lastPhase!==phase)points=tiles();
+  if(phase!==lastPhase||tick%6===0||phase===5)
+    samples.push({tick,points,phase,turn:q[8],battle:q[4],place:q[20],party:[27,34,41,48].map(ix=>Array.from(q.subarray(ix,ix+3)))});
+  if(phase===5){
+   const party=[0,1,2,3].map(i=>Array.from(q.subarray(27+7*i,30+7*i)));
+   return {samples,contacts,tick,terrain,party,firstUse,won:q[5],lost:q[6],ally:Math.max(0,q[21]),gold:q[7]}
+  }
+  lastPhase=phase;tick++;m.studio_step(1,0)
+ }
+ throw Error('Simulation exceeded scenario limit')
+}
+const point=k=>[ k%40+.5*(Math.floor(k/40)%2),Math.floor(k/40)*.87 ];
+function bounds(){
+ const tiles=pair.flatMap(v=>v.samples.flatMap(s=>s.points)).filter(q=>q>=0&&q<1120);
+ if(!tiles.length)return {x:20,y:12,z:21};
+ let low=[Infinity,Infinity],high=[-Infinity,-Infinity];
+ for(const i of tiles){
+  const p=point(i);for(let a=0;a<2;a++){low[a]=Math.min(low[a],p[a]);high[a]=Math.max(high[a],p[a])}
+ }
+ return {x:(low[0]+high[0])/2,y:(low[1]+high[1])/2,z:Math.min(54,866/(high[0]-low[0]+3.3),516/(high[1]-low[1]+3.3))}
+}
+function field(v){
+ const canvas=document.createElement('canvas');canvas.width=880;canvas.height=530;
+ const g=canvas.getContext('2d');
+ const {x,y,z}=layout;
+ g.fillStyle='#071926';g.fillRect(0,0,880,530);
+ for(let k=0;k<1120;k++){
+  const [u,b]=point(k),ox=(u-x)*z+440,oy=(b-y)*z+265;
+  if(ox< -z||oy< -z||ox>880+z||oy>530+z)continue;
+  const cost=v.terrain[k];g.fillStyle=!cost?'#071320':cost===1?'#295659':cost===2?'#204248':cost===3?'#19343d':'#122739';
+  g.beginPath();
+  for(let p=0;p<6;p++){
+   const angle=(p+.5)*Math.PI/3;
+   g.lineTo(ox+Math.cos(angle)*z*.548,oy+Math.sin(angle)*z*.548)
+  }
+  g.closePath();g.fill()
+ }
+ return canvas
+}
+
+// The server inserts just the hash-verified drawing primitives of the
+// published device. No campaign clock, network clients, inputs or saves.
+function replayDevice(cnv,pictures,start,off){
+ const ctx=cnv.getContext('2d',{alpha:false});
+ const decode=new TextDecoder(), assets=new Map, colors=new Map;
+const low=matchMedia('(prefers-reduced-motion: reduce)');
+let mod, meta, mem, bytes, w=0,h=0,ratio=1,prefs='',saveKey='',speed=1,paused=false, muted=true;
+let overlay=false,clock=0,lag=0,lastTime=0,lastWrite=0,sound,amp,noise,changed=true,failed=false;
+let dom=[],slots=[],items=[],marks=[],inks=[],lettering=[],badValues=0,queued=0;
+const probe=false;
+function read(ptr,size){return decode.decode(bytes.subarray(ptr,ptr+size))}
+function color(n){
+ n=n&16777215;
+ let c=colors.get(n);if(c)return c;
+ c='#'+n.toString(16).padStart(6,'0');if(colors.size<4096)colors.set(n,c);return c;
+}
+const opacity=a=>Math.max(0,Math.min(1,a));
+function brush(rgb,a){ctx.globalAlpha=opacity(a);ctx.fillStyle=color(rgb)}
+// The artist supplies palette and pixels in Odin. Limit the sprite cache
+// and use a real scale-independent canvas for each distinct drawing.
+const stamps=new Map;
+// The WASM stack is mutable. Check the complete palette AND the source
+// pixels on every hit, even when a pointer is reused by the next draw.
+// This small front cache avoids decoding/hash-building strings repeatedly.
+// It keeps no canvas references. The 384-image cap below still applies.
+const recent=new Array(128);
+let words,view;
+function knownStamp(entry,ptr,n,p){
+ if(!entry||entry.ptr!==ptr||entry.n!==n)return false;
+ for(let i=0;i<16;i++)if(words[p+i]!==entry.inks[i])return false;
+ let i=0;
+ for(;i+4<=n;i+=4)if(view.getUint32(ptr+i,true)!==entry.src.getUint32(i,true))return false;
+ for(;i<n;i++)if(bytes[ptr+i]!==entry.src.getUint8(i))return false;
+ return true
+}
+let pixelCount=0,lightCount=0;
+function host_stamp(ptr,n,ptrColors,x,y,width,height,a,flip){
+ if(!n||n>16770||!(a>0&&width&&height))return;
+ if(!view||view.buffer!==mem.buffer){
+  bytes=new Uint8Array(mem.buffer);words=new Uint32Array(mem.buffer);view=new DataView(mem.buffer)
+ }
+ const index=ptrColors>>>2;
+ const hash=Math.imul(ptr^n^words[index+2]^words[index+5]^words[index+9],0x9e3779b9)>>>25;
+ const hit=recent[hash];
+ let im=knownStamp(hit,ptr,n,index)&&stamps.get(hit.key);
+ if(!im){
+  const rows=read(ptr,n),palette=new Uint32Array(mem.buffer,ptrColors,16);
+  const key=rows+';'+palette.join(',');
+  recent[hash]={ptr,n,key,inks:palette.slice(),src:new DataView(bytes.slice(ptr,ptr+n).buffer)};
+  im=stamps.get(key);
+  if(!im){
+   const parts=rows.trim().split(/[|\n]/),sw=Math.min(128,Math.max(...parts.slice(0,128).map(s=>s.length))),sh=Math.min(128,parts.length);
+   if(!sw||!sh)return;
+   im=document.createElement('canvas');im.width=sw;im.height=sh;
+   const brush=im.getContext('2d'),raw=brush.createImageData(sw,sh);
+   for(let i=0;i<sh;i++){
+    const s=parts[i].toUpperCase();
+    for(let k=0;k<Math.min(sw,s.length);k++){
+     const v='0123456789ABCDEF'.indexOf(s[k]);if(v<0)continue;
+     const p=4*(i*sw+k),c=palette[v];
+     raw.data[p]=c>>16&255;raw.data[p+1]=c>>8&255;raw.data[p+2]=c&255;raw.data[p+3]=255
+    }
+   }
+   brush.putImageData(raw,0,0);
+   if(stamps.size>=384)stamps.delete(stamps.keys().next().value);
+   stamps.set(key,im)
+  }
+ }
+ if(probe)pixelCount++;
+ ctx.imageSmoothingEnabled=false;ctx.globalAlpha=opacity(a);
+ if(flip){ctx.save();ctx.translate(x+width,y);ctx.scale(-1,1);ctx.drawImage(im,0,0,width,height);ctx.restore()}
+ else ctx.drawImage(im,x,y,width,height)
+}
+// Both inference networks run inside the game WASM. This device just
+// projects an anchored view and composites the requested physical trails.
+let lens=null,streaks=[],contacts=[],xform=[1,0,0],film=null,lastShot=null,blending=0;
+const ease=t=>{t=opacity(t);return t*t*(3-2*t)};
+const pointX=x=>x*xform[0]+xform[1],pointY=y=>y*xform[0]+xform[2];
+const numeric=(ptr,n)=>Array.from(new Float32Array(mem.buffer,ptr,n));
+function host_contact(source,target,kind,amount){
+ if(probe&&contacts.length<96)contacts.push([source,target,kind,amount,labTick])
+}
+let labTick=0;
+function host_lens(key,mood,t,x,y,u,v,size,ptr,reduced,obs){
+ if(lens||!(size>0))return;
+ const c=new Float32Array(mem.buffer,ptr,8),q=opacity(t);
+ const rise=.515+.095*c[3],fall=.685+.122*c[4];
+ const envelope=ease((q-.048-.038*c[6])/rise)*ease((1-q)/Math.max(.13,1-fall+.035*c[7]));
+ const desired=reduced||low.matches?0:.109*(1+c[0])*envelope;
+ const follow=.5+.14*c[1]+.16*c[5]*(q-.5);
+ const cx=x+(u-x)*follow,cy=y+(v-y)*follow-size*(.48+.16*c[2]);
+ const edge=(base,lo,hi,limit)=>{
+  const a=lo>base?1:(lo-Math.min(.036*limit,Math.max(0,lo)*.75))/Math.max(1,base-lo);
+  const b=hi<base?1:((limit-hi)-Math.min(.036*limit,Math.max(0,limit-hi)*.75))/Math.max(1,hi-base);
+  return Math.max(0,Math.min(a,b))
+ };
+ const px=Math.max(0,Math.min(w,cx)),py=Math.max(0,Math.min(h,cy));
+ const z=Math.min(desired,edge(px,Math.min(x,u)-size*.18,Math.max(x,u)+size*.18,w),
+          edge(py,Math.min(y,v)-size,Math.max(y,v)+size*.07,h));
+ xform=[1+z,-px*z,-py*z];ctx.transform(1+z,0,0,1+z,-px*z,-py*z);
+ lens=probe?{key,mood,t,desired,z,ax:x,ay:y,bx:u,by:v,size,xform,obs:numeric(obs,6)}:true
+}
+function host_trail(source,target,kind,x,y,px,py,r,energy,rgb,a,obs){
+ if(!(a>.001&&r>0))return;
+ const dx=x-px,dy=y-py,len=Math.hypot(dx,dy);
+ if(len<.1)return;
+ const c=color(rgb),rad=Math.min(55,Math.max(1,r)),nx=-dy/len*rad,ny=dx/len*rad;
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ const g=ctx.createLinearGradient(px,py,x,y);
+ g.addColorStop(0,c+'00');g.addColorStop(.76,c+'91');g.addColorStop(1,c);
+ ctx.fillStyle=g;ctx.globalAlpha=opacity(a*energy);
+ ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x+nx,y+ny);ctx.lineTo(x-nx,y-ny);ctx.closePath();ctx.fill();
+ ctx.lineWidth=Math.max(.7,rad*.27);ctx.strokeStyle=g;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke();
+ ctx.restore();
+ if(probe&&streaks.length<120)streaks.push([source,target,kind,pointX(x),pointY(y),rad,energy,numeric(obs,6),a])
+}
+// The user can freeze the transfer or change speed without interrupting
+// continuity. Keep the moving HUD outside the optical dissolve. No zoom
+// or image distortion when switching between two different projections.
+
+function host_glow(x,y,rx,ry,rgb,a){
+ if(!(a>0&&rx>0&&ry>0))return;
+ if(probe)lightCount++;
+ const c=color(rgb);ctx.save();ctx.translate(x,y);ctx.scale(rx,ry);ctx.globalAlpha=opacity(a);
+ const g=ctx.createRadialGradient(0,0,0,0,0,1);
+ g.addColorStop(0,c);g.addColorStop(.42,c+'89');g.addColorStop(1,c+'00');
+ ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore()
+}
+function host_box(x,y,width,height,rgb,a){brush(rgb,a);ctx.fillRect(x,y,width,height)}
+function host_oval(x,y,rx,ry,rgb,a){
+ if(rx<=0||ry<=0)return;
+ brush(rgb,a);ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()
+}
+function host_tri(x,y,x2,y2,x3,y3,rgb,a){
+ brush(rgb,a);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.closePath();ctx.fill()
+}
+function host_line(x,y,u,v,width,rgb,a){
+ if(width<=0)return;
+ ctx.globalAlpha=opacity(a);ctx.strokeStyle=color(rgb);ctx.lineWidth=width;
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke()
+}
+function host_text(ptr,n,x,y,px,rgb,align,a,maxWidth){
+ if(!n||a<=0||px<=0)return;
+ const txt=read(ptr,n);brush(rgb,a);
+ ctx.font='bold '+px+'px system-ui';ctx.textAlign=align<0?'left':align>0?'right':'center';
+ ctx.textBaseline='middle';ctx.strokeStyle='#081222e3';ctx.lineWidth=Math.max(2,px*.19);
+ const cap=maxWidth>0?maxWidth:1e5;
+ ctx.strokeText(txt,x,y,cap);ctx.fillText(txt,x,y,cap);
+ if(probe&&a>.5){
+  const size=ctx.measureText(txt).width,len=Math.min(size,cap);
+  lettering.push({t:txt,x:pointX(x-(align<0?0:align>0?len:len/2)),y:pointY(y-px/2),w:len*xform[0],h:px*xform[0],fit:Math.min(1,len/Math.max(1,size))})
+ }
+}
+function host_pic(id,pose,row,x,y,width,height,a){
+ const im=assets.get(id);if(!im||a<=0||!width||!height)return;
+ ctx.globalAlpha=opacity(a);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='medium';
+ const flip=width<0,ox=x,oy=y;
+ if(flip){ctx.save();ctx.translate(x-width,y);ctx.scale(-1,1);x=0;y=0;width=-width}
+ if(id>=400&&id<=600){
+  const n=im.naturalWidth/3,count=3*im.naturalHeight/n,k=((pose%count)+count)%count;
+  ctx.drawImage(im,(k%3)*n,Math.floor(k/3)*n,n,n,x,y,width,height);
+ }else if(id>=100&&id<400){
+  const n=im.naturalWidth/12;
+  ctx.drawImage(im,(pose%12+12)%12*n,(row%6+6)%6*n,n,n,x,y,width,height);
+ }
+ else ctx.drawImage(im,x,y,width,height);
+ if(flip)ctx.restore();
+ if(probe&&id>=100&&id<600)inks.push([id,pointX(ox),pointY(oy),width*xform[0],height*xform[0],a,pose,row]);
+}
+function host_mark(id,team,x,y,size,a){if(probe)marks.push([id,team,pointX(x),pointY(y),size*xform[0],a])}
+function host_ui(kind,slot,code,face,enabled,p,n,q,m){
+ const row={code,face,enabled:!!enabled,title:read(p,n),detail:read(q,m)};
+ if(kind===2)slots[slot]=row;else if(kind===4)items.push(row);else dom[kind]=row;
+}
+
+function host_overlay(){ctx.setTransform(ratio,0,0,ratio,0,0);xform=[1,0,0]}
+const env={host_overlay,host_trail,host_lens,host_contact,host_stamp,host_glow,host_audio,host_ui,host_text,host_box,host_line,host_tri,host_oval,host_pic,host_mark};
+for(const f of ['abs','sin','cos','acos','asin','tan','atan','atan2','log','log2','log10','exp','sqrt','cbrt','pow','tanh','sinh','cosh','trunc','floor','ceil','round']){
+ env[f]=env[f+'f']=Math[f]
+}
+env.fabs=env.fabsf=Math.abs;env.fmod=env.fmodf=(a,b)=>a%b;
+
+
+ function host_audio(){}
+ const wLogical=688;
+ const render=()=>{
+  mod=new WebAssembly.Instance(module,{env}).exports;mem=mod.memory;bytes=new Uint8Array(mem.buffer);
+  const params=new Uint8Array(mem.buffer,mod.studio_bundle(),mod.studio_size());
+  params.set(pack);
+  if(off)removeModels(params,start.disabled||[picked.model]);
+  return mod
+ };
+ const m=render();
+ for(const [k,img] of pictures)assets.set(k,img);
+ ratio=cnv.width/wLogical;w=wLogical;h=cnv.height/ratio;
+ let position=-1;
+ function go(){
+  m.studio_boot(start.seed,start.mission,0,0);
+  const act=c=>m.studio_input(c,0,0,0);
+  for(let i=0;i<start.formation;i++)act(2);
+  if(start.layout)act(start.layout);
+  act(1);position=0
+ }
+ return tick=>{
+  if(position<0||position>tick)go();
+  if(tick>position)m.studio_step(tick-position,0);
+  position=tick;dom=[];slots=[];items=[];lens=null;streaks=[];xform=[1,0,0];
+  ctx.save();
+  try{
+   ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineCap='round';ctx.lineJoin='round';
+   brush(0x101a2c,1);ctx.fillRect(0,0,w,h);
+   m.studio_present(w,h,0,tick/30,low.matches?1:0)
+  }finally{ctx.restore()}
+  const line=dom[7]||dom[9]||dom[1];
+  return line?[line.title,line.detail].filter(Boolean).join('  ·  '):''
+ }
+}
+let movieMode=false,images,splitAt=0,marks=[];
+const label=id=>id>=1&&id<=4?doc.actors[id-1]:id>=5&&id<=9?'Enemy '+(id-4):'Troop '+id;
+const phaseName=n=>['Deploy','March','Contact','Clash','Report','Outcome'][n]||'Turn';
+const seconds=n=>(n/30).toFixed(1)+' s';
+function firstDifferences([a,b]){
+ const muted=a.opening.title||'One disabled';
+ // Match simultaneous hits as a multiset. A later matching hit cannot
+ // hide an earlier difference, and emit order alone cannot imply damage.
+ const found=new Map();
+ const mark=(kind,tick,text,officer=-1)=>{
+  if(!found.has(kind))found.set(kind,{kind,tick,text,officer})
+ };
+ const contactKey=c=>[c.s,c.t,c.k,c.n].join('/');
+ const phrase=c=>c?label(c.s)+' → '+label(c.t)+' · '+(['arrow','spell','blade','support'][c.k]||'hit')+' '+c.n:'no matching contact';
+ const ticks=[...new Set([...a.contacts,...b.contacts].map(c=>c.tick))].sort((x,y)=>x-y);
+ for(const at of ticks){
+  const l=a.contacts.filter(c=>c.tick===at),r=b.contacts.filter(c=>c.tick===at);
+  for(let i=l.length-1;i>=0;i--){
+   const j=r.findIndex(c=>contactKey(c)===contactKey(l[i]));
+   if(j!==-1){r.splice(j,1);l.splice(i,1)}
+  }
+  if(l.length||r.length){
+   mark('Hit',at,'All models · '+phrase(l[0])+'. '+muted+' · '+phrase(r[0])+'.');
+   break
+  }
+ }
+ // The two branches may enter a fight on different steps. Compare the
+ // last state actually observed in each branch on one shared clock.
+ const times=[...new Set([...a.samples,...b.samples].map(r=>r.tick))].sort((x,y)=>x-y);
+ const place=id=>id<0||id>=1120?'off the map':'hex '+(id%40+1)+', '+(Math.floor(id/40)+1);
+ const condition=h=>h[2]?'fallen':h[0]<=0?'withdrawn with '+followers(h[1]):h[0]+' HP and '+followers(h[1]);
+ let i=0,j=0;
+ for(const at of times){
+  while(a.samples[i+1]?.tick<=at)i++;
+  while(b.samples[j+1]?.tick<=at)j++;
+  const x=a.samples[i],y=b.samples[j];
+  if(x.phase!==y.phase||x.turn!==y.turn)
+   mark('Timing',at,'All models · turn '+x.turn+' '+phaseName(x.phase)+'. '+muted+' · turn '+y.turn+' '+phaseName(y.phase)+'.');
+  const k=x.points.findIndex((p,n)=>p!==y.points[n]);
+  if(k!==-1)mark('Path',at,label(k+1)+' · '+place(x.points[k])+' with all models, '+place(y.points[k])+' with '+muted.toLowerCase()+'.',k);
+  else if(x.place!==y.place&&x.phase===3&&y.phase===3)
+   mark('Path',at,'The clash is at '+place(x.place)+' with all models, '+place(y.place)+' with '+muted.toLowerCase()+'.');
+  for(let n=0;n<4;n++){
+   const u=x.party[n],v=y.party[n];
+   if(u[0]!==v[0]||u[1]!==v[1]||u[2]!==v[2]){
+    const message=doc.actors[n]+' · '+condition(u)+' with all models, '+condition(v)+' with '+muted.toLowerCase()+'.';
+    mark('Party',at,message,n);
+    if(!!u[2]!==!!v[2])mark('Loss',at,message,n)
+   }
+  }
+ }
+ return [...found.values()].sort((x,y)=>x.tick-y.tick)
+}
+function seek(n){
+ stop();display(n);stop();
+ const focus=$('moment'),hover=focus.getBoundingClientRect();
+ const bottom=document.querySelector('.maps').getBoundingClientRect().bottom;
+ if(hover.top<0||bottom>innerHeight-44)focus.scrollIntoView({block:'start'})
+}
+function makeMarks(){
+ const list=$('beats');list.replaceChildren();
+ for(const {kind,tick,text} of marks){
+  if(kind==='Party'&&marks.some(m=>m.kind==='Loss'&&m.tick===tick&&m.text===text))continue;
+  const button=document.createElement('button');
+  button.type='button';button.dataset.tick=tick;
+  button.textContent=kind+' · '+seconds(tick);
+  button.onclick=()=>seek(tick);list.append(button)
+ }
+ list.hidden=!list.childElementCount
+}
+function showChange(t){
+ const change=marks.filter(m=>m.tick<=t);
+ const at=change.at(-1)?.tick;
+ const current=change.filter(m=>m.tick===at);
+ const caption=[...new Set(current.map(m=>m.text))].join(' ');
+ const fallback=marks.length?'Both replays still match on the tracked events.':'Sampled paths, contacts and party condition agree. Framing and projectiles can still look different.';
+ const value=caption?'At '+seconds(at)+' · '+caption:fallback;
+ if($('moment').textContent!==value)set('moment',value);
+ for(const b of $('beats').children)b.setAttribute('aria-pressed',String(Number(b.dataset.tick)===at));
+ return current.find(m=>m.kind==='Path')?.officer
+}
+async function bestShot(){
+ const v=serial,btn=$('compareArt');
+ if(!pair.length||btn.disabled||$('painted').disabled)return;
+ btn.disabled=true;
+ try{
+  if(!movieMode)await illustration();
+  if(!movieMode||serial!==v||!pair.length)return;
+  stop();
+  // Search a small range around first contact for an illustrative frame
+  // from this browser. These measurements never replace the lab report.
+  const small=document.createElement('canvas');small.width=176;small.height=106;
+  const ctx=small.getContext('2d',{willReadFrequently:true});
+  const read=key=>{ctx.drawImage($(key),0,0,176,106);return ctx.getImageData(0,0,176,106).data};
+  const base=pair[0].contacts[0]?.tick??pair[0].samples.find(x=>x.phase===3)?.tick??0;
+  let best=0,spot=base;
+  for(const delta of [-28,-18,-12,-8,-5,-3,0,2,4,7,12,15,21]){
+   const tick=Math.min(+($('cursor').max),Math.max(0,base+delta));
+   display(tick);
+   const a=read('first'),b=read('second');
+   let error=0;
+   for(let i=0;i<a.length;i+=4)error+=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);
+   if(error>best){best=error;spot=tick}
+  }
+  set('artCheck',best?'The two views differ at '+seconds(spot)+'. Selected from 13 frames near first contact.':'No visible difference in these 13 samples near first contact. Try another seed.');
+  seek(spot)
+ }finally{btn.disabled=false}
+}
+
+async function illustration(){
+ const control=$('painted');
+ if(movieMode){
+  movieMode=false;control.setAttribute('aria-pressed','false');
+  set('painted','Show battle art');display(+$('cursor').value);return
+ }
+ stop();control.disabled=true;set('painted','Loading artwork…');
+ try{
+  if(!images)images=Promise.all(Object.entries(meta.images).map(async ([id,path])=>{
+   if(!/^art\/[a-z0-9-]+\.(?:png|webp)$/.test(path))throw Error('Image path');
+   const im=new Image();im.src=prefix+path;await im.decode();return [+id,im]
+  }));
+  images=await images;movieMode=true;
+  control.setAttribute('aria-pressed','true');set('painted','Show paths');
+  display(+$('cursor').value)
+ }catch(e){
+  images=null;movieMode=false;control.setAttribute('aria-pressed','false');
+  set('painted','Retry artwork')
+ }finally{control.disabled=false}
+}
+
+
+function display(t){
+ if(!pair.length)return;
+ const {x,y,z}=layout;
+ const px=k=>[440+(point(k)[0]-x)*z,265+(point(k)[1]-y)*z];
+ set('time',(t/30).toFixed(1)+' s');$('cursor').value=t;
+ const mark=showChange(t);
+ pair.forEach((a,index)=>{
+  const g=$(index?'second':'first').getContext('2d');
+  if(!movieMode)g.drawImage(a.field,0,0);
+  const cut=a.samples.findIndex(s=>s.tick>t);
+  const end=cut===-1?a.samples.length:cut;
+  const now=a.samples[Math.max(0,end-1)];
+  const color=i=>['#fff2a3','#8fe8f7','#91ecb2','#8eacfa'][i]||'#ff9c7f';
+  if(!movieMode){
+  g.lineJoin='round';g.lineCap='round';
+  for(let i=0;i<9;i++){
+   g.strokeStyle=color(i);g.globalAlpha=i<4?.75:.58;g.lineWidth=i<4?5:3;g.beginPath();
+   let at=-1;
+   for(let j=0;j<end;j++){
+    const key=a.samples[j].points[i];if(at===key)continue;
+    if(key<0||key>1119){at=-1;continue}
+    if(at<0)g.moveTo(...px(key));else g.lineTo(...px(key));
+    at=key
+   }
+   g.stroke()
+  }
+  g.globalAlpha=1;
+  if(now.phase===3&&now.place>=0){
+   const [fx,fy]=px(now.place);
+   g.strokeStyle='#ffdd8c';g.lineWidth=4;
+   g.beginPath();g.arc(fx,fy,z*.86,0,Math.PI*2);g.stroke()
+  }
+  for(let i=8;i>=0;i--){
+   const q=now.points[i];if(q<0||q>1119)continue;
+   const [u,v]=px(q),r=Math.min(23,Math.max(13,z*.43));
+   if(i===mark){g.strokeStyle='#fff8ab';g.lineWidth=4;g.beginPath();g.arc(u,v,r+7,0,2*Math.PI);g.stroke()}
+   g.fillStyle=i<4?'#12688a':'#9f412c';g.strokeStyle=color(i);g.lineWidth=3;g.beginPath();
+   if(i<4)g.arc(u,v,r,0,Math.PI*2);
+   else {g.moveTo(u,v-r);g.lineTo(u+r,v);g.lineTo(u,v+r);g.lineTo(u-r,v);g.closePath()}
+   g.fill();g.stroke();g.fillStyle='#fff6dc';g.textAlign='center';g.textBaseline='middle';
+   g.font='bold '+Math.floor(1.22*r)+'px system-ui';g.fillText(String(i<4?i+1:i-3),u,v)
+  }
+  }
+  const last=[...a.contacts].reverse().find(q=>q.tick<=t);
+  const result=(a.ally?'Victory':'Defeat')+' · '+a.gold+' Gold';
+  if(cut)$(index?'second':'first').parentNode.dataset.won=a.ally?'yes':'no';
+  set(index?'off':'on',cut?(a.ally?'Final • Victory':'Final • Defeat'):t>=a.tick?result:'Turn '+now.turn+' · '+(['Deploy','March','Contact','Clash','Report','Outcome'][now.phase]));
+  set('trace'+index,t>=a.tick?a.won+' clashes won · '+a.lost+' lost · '+(a.tick/30).toFixed(1)+' s':
+   last?'Latest contact · '+label(last.s)+' → '+label(last.t)+' at '+(last.tick/30).toFixed(1)+' s':'Approaching the first contact');
+  if(movieMode){
+   if(!a.scene)a.scene=replayDevice($(index?'second':'first'),images,a.opening,index===1);
+   const shown=a.scene(Math.min(a.tick,t));
+   if(shown)set('trace'+index,shown)
+  }
+ })
+}
+function stop(){
+ if(animation)cancelAnimationFrame(animation);animation=0;
+ set('play',+$('cursor').value>=+$('cursor').max?'Replay':'Play')
+}
+function start(){
+ if(animation){stop();return}
+ if(!pair.length)return;
+ let v=+$('cursor').value,last=0;
+ if(v>=+$('cursor').max)v=+$('cursor').min;
+ const step=now=>{
+  if(last)v+=Math.min(80,now-last)*((movieMode||cut)?.03:.12);
+  last=now;display(Math.min(+$('cursor').max,Math.round(v)));
+  if(v>=+$('cursor').max)stop();else animation=requestAnimationFrame(step)
+ };
+ set('play','Pause');animation=requestAnimationFrame(step)
+}
+async function run(opening,featured){
+ stop();
+ const id=++serial;
+ $('decision').hidden=true;
+ set('seed','Replaying both starts in this browser…');
+ try{
+  if(!engineReady)engineReady=loadEngine();
+  await engineReady;
+  if(id!==serial)return;
+  const result=[simulate(opening,false),simulate(opening,true)];
+  for(const item of result)item.opening=opening;
+  marks=firstDifferences(result);makeMarks();set('artCheck','');
+  splitAt=marks[0]?.tick??Infinity;
+  $('jump').disabled=!Number.isFinite(splitAt);
+  set('jump',Number.isFinite(splitAt)?'First change  ·  '+(splitAt/30).toFixed(1)+' s':'No split detected');
+  const matches=(a,b)=>a.won===b.won&&a.lost===b.lost&&a.ally===b.ally&&a.gold===b.cp&&JSON.stringify(a.party)===JSON.stringify(b.party);
+  if(featured&&!(matches(result[0],opening.full)&&matches(result[1],opening.without)))throw Error('Outcome mismatch');
+  pair=result;
+  const {seed,mission,formation,layout:road}=opening;
+  set('seed',(featured?(opening.disabled?'Trial reproduced':'Lab result reproduced'):'Browser comparison')+'  ·  Seed '+seed+'  ·  Scenario '+(mission+1)+'  ·  Formation '+(formation+1)+'  ·  '+(road?'Layout '+(road-2):'Default layout'));
+  layout=bounds();
+  for(const a of result)a.field=field(a);
+  const end=Math.max(...pair.map(x=>x.tick));
+  $('cursor').max=end;
+  $('results').replaceChildren();
+  const format=partyLabel;
+  for(let i=0;i<4;i++){
+   const one=format(pair[0].party[i]),two=format(pair[1].party[i]);
+   line($('results'),[(i+1)+' · '+doc.actors[i],one,two],one===two?'':'changed')
+  }
+  const flips=pair[0].ally!==pair[1].ally;
+  const changed=JSON.stringify(pair[0].party)!==JSON.stringify(pair[1].party);
+  set('summary',(flips?'Different winners.':changed?'Same winner, different party.':'Same winner and final party on this start.')+' Drag to compare the same second. Paths play at 4×. Battle art plays at 1×.');
+  if(cut){await cutReplay(id);return}
+  display(end);stop();
+  try{if(!opening.disabled)inspectPolicy(tracePolicy(pair[0].firstUse,pair[1].firstUse,picked.index))}
+  catch{ $('decision').hidden=true }
+ }catch(e){
+  if(serial!==id)return;
+  marks=[];makeMarks();$('jump').disabled=true;set('moment','');set('artCheck','');
+  if(cut){cut.busy=false;set('cutTitle','Could not verify both endings')}
+  pair=[];set('seed','Paired replay unavailable. '+e.message+'. Refresh to load matching game files.');
+  for(const key of ['first','second'])$(key).getContext('2d').clearRect(0,0,880,530);
+  for(const key of ['trace0','trace1','on','off','summary'])set(key,'');
+  $('results').replaceChildren()
+ }
+}
+async function trialSquads(){
+ meta=await (await grab('edition.json')).json();
+ manifest={bytes:146468};
+ engineReady=loadEngine();await engineReady;
+ const m=comparisonMachine(()=>{});
+ if(m.studio_size()!==manifest.bytes)throw Error('Unrecognized preview');
+ new Uint8Array(m.memory.buffer,m.studio_bundle(),m.studio_size()).set(pack);
+ m.studio_boot(17,0,0,0);
+ const decoder=new TextDecoder();
+ doc={actors:Array.from({length:4},(_,i)=>{
+  const ref=m.studio_name(i,0,4),length=Number(ref>>32n);
+  if(length<=0||length>1800)throw Error('Invalid officer name');
+  return decoder.decode(new Uint8Array(m.memory.buffer,Number(ref&4294967295n),length))
+ })};
+ all=roster.map(([index,offset,side])=>({index,model:{offset,bytes:2240,name:side?'enemy_':'ally_'}}));
+ document.body.setAttribute('data-preview','');
+ document.querySelector('nav a').href=prefix;
+ set('brand',meta.title+'  /  Playtest');
+ document.querySelector('h1').textContent='What do the armies learn?';
+ document.querySelector('#hero p').textContent='Playtest · Compare both armies with this build’s trained tactics. You can watch any pair of results. The full study opens after release.';
+ $('teams').open=true
+}
+async function begin(){
+ if(roster)await trialSquads();
+ else{
+ [meta,manifest]=await Promise.all(['edition.json','networks.json'].map(async p=>(await grab(p)).json()));
+ if(manifest.format!=='isekai-particle-v4'){
+  set('loading','The current release has '+manifest.models.length+' trained models. The comparison opens when the first 40-model campaign passes its tests.');return
+ }
+ doc=await (await grab('study.json')).json();
+ if(doc.bundle!==meta.models||doc.bundle!==manifest.sha256||manifest.models.length!==40||
+  !manifest.models.every(v=>v.sha256===doc.models[v.name]?.sha256))throw Error('The release changed during loading');
+ all=manifest.models.map(explain);
+ set('brand',meta.title+'  /  Inside the battle')
+ }
+ document.title=meta.title+' • ParticleGAN';
+ doc.actors.forEach((name,i)=>{
+  const path=meta.images[i+1];
+  if(!path)return;
+  const photo=document.createElement('img');photo.src=prefix+path;photo.alt=name;$('faces').append(photo)
+ });
+ if(!roster){
+ const fields=all.filter(m=>m.routes!==undefined);
+ set('total',all.length);
+ set('effects',fields.filter(m=>m.any>0).length+' / '+fields.length);
+ set('flips',fields.filter(m=>m.result>0).length+' / '+fields.length);
+ categories.forEach((name,i)=>{
+  const tab=document.createElement('button');tab.textContent=name;
+  tab.onclick=()=>configure(i);$('tabs').append(tab)
+ });
+ for(const m of fields.slice().sort((a,b)=>b.result-a.result||b.any-a.any)){
+  const btn=document.createElement('button');btn.textContent=m.title;
+  btn.onclick=()=>{configure(m.category,m.index);$('controls').scrollIntoView({block:'start'})};
+  line($('ranks'),[btn,m.routes,m.contacts,m.party,m.result])
+ }
+ $('model').onchange=e=>choose(all[+e.target.value]);
+ $('nextModel').onclick=()=>{const n=all[(picked.index+1)%all.length];configure(n.category,n.index)};
+ }
+ $('restore').onclick=()=>run(reset,!!(reset.disabled||picked.example));
+ $('trialButton').onclick=fightTeams;
+ $('solo').onclick=()=>{choose(picked);$('controls').scrollIntoView({block:'start'})};
+ $('another').onclick=()=>{
+  const seed=1+crypto.getRandomValues(new Uint32Array(1))[0]%945000000;
+  run({...reset,seed},false)
+ };
+ $('reveal').onclick=finishPrediction;
+ $('predictAgain').onclick=()=>predict(true);
+ $('compareArt').onclick=bestShot;
+ $('jump').onclick=()=>{if(pair.length&&Number.isFinite(splitAt))seek(splitAt)};
+ $('painted').onclick=illustration;
+ $('play').onclick=start;
+ $('cursor').oninput=e=>{stop();display(+e.target.value)};
+ $('next').onclick=()=>{
+  if(cut){showTurn(turns[(turns.indexOf(cut.m)+1)%turns.length]);return}
+  stop();if(!pair.length)return;
+  const n=+$('cursor').value;
+  const moments=pair.flatMap(v=>v.contacts.map(hit=>hit.tick)).sort((a,b)=>a-b);
+  seek(moments.find(j=>j>n)??moments[0]??0)
+ };
+ $('loading').hidden=true;$('content').hidden=false;
+ if(roster)return;
+ showSurvey({"binary":"aa80ead10323ca5f9397cf606dd20f48c1cddaccfea62a95bfe2e2d217a64340","bundle":"9a64a9f259a886100daaa84efe8a6dce1aff516408fb1def34cfe67e0f4a9119","groups":[{"trained":{"wins":1603,"gained":0,"lost":0,"changed":0,"parties":1945,"deaths":69},"ally_off":{"wins":1141,"gained":942,"lost":480,"changed":2683,"parties":1472,"deaths":17},"enemy_off":{"wins":2095,"gained":300,"lost":792,"changed":2690,"parties":1482,"deaths":43},"both_off":{"wins":1574,"gained":705,"lost":676,"changed":2686,"parties":126,"deaths":0}},{"trained":{"wins":515,"gained":0,"lost":0,"changed":0,"parties":796,"deaths":10},"ally_off":{"wins":119,"gained":433,"lost":37,"changed":900,"parties":533,"deaths":12},"enemy_off":{"wins":709,"gained":91,"lost":285,"changed":895,"parties":570,"deaths":4},"both_off":{"wins":337,"gained":325,"lost":147,"changed":900,"parties":31,"deaths":0}},{"trained":{"wins":560,"gained":0,"lost":0,"changed":0,"parties":324,"deaths":0},"ally_off":{"wins":514,"gained":285,"lost":239,"changed":883,"parties":168,"deaths":0},"enemy_off":{"wins":876,"gained":8,"lost":324,"changed":895,"parties":181,"deaths":1},"both_off":{"wins":721,"gained":144,"lost":305,"changed":886,"parties":26,"deaths":0}},{"trained":{"wins":528,"gained":0,"lost":0,"changed":0,"parties":846,"deaths":59},"ally_off":{"wins":508,"gained":224,"lost":204,"changed":900,"parties":776,"deaths":5},"enemy_off":{"wins":510,"gained":201,"lost":183,"changed":900,"parties":744,"deaths":38},"both_off":{"wins":516,"gained":236,"lost":224,"changed":900,"parties":69,"deaths":0}}],"individual":[[[161,146,836],[99,78,683],[142,172,880]],[[105,182,837],[88,34,738],[162,157,892]],[[202,119,874],[23,125,598],[165,110,871]],[[139,123,877],[6,286,725],[134,149,893]],[[96,150,657],[20,28,275],[111,140,705]],[[86,137,716],[151,117,539],[121,185,859]],[[107,111,637],[12,86,171],[98,174,700]],[[161,170,857],[123,147,720],[115,170,797]],[[75,82,556],[82,14,567],[65,74,582]],[[110,150,770],[0,0,0],[113,108,706]],[[103,249,784],[0,0,0],[147,130,806]],[[0,0,0],[91,26,580],[96,160,709]],[[0,0,0],[22,54,538],[114,145,805]],[[69,43,584],[5,2,136],[69,72,667]],[[9,29,200],[0,0,24],[39,38,301]],[[46,53,326],[13,33,180],[67,48,433]],[[26,35,338],[15,19,296],[43,54,450]],[[60,46,658],[0,0,0],[41,32,415]],[[106,74,685],[0,0,0],[82,80,734]],[[0,0,0],[3,47,331],[72,74,629]],[[0,0,0],[16,90,328],[49,53,436]],[[61,66,505],[7,11,136],[62,58,511]],[[12,31,198],[0,1,16],[32,15,219]],[[56,32,461],[17,13,202],[76,33,438]],[[73,51,494],[20,47,355],[53,32,416]],[[101,89,767],[0,0,0],[33,58,462]],[[30,97,472],[0,0,0],[44,87,562]],[[0,0,0],[10,91,522],[31,42,321]],[[0,0,0],[4,182,650],[24,53,402]],[[84,80,499],[33,29,294],[94,104,644]],[[68,61,412],[11,19,221],[95,94,626]],[[76,85,712],[27,21,334],[94,90,738]],[[36,39,412],[25,46,383],[37,41,477]]]});
+ showTraining(doc.selection);
+ turns=turningList(all);
+ $('closeCut').onclick=leaveTurn;
+ $('seeTurn').hidden=!turns.length;
+ $('seeTurn').onclick=()=>showTurn(turns[0]);
+ const direct=location.hash.match(/^#turning-point(?:\/([a-z0-9_]+))?$/);
+ if(direct){
+  const pick=direct[1]?turns.find(m=>m.model.name===direct[1]):turns[0];
+  if(pick){showTurn(pick);return}
+  $('loading').hidden=false;set('loading','This replay is unavailable for this edition. Explore the current comparisons below.')
+ }
+ const current=all.find(m=>m.model.name===location.hash.slice(1));
+ const teamLink=location.hash==='#teams',fitLink=location.hash==='#training',rankLink=location.hash==='#impact';
+ configure(current?.category??0,current?.index);
+ if(fitLink&&!$('training').hidden){history.replaceState(null,'','#training');$('training').open=true;$('training').scrollIntoView({block:'start'})}
+ if(rankLink)openRanking();
+ if(teamLink){history.replaceState(null,'','#teams');$('teams').open=true;$('teams').scrollIntoView({block:'start'})}
+}
+begin().catch(()=>{set('loading','The study needs a matching edition, weights and game. Refresh after the current build finishes.')});
+</script></body></html>
