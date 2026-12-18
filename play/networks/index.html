@@ -412,6 +412,41 @@ body[data-teams] :is(#controls,.study>.top,#desc,#metrics,#explain,#clips,#accur
 <div id="foot" class="links"><a href="../">Return to the game</a><a href="../study.json" download>Download study</a></div>
 </div></main>
 <script type="module">
+// Inlined by tools/build.py, so a dropped connection cannot strand a
+// separate loader dependency. Only the static host needs these helpers.
+async function transfer(request) {
+  for (const delay of [350, 1200]) {
+    try {
+      return await request();
+    } catch (error) {
+      // A disconnected fetch rejects with TypeError. A broken image
+      // rejects decode() with EncodingError. Never retry game logic.
+      if (!['TypeError', 'NetworkError', 'EncodingError'].includes(error.name)) throw error;
+      await new Promise(resolve => setTimeout(resolve, delay));
+    }
+  }
+  return request();
+}
+
+function downloadFile(url, options) {
+  return transfer(async () => {
+    const response = await fetch(url, options);
+    // Preserve HTTP errors for the caller. Read inside the retry boundary
+    // as a connection can break after the headers have arrived.
+    if (!response.ok) return response;
+    return new Response(await response.blob());
+  });
+}
+
+function downloadArt(path) {
+  return transfer(async () => {
+    const image = new Image();
+    image.src = path;
+    await image.decode();
+    return image;
+  });
+}
+
 
 const $=id=>document.getElementById(id),set=(id,s)=>$(id).textContent=s;
 // A preview serves only verified team offsets. Published measurements
@@ -423,7 +458,7 @@ const grab=async(url,hash)=>{
   if(!/^[0-9a-f]{64}$/.test(hash))throw Error('Missing fingerprint');
   opts.integrity='sha256-'+btoa(String.fromCharCode(...hash.match(/../g).map(x=>parseInt(x,16))));
  }
- const r=await fetch(prefix+url,opts);if(!r.ok)throw Error('Missing file '+url);return r
+ const r=await downloadFile(prefix+url,opts);if(!r.ok)throw Error('Missing file '+url);return r
 };
 const labels={ally_map:'Your side • March',enemy_map:'Enemy • March',ally_battle:'Your side • Combat',enemy_battle:'Enemy • Combat',
  terrain:'Terrain',flight:'Flight',director:'Camera',objective:'Objective outlook'};
@@ -1431,7 +1466,7 @@ async function illustration(){
  try{
   if(!images)images=Promise.all(Object.entries(meta.images).map(async ([id,path])=>{
    if(!/^art\/[a-z0-9-]+\.(?:png|webp)$/.test(path))throw Error('Image path');
-   const im=new Image();im.src=prefix+path;await im.decode();return [+id,im]
+   const im=await downloadArt(prefix+path);return [+id,im]
   }));
   images=await images;movieMode=true;
   control.setAttribute('aria-pressed','true');set('painted','Show paths');

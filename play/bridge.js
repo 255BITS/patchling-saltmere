@@ -1,3 +1,38 @@
+// Inlined by tools/build.py, so a dropped connection cannot strand a
+// separate loader dependency. Only the static host needs these helpers.
+async function transfer(request) {
+  for (const delay of [350, 1200]) {
+    try {
+      return await request();
+    } catch (error) {
+      // A disconnected fetch rejects with TypeError. A broken image
+      // rejects decode() with EncodingError. Never retry game logic.
+      if (!['TypeError', 'NetworkError', 'EncodingError'].includes(error.name)) throw error;
+      await new Promise(resolve => setTimeout(resolve, delay));
+    }
+  }
+  return request();
+}
+
+function downloadFile(url, options) {
+  return transfer(async () => {
+    const response = await fetch(url, options);
+    // Preserve HTTP errors for the caller. Read inside the retry boundary
+    // as a connection can break after the headers have arrived.
+    if (!response.ok) return response;
+    return new Response(await response.blob());
+  });
+}
+
+function downloadArt(path) {
+  return transfer(async () => {
+    const image = new Image();
+    image.src = path;
+    await image.decode();
+    return image;
+  });
+}
+
 // Browser device adapter. Odin supplies every scene, string, action and position.
 const el=id=>document.getElementById(id), cnv=el('screen');
 let ctx=cnv.getContext('2d',{alpha:false});
@@ -1164,7 +1199,7 @@ async function get(path,hash){
   if(!/^[a-f0-9]{64}$/.test(hash))throw Error('Missing edition fingerprint');
   config.integrity='sha256-'+btoa(String.fromCharCode(...hash.match(/../g).map(hex=>parseInt(hex,16))))
  }
- const r=await fetch(path,config);if(!r.ok)throw Error(path+' unavailable');return r}
+ const r=await downloadFile(path,config);if(!r.ok)throw Error(path+' unavailable');return r}
 // decode() can leave a large PNG's first rasterization until the canvas
 // uses it. Prime one small offscreen surface while the other files load.
 // Continue drawing the original images at full resolution in the game.
@@ -1184,7 +1219,7 @@ async function boot(){
  const prime=prepareStills();
  const [wasm,bundle]=await Promise.all([get('game.wasm',data.binary).then(r=>r.arrayBuffer()),get('actors.bin',data.models).then(r=>r.arrayBuffer()),
   ...Object.entries(data.images).map(async ([id,path])=>{
-    const im=new Image();im.src=path;await im.decode();
+    const im=await downloadArt(path);
     prime(im);
     if(+id===0)document.documentElement.style.setProperty('--sky','url("art/realm.png")');
     assets.set(+id,im)

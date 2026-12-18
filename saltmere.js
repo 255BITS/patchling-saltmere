@@ -1,3 +1,38 @@
+// Inlined by tools/build.py, so a dropped connection cannot strand a
+// separate loader dependency. Only the static host needs these helpers.
+async function transfer(request) {
+  for (const delay of [350, 1200]) {
+    try {
+      return await request();
+    } catch (error) {
+      // A disconnected fetch rejects with TypeError. A broken image
+      // rejects decode() with EncodingError. Never retry game logic.
+      if (!['TypeError', 'NetworkError', 'EncodingError'].includes(error.name)) throw error;
+      await new Promise(resolve => setTimeout(resolve, delay));
+    }
+  }
+  return request();
+}
+
+function downloadFile(url, options) {
+  return transfer(async () => {
+    const response = await fetch(url, options);
+    // Preserve HTTP errors for the caller. Read inside the retry boundary
+    // as a connection can break after the headers have arrived.
+    if (!response.ok) return response;
+    return new Response(await response.blob());
+  });
+}
+
+function downloadArt(path) {
+  return transfer(async () => {
+    const image = new Image();
+    image.src = path;
+    await image.decode();
+    return image;
+  });
+}
+
 const $ = id => document.getElementById(id);
 const filmNotes = {
   trailer: ['The Bells of Saltmere', 'A 30-second cut of the released game, with its own score and sound effects.'],
@@ -99,7 +134,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pair.
 // Apply to an allowlisted set of inputs. The patch, preimages and expected
 // hashes all ship with the static site. No model or account is involved.
 async function read(url) {
-  const response = await fetch(url);
+  const response = await downloadFile(url);
   if (!response.ok) throw Error('Missing replay data');
   return response.text();
 }
@@ -118,6 +153,18 @@ function excerpt(patch) {
     line.textContent = raw.slice(0, 1) + ' ' + raw.slice(1).replace(/^    /, '');
     return line;
   }));
+}
+function offerReplayReload() {
+  // Browser module maps remember failed imports for the life of a page.
+  // A user-initiated reload gives the example a clean module map.
+  const button = $('apply');
+  button.textContent = 'Reload example';
+  button.disabled = false;
+  $('status').textContent = 'The patch demo could not load.';
+  button.onclick = () => {
+    history.replaceState(null, '', '#patch');
+    location.reload();
+  };
 }
 async function initReplay() {
   const names = ['flourish.odin', 'volley_art.odin'];
@@ -139,14 +186,19 @@ async function initReplay() {
     $('after').disabled = true;
     take(false);
   }
-  button.addEventListener('click', async () => {
+  button.onclick = async () => {
     if (matched) return reset();
     button.disabled = true;
     status.textContent = 'Applying and checking…';
     try {
-      const {planAnchored} = await import('./vendor/patchling/applydiff.js');
+      let patchling;
+      try {
+        patchling = await import('./vendor/patchling/applydiff.js');
+      } catch {
+        return offerReplayReload();
+      }
       const files = Object.fromEntries(names.map((name, i) => [name, texts[i]]));
-      const plan = planAnchored(patch, files);
+      const plan = patchling.planAnchored(patch, files);
       if (plan.pending.length || plan.hunks.length !== 14 || Object.keys(plan.files).length !== 2 ||
           !plan.hunks.every(h => h.status === 'matched')) throw Error('Unmatched hunk');
       for (const name of names) {
@@ -170,12 +222,12 @@ async function initReplay() {
     } catch {
       status.textContent = crypto.subtle ? 'Could not verify this patch. Reload to retry.' : 'Open over HTTPS or localhost to check hashes.';
     } finally { button.disabled = false; }
-  });
+  };
   button.disabled = false;
 }
 initReplay().catch(() => {
   $('sample').textContent = 'The saved diff is available on GitHub.';
-  $('status').textContent = 'Reload to retry.';
+  offerReplayReload();
 });
 $('copy').onclick = async () => {
   let message = 'Copied';
