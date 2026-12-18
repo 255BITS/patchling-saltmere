@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "stack",
+      "type": "upload",
+      "name": "Horizontal slice atlas",
+      "fields": {},
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "view0",
+      "type": "sprite-stack-render",
+      "name": "View 1 · -90 degrees",
+      "fields": {
+        "yaw": -90,
+        "pitch": 23,
+        "spacing": 1,
+        "scale": 2,
+        "turntable": false
+      },
+      "x": 460,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "view1",
+      "type": "sprite-stack-render",
+      "name": "View 2 · -30 degrees",
+      "fields": {
+        "yaw": -30,
+        "pitch": 23,
+        "spacing": 1,
+        "scale": 2,
+        "turntable": false
+      },
+      "x": 460,
+      "y": 460,
+      "w": 350
+    },
+    {
+      "id": "view2",
+      "type": "sprite-stack-render",
+      "name": "View 3 · 30 degrees",
+      "fields": {
+        "yaw": 30,
+        "pitch": 23,
+        "spacing": 1,
+        "scale": 2,
+        "turntable": false
+      },
+      "x": 460,
+      "y": 860,
+      "w": 350
+    },
+    {
+      "id": "view3",
+      "type": "sprite-stack-render",
+      "name": "View 4 · 90 degrees",
+      "fields": {
+        "yaw": 90,
+        "pitch": 23,
+        "spacing": 1,
+        "scale": 2,
+        "turntable": false
+      },
+      "x": 460,
+      "y": 1260,
+      "w": 350
+    },
+    {
+      "id": "view4",
+      "type": "sprite-stack-render",
+      "name": "View 5 · 150 degrees",
+      "fields": {
+        "yaw": 150,
+        "pitch": 23,
+        "spacing": 1,
+        "scale": 2,
+        "turntable": false
+      },
+      "x": 460,
+      "y": 1660,
+      "w": 350
+    },
+    {
+      "id": "view5",
+      "type": "sprite-stack-render",
+      "name": "View 6 · 210 degrees",
+      "fields": {
+        "yaw": 210,
+        "pitch": 23,
+        "spacing": 1,
+        "scale": 2,
+        "turntable": false
+      },
+      "x": 460,
+      "y": 2060,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-view0",
+      "from": {
+        "node": "stack",
+        "port": "image"
+      },
+      "to": {
+        "node": "view0",
+        "port": "sheet"
+      }
+    },
+    {
+      "id": "to-view1",
+      "from": {
+        "node": "stack",
+        "port": "image"
+      },
+      "to": {
+        "node": "view1",
+        "port": "sheet"
+      }
+    },
+    {
+      "id": "to-view2",
+      "from": {
+        "node": "stack",
+        "port": "image"
+      },
+      "to": {
+        "node": "view2",
+        "port": "sheet"
+      }
+    },
+    {
+      "id": "to-view3",
+      "from": {
+        "node": "stack",
+        "port": "image"
+      },
+      "to": {
+        "node": "view3",
+        "port": "sheet"
+      }
+    },
+    {
+      "id": "to-view4",
+      "from": {
+        "node": "stack",
+        "port": "image"
+      },
+      "to": {
+        "node": "view4",
+        "port": "sheet"
+      }
+    },
+    {
+      "id": "to-view5",
+      "from": {
+        "node": "stack",
+        "port": "image"
+      },
+      "to": {
+        "node": "view5",
+        "port": "sheet"
+      }
+    }
+  ]
+}

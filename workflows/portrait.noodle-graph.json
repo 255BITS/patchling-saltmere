@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "brief",
+      "type": "text",
+      "name": "Art direction",
+      "fields": {
+        "text": "A single original adult officer in a fantasy army. Square, very close three-quarter bust with both eyes visible. A pointed expression that makes the viewer want to hear the next line. One clear readable gesture of the eyebrow and mouth, eyes sharp even at 80 pixels. Handmade early 1990s Japanese fantasy OVA character cel for a premium strategy RPG. Beautiful tapered midnight ink, clean grouped bangs, sculptural two-step cel shadows, a slender warm edge of sunset on cheek and hair. One signature clasp at the collar. Hair, eyes and chin inside the central 85 percent. Rich dark turquoise sky with distant pale clouds, a red standard behind one shoulder and a few windblown bright petals at the outer foreground. Bold value groups. Edge to edge illustration. No frame, text, letters, logos, interface, other people, photorealism or 3D gloss."
+      },
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "paint",
+      "type": "image",
+      "name": "Officer portrait",
+      "fields": {
+        "model": "krea/v2/large/text-to-image",
+        "size": "1:1",
+        "variations": "1"
+      },
+      "x": 480,
+      "y": 60,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-paint",
+      "from": {
+        "node": "brief",
+        "port": "text"
+      },
+      "to": {
+        "node": "paint",
+        "port": "prompt"
+      }
+    }
+  ]
+}

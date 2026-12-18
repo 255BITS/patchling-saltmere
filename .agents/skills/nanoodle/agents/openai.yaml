@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nanoodle Game Art"
+  short_description: "Design and validate persistent game art workflows"
+  default_prompt: "Use $nanoodle to inspect my game art workflows and check which nodes run locally before editing."

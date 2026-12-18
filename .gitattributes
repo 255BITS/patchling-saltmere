@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.wasm binary
+*.bin binary
+*.woff2 binary
+*.jpg binary
+*.webp binary
+# Keep the signed-off input bytes and diff context across platforms.
+edition/** -text
+replay/** -text

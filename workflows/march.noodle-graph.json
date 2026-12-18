@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "actor",
+      "type": "mupload",
+      "name": "Animated officer GLB",
+      "fields": {},
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "slice",
+      "type": "slice-3d",
+      "name": "Twelve registered walking poses",
+      "fields": {
+        "preset": "character",
+        "clip": "walk",
+        "frames": 12,
+        "resolution": 40,
+        "slices": 40,
+        "outline": true,
+        "upAxis": "auto"
+      },
+      "x": 480,
+      "y": 60,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-slice",
+      "from": {
+        "node": "actor",
+        "port": "model"
+      },
+      "to": {
+        "node": "slice",
+        "port": "model"
+      }
+    }
+  ]
+}

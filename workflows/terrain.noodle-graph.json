@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "source",
+      "type": "upload",
+      "name": "Original illustration",
+      "fields": {},
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "finish",
+      "type": "edit",
+      "name": "Overhead ground",
+      "fields": {
+        "model": "nano-banana-3",
+        "size": "1536x1024",
+        "prompt": "Adapt the palette, lighting and brushwork of the reference into an entire new image of nearly flat open meadow viewed vertically from above, for an illustrated tactics game. Fine atmospheric gouache textures, sunlit golden moss and cool blue-green patches, muted grassy glades and earthy flecks. Expensive hand animated 1990s fantasy landscape detail. Consistent scale edge to edge. Seamlessly repeatable play field. Very low contrast and small soft clusters. Ground ONLY. No sky, horizon, mountains, buildings, trees, shadows of figures, roads, rivers, tiles, frames, text, symbols, hexagons or grid.",
+        "modelOpts": {
+          "resolution": "2k",
+          "output_format": "png"
+        }
+      },
+      "x": 480,
+      "y": 60,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-finish",
+      "from": {
+        "node": "source",
+        "port": "image"
+      },
+      "to": {
+        "node": "finish",
+        "port": "image"
+      }
+    }
+  ]
+}

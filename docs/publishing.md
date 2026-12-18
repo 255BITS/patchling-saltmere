@@ -1,0 +1,45 @@
+# Building the static site
+
+The [published site](https://255bits.github.io/patchling-saltmere/) runs under a project path. It has no backend, account, model key, generation endpoint or analytics. A GitHub Pages branch carries delivery assets separately from the main source branch.
+
+## Reproduce the release
+
+From a shallow clone of the source, use Python 3.10+ and the [release ZIP](https://github.com/255BITS/patchling-saltmere/releases/tag/edition-2). The ZIP is also a self-contained static site. Its root has `index.html`, `play/`, `media/` and `replay/`.
+
+```bash
+mkdir -p downloads
+curl -fL https://github.com/255BITS/patchling-saltmere/releases/download/edition-2/saltmere-edition-2.zip -o downloads/saltmere-edition-2.zip
+python3 tools/build.py --media downloads/saltmere-edition-2.zip --out dist
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Use an empty output directory each time. Visit **http://127.0.0.1:8000/**. Hosting the same directory below a URL prefix also works. Use HTTPS on a remote host so the replay can use Web Crypto.
+
+The [exporter](../tools/build.py) reads a fixed list of game images and films from the archive, verifies [SHA-256 digests](../edition/media.json) and sources all executable files from the checkout. It extracts the network study template as text from `bootstrap.sh` and brings in the same rendering primitives as the preview server. It installs a small, numerical survey and rewrites local preview links for static hosting. Nothing requires the studio’s work directories.
+
+## Optional smaller delivery images
+
+The download uses the full PNG set. The public Pages deployment uses WebP for 55 sprites and landscapes and keeps `realm.png` for the game shell. The asset pipeline checks the exact alpha plane and image dimensions. RGB compression is lossy. The Wasm and weights are unchanged. To make a second build, use Node 24 and the PNGs from the first build.
+
+```bash
+npm install --no-save --package-lock=false --ignore-scripts sharp@0.35.6
+node tools/webp.mjs dist/play/art art-webp
+python3 tools/build.py --media dist --webp art-webp --out downloads/pages
+```
+
+## Test the build
+
+After `./bootstrap.sh --setup-only`, start the static server above. In another shell run the smoke test. The test uses fresh Chrome contexts at 1366 × 768 and 390 × 844. It plays each recording, loads the captions, checks the patch results and exercises the game and network comparisons without a provider call.
+
+```bash
+.isekai/venv/bin/python -I tools/smoke.py http://127.0.0.1:8000/
+python3 tools/replay.py --compile
+```
+
+For the full lab, load the release in a clean studio as described in the [README](../README.md#run-the-published-edition-locally) and run `./run.sh --check`. Keep keys, raw jobs, receipts, working copies, local saves and `.isekai/` outside the public source and deployment. Publish only the contents of the reviewed export, including `.nojekyll`.
+
+## Footage
+
+[Gameplay](https://255bits.github.io/patchling-saltmere/media/gameplay.mp4), [paired cameras](https://255bits.github.io/patchling-saltmere/media/director.mp4) and [a loss](https://255bits.github.io/patchling-saltmere/media/farewell.mp4) come from the final build. The [trailer](https://255bits.github.io/patchling-saltmere/media/trailer.mp4) is a short edit with a title card. The fifth media file contains the two synchronized fireball views shown in the patch demo.
+
+To record your own campaign after it passes, run `./run.sh --record`, `./run.sh --director` and `./run.sh --farewell`. A loss recording needs an observed loss. The exporter is specific to the reviewed Saltmere snapshot. Review new media, regenerate its manifest and update captions, survey data and examples before publishing a different game.

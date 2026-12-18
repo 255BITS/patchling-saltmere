@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "source",
+      "type": "upload",
+      "name": "Original illustration",
+      "fields": {},
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "finish",
+      "type": "edit",
+      "name": "Mounted movement and reactions",
+      "fields": {
+        "model": "nano-banana-3",
+        "size": "1536x1024",
+        "prompt": "One landscape 3:2 production animation sheet of exactly SIX isolated drawings on a completely uniform bright green chroma key background (#00ff00). EXACTLY THREE EQUAL COLUMNS by TWO EQUAL ROWS. Centers at x 16.67%, 50%, 83.33%, y 25%, 75%. Each drawing fully inside its own invisible square with generous empty green gutters at ALL edges. Every single tip and boot fits. No grid lines or lettering. Pure green is only the backdrop. No ground, cast shadow, lettering, divisions, checkerboard, sparkle, scenery or motion effects. All outlines closed. Use this exact animation model and profile facing RIGHT in all six cells. Same identifiable officer, mount, armor, equipment, scale, palette and ink. Draw six NEW poses for the same mounted character. Fit all limbs and weapons inside each invisible square. Across top draw three successive frames of one anatomically sound gallop, rider firmly in the saddle. 1 hind legs launch and forelegs gather, 2 full extension airborne, 3 forefeet land and take weight. Bottom row 4 weapon follows through, 5 victory raising the weapon on a rearing mount, 6 defeated officer lying motionless on the ground beside folded tack, no blood. No added symbols, text or effects. ",
+        "modelOpts": {
+          "resolution": "2k",
+          "output_format": "png"
+        }
+      },
+      "x": 480,
+      "y": 60,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-finish",
+      "from": {
+        "node": "source",
+        "port": "image"
+      },
+      "to": {
+        "node": "finish",
+        "port": "image"
+      }
+    }
+  ]
+}

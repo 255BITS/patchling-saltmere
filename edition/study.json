@@ -1,0 +1,3362 @@
+{
+  "version": 1,
+  "bundle": "9a64a9f259a886100daaa84efe8a6dce1aff516408fb1def34cfe67e0f4a9119",
+  "actors": [
+    "Bram",
+    "Linn",
+    "Odo",
+    "Maud"
+  ],
+  "starts": 72,
+  "training": 2954,
+  "holdout": 735,
+  "advanced": 159,
+  "mastered": 21,
+  "models": {
+    "ally_map": {
+      "uses": 1096,
+      "starts": 72,
+      "decisions": 72,
+      "any": 72,
+      "routes": 71,
+      "contacts": 63,
+      "timing": 65,
+      "party": 61,
+      "battles": 41,
+      "result": 23,
+      "gained": 11,
+      "lost": 12,
+      "example": {
+        "seed": 348326583,
+        "mission": 2,
+        "formation": 1,
+        "layout": 0,
+        "full": {
+          "ally": 1,
+          "party": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              9,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            791,
+            751,
+            791,
+            791
+          ],
+          "cp": 9,
+          "won": 3,
+          "lost": 2,
+          "seconds": 107.0
+        },
+        "without": {
+          "ally": 0,
+          "party": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            791,
+            790,
+            791,
+            751
+          ],
+          "cp": 5,
+          "won": 1,
+          "lost": 4,
+          "seconds": 96.4
+        }
+      },
+      "sha256": "57063721d6d0b111b7c178c49b8ff8d86b60177617e94ccf87500d4f27b548e3",
+      "bytes": 2240
+    },
+    "enemy_map": {
+      "uses": 738,
+      "starts": 72,
+      "decisions": 72,
+      "any": 71,
+      "routes": 68,
+      "contacts": 69,
+      "timing": 69,
+      "party": 69,
+      "battles": 42,
+      "result": 22,
+      "gained": 15,
+      "lost": 7,
+      "example": {
+        "seed": 769865762,
+        "mission": 2,
+        "formation": 0,
+        "layout": 0,
+        "full": {
+          "ally": 1,
+          "party": [
+            [
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            751,
+            792,
+            711
+          ],
+          "cp": 9,
+          "won": 4,
+          "lost": 1,
+          "seconds": 105.93
+        },
+        "without": {
+          "ally": 0,
+          "party": [
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "places": [
+            791,
+            790,
+            790,
+            751,
+            751
+          ],
+          "cp": 5,
+          "won": 1,
+          "lost": 4,
+          "seconds": 106.27
+        }
+      },
+      "sha256": "600604a84ed314453fcf1e0af8edb97be3f00ea7b70c8c1178b9a0f7b4b95414",
+      "bytes": 2240
+    },
+    "ally_battle": {
+      "uses": 10147,
+      "starts": 72,
+      "decisions": 72,
+      "any": 72,
+      "routes": 48,
+      "contacts": 72,
+      "timing": 64,
+      "party": 62,
+      "battles": 40,
+      "result": 24,
+      "gained": 15,
+      "lost": 9,
+      "example": {
+        "seed": 71785532,
+        "mission": 1,
+        "formation": 0,
+        "layout": 4,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              12,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "places": [
+            490,
+            490,
+            410,
+            490,
+            490,
+            490
+          ],
+          "cp": 5,
+          "won": 3,
+          "lost": 3,
+          "seconds": 115.77
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              12,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            490,
+            490,
+            490,
+            530
+          ],
+          "cp": 9,
+          "won": 2,
+          "lost": 2,
+          "seconds": 83.6
+        }
+      },
+      "sha256": "b0f4c7428584feb4faba3639b3ac0fe546b0c25f2be2ee4016a0687ead05a13e",
+      "bytes": 2240
+    },
+    "enemy_battle": {
+      "uses": 8837,
+      "starts": 72,
+      "decisions": 72,
+      "any": 72,
+      "routes": 61,
+      "contacts": 72,
+      "timing": 71,
+      "party": 67,
+      "battles": 49,
+      "result": 26,
+      "gained": 11,
+      "lost": 15,
+      "example": {
+        "seed": 265626225,
+        "mission": 2,
+        "formation": 0,
+        "layout": 3,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              5,
+              2,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            790,
+            831,
+            831
+          ],
+          "cp": 5,
+          "won": 3,
+          "lost": 2,
+          "seconds": 109.53
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              6,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            790,
+            791,
+            831
+          ],
+          "cp": 9,
+          "won": 3,
+          "lost": 2,
+          "seconds": 105.37
+        }
+      },
+      "sha256": "cd6c3e59decd71d62f3d3bcda3151fe2f5baebb11f226642fed685784a7f5a30",
+      "bytes": 2240
+    },
+    "terrain": {
+      "uses": 72,
+      "starts": 72,
+      "decisions": 46,
+      "any": 49,
+      "routes": 47,
+      "contacts": 45,
+      "timing": 45,
+      "party": 44,
+      "battles": 34,
+      "result": 10,
+      "gained": 6,
+      "lost": 4,
+      "example": {
+        "seed": 522235153,
+        "mission": 1,
+        "formation": 0,
+        "layout": 4,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              5,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            490,
+            490,
+            490,
+            369,
+            490,
+            530
+          ],
+          "cp": 5,
+          "won": 4,
+          "lost": 2,
+          "seconds": 115.4
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              12,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              9,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            490,
+            490,
+            490,
+            490,
+            490,
+            530
+          ],
+          "cp": 9,
+          "won": 5,
+          "lost": 1,
+          "seconds": 123.17
+        }
+      },
+      "sha256": "9cb343d20e9e21b72a7df7c60964b96aa85d1d6b313320c5f75a2282a1908acd",
+      "bytes": 39592
+    },
+    "flight": {
+      "pixels": {
+        "desktop": 1793,
+        "phone": 632
+      },
+      "sha256": "99ae41660fa25039127629d832fbbd61e171de6581969aabfeb0cc4ee475c255",
+      "bytes": 3488
+    },
+    "director": {
+      "pixels": {
+        "desktop": 437130,
+        "phone": 99219
+      },
+      "sha256": "bd8d2406e2e5292801b84afc11aef9dafcdacefe7e4175b51ad422ea522603e3",
+      "bytes": 3488
+    },
+    "ally_march_1": {
+      "uses": 292,
+      "starts": 72,
+      "decisions": 72,
+      "any": 68,
+      "routes": 64,
+      "contacts": 60,
+      "timing": 58,
+      "party": 59,
+      "battles": 40,
+      "result": 23,
+      "gained": 13,
+      "lost": 10,
+      "example": {
+        "seed": 327110758,
+        "mission": 0,
+        "formation": 0,
+        "layout": 0,
+        "full": {
+          "ally": 1,
+          "party": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              3,
+              0
+            ],
+            [
+              5,
+              0,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            581,
+            620,
+            581,
+            581
+          ],
+          "cp": 9,
+          "won": 2,
+          "lost": 2,
+          "seconds": 82.33
+        },
+        "without": {
+          "ally": 0,
+          "party": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              4,
+              3,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              9,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            581,
+            580,
+            580,
+            580
+          ],
+          "cp": 5,
+          "won": 4,
+          "lost": 0,
+          "seconds": 85.3
+        }
+      },
+      "sha256": "75eceac03740cb8bb30981293c45ce8b976db37c60f3c1592b66ef30b9e2c2b8",
+      "bytes": 2240
+    },
+    "ally_march_2": {
+      "uses": 234,
+      "starts": 72,
+      "decisions": 72,
+      "any": 56,
+      "routes": 53,
+      "contacts": 42,
+      "timing": 42,
+      "party": 37,
+      "battles": 32,
+      "result": 11,
+      "gained": 4,
+      "lost": 7,
+      "example": {
+        "seed": 286185096,
+        "mission": 2,
+        "formation": 0,
+        "layout": 3,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            789,
+            831,
+            830,
+            790
+          ],
+          "cp": 5,
+          "won": 2,
+          "lost": 3,
+          "seconds": 102.2
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            791,
+            791,
+            831,
+            831
+          ],
+          "cp": 9,
+          "won": 3,
+          "lost": 2,
+          "seconds": 105.5
+        }
+      },
+      "sha256": "a24dd884c78f5e98472e9cc4b6d7c452b0dae6afec0d85afb6e617bffefd68f3",
+      "bytes": 2240
+    },
+    "ally_march_3": {
+      "uses": 279,
+      "starts": 72,
+      "decisions": 72,
+      "any": 72,
+      "routes": 71,
+      "contacts": 66,
+      "timing": 66,
+      "party": 65,
+      "battles": 43,
+      "result": 28,
+      "gained": 12,
+      "lost": 16,
+      "example": {
+        "seed": 265626225,
+        "mission": 2,
+        "formation": 0,
+        "layout": 3,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              5,
+              2,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            790,
+            831,
+            831
+          ],
+          "cp": 5,
+          "won": 3,
+          "lost": 2,
+          "seconds": 109.53
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              6,
+              1,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            791,
+            790,
+            751,
+            790
+          ],
+          "cp": 9,
+          "won": 2,
+          "lost": 3,
+          "seconds": 105.43
+        }
+      },
+      "sha256": "fbe6b2bc6866dee77d3a981dba9f35bc9372decde0ca791342de0dcc6b622a07",
+      "bytes": 2240
+    },
+    "ally_march_4": {
+      "uses": 291,
+      "starts": 72,
+      "decisions": 72,
+      "any": 56,
+      "routes": 49,
+      "contacts": 51,
+      "timing": 50,
+      "party": 48,
+      "battles": 30,
+      "result": 10,
+      "gained": 4,
+      "lost": 6,
+      "example": {
+        "seed": 876443554,
+        "mission": 0,
+        "formation": 1,
+        "layout": 3,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              5,
+              3,
+              0
+            ],
+            [
+              8,
+              2,
+              0
+            ],
+            [
+              9,
+              0,
+              0
+            ]
+          ],
+          "places": [
+            581,
+            581,
+            580,
+            580
+          ],
+          "cp": 5,
+          "won": 4,
+          "lost": 0,
+          "seconds": 83.8
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              5,
+              3,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            581,
+            541,
+            581,
+            581
+          ],
+          "cp": 9,
+          "won": 1,
+          "lost": 3,
+          "seconds": 82.33
+        }
+      },
+      "sha256": "fbcca448d1147742b0c1e46b3aca3f0fe701dfb82f6d0fe3498dfa5320b7b219",
+      "bytes": 2240
+    },
+    "enemy_march_1": {
+      "uses": 196,
+      "starts": 48,
+      "decisions": 48,
+      "any": 47,
+      "routes": 43,
+      "contacts": 44,
+      "timing": 45,
+      "party": 43,
+      "battles": 29,
+      "result": 15,
+      "gained": 7,
+      "lost": 8,
+      "example": {
+        "seed": 265626225,
+        "mission": 2,
+        "formation": 0,
+        "layout": 3,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              5,
+              2,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            790,
+            831,
+            831
+          ],
+          "cp": 5,
+          "won": 3,
+          "lost": 2,
+          "seconds": 109.53
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              6,
+              0,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            791,
+            751,
+            791
+          ],
+          "cp": 9,
+          "won": 3,
+          "lost": 2,
+          "seconds": 103.9
+        }
+      },
+      "sha256": "2f9add08474c3d8a2cb807397d1ac217d6328b6331cade21250e096e78c7b673",
+      "bytes": 2240
+    },
+    "enemy_march_2": {
+      "uses": 168,
+      "starts": 48,
+      "decisions": 48,
+      "any": 43,
+      "routes": 40,
+      "contacts": 43,
+      "timing": 41,
+      "party": 41,
+      "battles": 29,
+      "result": 15,
+      "gained": 8,
+      "lost": 7,
+      "example": {
+        "seed": 862745305,
+        "mission": 0,
+        "formation": 0,
+        "layout": 0,
+        "full": {
+          "ally": 1,
+          "party": [
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            581,
+            581,
+            541,
+            581
+          ],
+          "cp": 9,
+          "won": 3,
+          "lost": 1,
+          "seconds": 79.83
+        },
+        "without": {
+          "ally": 0,
+          "party": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              5,
+              1,
+              0
+            ]
+          ],
+          "places": [
+            581,
+            620,
+            580,
+            580
+          ],
+          "cp": 5,
+          "won": 2,
+          "lost": 2,
+          "seconds": 82.47
+        }
+      },
+      "sha256": "d953c3dbad3018ac808a68fa342829f9dc051f12035f57b1508808c8dbf44ab8",
+      "bytes": 2240
+    },
+    "enemy_march_3": {
+      "uses": 172,
+      "starts": 48,
+      "decisions": 48,
+      "any": 46,
+      "routes": 46,
+      "contacts": 38,
+      "timing": 42,
+      "party": 38,
+      "battles": 22,
+      "result": 9,
+      "gained": 5,
+      "lost": 4,
+      "example": {
+        "seed": 265626225,
+        "mission": 2,
+        "formation": 0,
+        "layout": 3,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              5,
+              2,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            790,
+            831,
+            831
+          ],
+          "cp": 5,
+          "won": 3,
+          "lost": 2,
+          "seconds": 109.53
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              9,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            831,
+            751,
+            791
+          ],
+          "cp": 9,
+          "won": 4,
+          "lost": 1,
+          "seconds": 105.87
+        }
+      },
+      "sha256": "e65ee1c889f5c6161eb0d0ecfc7f0beffc4bf7275d384889e69d4786c5b762fe",
+      "bytes": 2240
+    },
+    "enemy_march_4": {
+      "uses": 202,
+      "starts": 48,
+      "decisions": 48,
+      "any": 45,
+      "routes": 40,
+      "contacts": 40,
+      "timing": 44,
+      "party": 33,
+      "battles": 16,
+      "result": 8,
+      "gained": 3,
+      "lost": 5,
+      "example": {
+        "seed": 265626225,
+        "mission": 2,
+        "formation": 0,
+        "layout": 3,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              5,
+              2,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            790,
+            831,
+            831
+          ],
+          "cp": 5,
+          "won": 3,
+          "lost": 2,
+          "seconds": 109.53
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              9,
+              1,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            830,
+            711,
+            711
+          ],
+          "cp": 9,
+          "won": 3,
+          "lost": 2,
+          "seconds": 105.13
+        }
+      },
+      "sha256": "94c496e5facae0d1067d9eac9b0b0924b0fbeb7aadfcaf641d46ddb1712c0238",
+      "bytes": 2240
+    },
+    "ally_commander_1": {
+      "uses": 806,
+      "starts": 68,
+      "decisions": 68,
+      "any": 50,
+      "routes": 25,
+      "contacts": 46,
+      "timing": 44,
+      "party": 41,
+      "battles": 18,
+      "result": 10,
+      "gained": 6,
+      "lost": 4,
+      "example": {
+        "seed": 513560613,
+        "mission": 0,
+        "formation": 0,
+        "layout": 4,
+        "full": {
+          "ally": 1,
+          "party": [
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            581,
+            620,
+            620,
+            661
+          ],
+          "cp": 9,
+          "won": 4,
+          "lost": 0,
+          "seconds": 81.53
+        },
+        "without": {
+          "ally": 0,
+          "party": [
+            [
+              10,
+              3,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              7,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            581,
+            580,
+            580,
+            580
+          ],
+          "cp": 5,
+          "won": 2,
+          "lost": 2,
+          "seconds": 81.73
+        }
+      },
+      "sha256": "61023251c03bce0321217fba5f15996a0e5b6514ed9ea895a5a96f5ae429db5d",
+      "bytes": 2240
+    },
+    "ally_commander_2": {
+      "uses": 515,
+      "starts": 67,
+      "decisions": 67,
+      "any": 38,
+      "routes": 12,
+      "contacts": 27,
+      "timing": 31,
+      "party": 19,
+      "battles": 14,
+      "result": 6,
+      "gained": 3,
+      "lost": 3,
+      "example": {
+        "seed": 265626225,
+        "mission": 2,
+        "formation": 0,
+        "layout": 3,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              5,
+              2,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            790,
+            831,
+            831
+          ],
+          "cp": 5,
+          "won": 3,
+          "lost": 2,
+          "seconds": 109.53
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              9,
+              0,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            790,
+            791,
+            790
+          ],
+          "cp": 9,
+          "won": 1,
+          "lost": 4,
+          "seconds": 105.67
+        }
+      },
+      "sha256": "e9a71625eb3450ef55facd4da74903d01f4712f25ea880f9c3ccd78e2f533374",
+      "bytes": 2240
+    },
+    "ally_commander_3": {
+      "uses": 841,
+      "starts": 70,
+      "decisions": 70,
+      "any": 44,
+      "routes": 21,
+      "contacts": 32,
+      "timing": 41,
+      "party": 23,
+      "battles": 14,
+      "result": 7,
+      "gained": 2,
+      "lost": 5,
+      "example": {
+        "seed": 71785532,
+        "mission": 1,
+        "formation": 0,
+        "layout": 4,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              12,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "places": [
+            490,
+            490,
+            410,
+            490,
+            490,
+            490
+          ],
+          "cp": 5,
+          "won": 3,
+          "lost": 3,
+          "seconds": 115.77
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              12,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            490,
+            490,
+            490,
+            530
+          ],
+          "cp": 9,
+          "won": 1,
+          "lost": 3,
+          "seconds": 83.73
+        }
+      },
+      "sha256": "74a1cb403b33b575e6e881e46e18550c237af638c87139444664e647888fa6f1",
+      "bytes": 2240
+    },
+    "ally_commander_4": {
+      "uses": 878,
+      "starts": 69,
+      "decisions": 69,
+      "any": 49,
+      "routes": 17,
+      "contacts": 42,
+      "timing": 43,
+      "party": 23,
+      "battles": 23,
+      "result": 5,
+      "gained": 3,
+      "lost": 2,
+      "example": {
+        "seed": 71785532,
+        "mission": 1,
+        "formation": 0,
+        "layout": 4,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              12,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "places": [
+            490,
+            490,
+            410,
+            490,
+            490,
+            490
+          ],
+          "cp": 5,
+          "won": 3,
+          "lost": 3,
+          "seconds": 115.77
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              12,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              9,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            490,
+            490,
+            490,
+            490,
+            530
+          ],
+          "cp": 9,
+          "won": 4,
+          "lost": 1,
+          "seconds": 104.0
+        }
+      },
+      "sha256": "1e63eb69a2a9ca6c0ebb0c1d5fb0c800eca96fc95fe72317c737647537660dd1",
+      "bytes": 2240
+    },
+    "enemy_commander_1": {
+      "uses": 549,
+      "starts": 45,
+      "decisions": 45,
+      "any": 42,
+      "routes": 20,
+      "contacts": 39,
+      "timing": 40,
+      "party": 34,
+      "battles": 13,
+      "result": 5,
+      "gained": 3,
+      "lost": 2,
+      "example": {
+        "seed": 348326583,
+        "mission": 2,
+        "formation": 1,
+        "layout": 0,
+        "full": {
+          "ally": 1,
+          "party": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              9,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            791,
+            751,
+            791,
+            791
+          ],
+          "cp": 9,
+          "won": 3,
+          "lost": 2,
+          "seconds": 107.0
+        },
+        "without": {
+          "ally": 0,
+          "party": [
+            [
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            791,
+            831,
+            790,
+            790
+          ],
+          "cp": 5,
+          "won": 3,
+          "lost": 2,
+          "seconds": 104.2
+        }
+      },
+      "sha256": "391d8992e6d1591072dddc69227e43d0ce95a34eefc74b70750e999c9ecddd39",
+      "bytes": 2240
+    },
+    "enemy_commander_2": {
+      "uses": 627,
+      "starts": 48,
+      "decisions": 48,
+      "any": 45,
+      "routes": 29,
+      "contacts": 43,
+      "timing": 43,
+      "party": 40,
+      "battles": 16,
+      "result": 9,
+      "gained": 7,
+      "lost": 2,
+      "example": {
+        "seed": 308234771,
+        "mission": 0,
+        "formation": 0,
+        "layout": 0,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            581,
+            580,
+            580,
+            580
+          ],
+          "cp": 5,
+          "won": 2,
+          "lost": 2,
+          "seconds": 83.43
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              8,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              4,
+              3,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            581,
+            540,
+            580,
+            741
+          ],
+          "cp": 9,
+          "won": 3,
+          "lost": 1,
+          "seconds": 75.03
+        }
+      },
+      "sha256": "d89ded67922557fe3bb509dbd5f81ad0b759cd059a50be54ac8e3c86c31c6ce7",
+      "bytes": 2240
+    },
+    "enemy_commander_3": {
+      "uses": 418,
+      "starts": 46,
+      "decisions": 46,
+      "any": 40,
+      "routes": 15,
+      "contacts": 30,
+      "timing": 37,
+      "party": 25,
+      "battles": 12,
+      "result": 4,
+      "gained": 2,
+      "lost": 2,
+      "example": {
+        "seed": 348326583,
+        "mission": 2,
+        "formation": 1,
+        "layout": 0,
+        "full": {
+          "ally": 1,
+          "party": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              9,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            791,
+            751,
+            791,
+            791
+          ],
+          "cp": 9,
+          "won": 3,
+          "lost": 2,
+          "seconds": 107.0
+        },
+        "without": {
+          "ally": 0,
+          "party": [
+            [
+              9,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              3,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            751,
+            790,
+            790,
+            791
+          ],
+          "cp": 5,
+          "won": 2,
+          "lost": 3,
+          "seconds": 103.93
+        }
+      },
+      "sha256": "2695f336bd371f0054dd69bf52ee9cd3abf4a63e3cd4af53384e97d2f9b08dac",
+      "bytes": 2240
+    },
+    "enemy_commander_4": {
+      "uses": 656,
+      "starts": 46,
+      "decisions": 46,
+      "any": 40,
+      "routes": 16,
+      "contacts": 28,
+      "timing": 40,
+      "party": 20,
+      "battles": 16,
+      "result": 6,
+      "gained": 2,
+      "lost": 4,
+      "example": {
+        "seed": 645204502,
+        "mission": 2,
+        "formation": 1,
+        "layout": 3,
+        "full": {
+          "ally": 1,
+          "party": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              9,
+              1,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            830,
+            831,
+            830
+          ],
+          "cp": 9,
+          "won": 4,
+          "lost": 1,
+          "seconds": 105.53
+        },
+        "without": {
+          "ally": 0,
+          "party": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            790,
+            831,
+            790
+          ],
+          "cp": 5,
+          "won": 2,
+          "lost": 3,
+          "seconds": 105.33
+        }
+      },
+      "sha256": "676425ebf06b4d2cadc7cc10c092e186ac39fa4c651e9d1617c49658f9b92d95",
+      "bytes": 2240
+    },
+    "ally_escort_1": {
+      "uses": 1457,
+      "starts": 68,
+      "decisions": 68,
+      "any": 60,
+      "routes": 23,
+      "contacts": 60,
+      "timing": 32,
+      "party": 31,
+      "battles": 22,
+      "result": 9,
+      "gained": 3,
+      "lost": 6,
+      "example": {
+        "seed": 221559612,
+        "mission": 0,
+        "formation": 1,
+        "layout": 4,
+        "full": {
+          "ally": 1,
+          "party": [
+            [
+              8,
+              0,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              9,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            540,
+            581,
+            581,
+            661
+          ],
+          "cp": 9,
+          "won": 3,
+          "lost": 1,
+          "seconds": 83.73
+        },
+        "without": {
+          "ally": 0,
+          "party": [
+            [
+              10,
+              0,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "places": [
+            540,
+            580,
+            580,
+            580
+          ],
+          "cp": 5,
+          "won": 2,
+          "lost": 2,
+          "seconds": 85.2
+        }
+      },
+      "sha256": "2310aac1f17d2a3e0dbde0519e089fe5432ddd8ef8f2015413c7e951904acd97",
+      "bytes": 2240
+    },
+    "ally_escort_2": {
+      "uses": 1318,
+      "starts": 67,
+      "decisions": 67,
+      "any": 49,
+      "routes": 7,
+      "contacts": 49,
+      "timing": 15,
+      "party": 14,
+      "battles": 7,
+      "result": 0,
+      "gained": 0,
+      "lost": 0,
+      "example": {
+        "seed": 265626225,
+        "mission": 2,
+        "formation": 0,
+        "layout": 3,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              5,
+              2,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            790,
+            831,
+            831
+          ],
+          "cp": 5,
+          "won": 3,
+          "lost": 2,
+          "seconds": 109.53
+        },
+        "without": {
+          "ally": 0,
+          "party": [
+            [
+              11,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              1,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            790,
+            790,
+            791
+          ],
+          "cp": 5,
+          "won": 2,
+          "lost": 3,
+          "seconds": 108.03
+        }
+      },
+      "sha256": "43b7c6775973b0f033e8717abb514808bdd391697642ae74153cd56d4b5e4231",
+      "bytes": 2240
+    },
+    "ally_escort_3": {
+      "uses": 2105,
+      "starts": 70,
+      "decisions": 70,
+      "any": 58,
+      "routes": 17,
+      "contacts": 58,
+      "timing": 25,
+      "party": 26,
+      "battles": 20,
+      "result": 8,
+      "gained": 6,
+      "lost": 2,
+      "example": {
+        "seed": 893816973,
+        "mission": 0,
+        "formation": 2,
+        "layout": 3,
+        "full": {
+          "ally": 1,
+          "party": [
+            [
+              1,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            581,
+            620,
+            581,
+            581
+          ],
+          "cp": 9,
+          "won": 3,
+          "lost": 1,
+          "seconds": 82.27
+        },
+        "without": {
+          "ally": 0,
+          "party": [
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              9,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            581,
+            620,
+            580,
+            580
+          ],
+          "cp": 5,
+          "won": 2,
+          "lost": 2,
+          "seconds": 85.07
+        }
+      },
+      "sha256": "e4c2c527d37a132c3f4e54978458cc82b7dbc133bb48909d7c63138e6e85f5b2",
+      "bytes": 2240
+    },
+    "ally_escort_4": {
+      "uses": 2227,
+      "starts": 69,
+      "decisions": 69,
+      "any": 63,
+      "routes": 25,
+      "contacts": 63,
+      "timing": 28,
+      "party": 33,
+      "battles": 14,
+      "result": 9,
+      "gained": 3,
+      "lost": 6,
+      "example": {
+        "seed": 522235153,
+        "mission": 1,
+        "formation": 0,
+        "layout": 4,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              5,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            490,
+            490,
+            490,
+            369,
+            490,
+            530
+          ],
+          "cp": 5,
+          "won": 4,
+          "lost": 2,
+          "seconds": 115.4
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              12,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              9,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            490,
+            490,
+            490,
+            490,
+            490,
+            530
+          ],
+          "cp": 9,
+          "won": 3,
+          "lost": 3,
+          "seconds": 123.13
+        }
+      },
+      "sha256": "f91e8196e34118528e8e117c2e7b7ad33bc3184bae4021554a7945f6c967f7e4",
+      "bytes": 2240
+    },
+    "enemy_escort_1": {
+      "uses": 1899,
+      "starts": 45,
+      "decisions": 45,
+      "any": 40,
+      "routes": 20,
+      "contacts": 40,
+      "timing": 26,
+      "party": 32,
+      "battles": 18,
+      "result": 9,
+      "gained": 3,
+      "lost": 6,
+      "example": {
+        "seed": 634762960,
+        "mission": 0,
+        "formation": 0,
+        "layout": 4,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              10,
+              3,
+              0
+            ],
+            [
+              3,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            542,
+            620,
+            580,
+            580
+          ],
+          "cp": 5,
+          "won": 2,
+          "lost": 2,
+          "seconds": 82.2
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              4,
+              3,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ],
+          "places": [
+            542,
+            620,
+            620,
+            620
+          ],
+          "cp": 9,
+          "won": 3,
+          "lost": 1,
+          "seconds": 81.67
+        }
+      },
+      "sha256": "abfb1e93bd54d3a6f6eb9324fb2d65ed30e8eb257ef518edbf90d976542627ef",
+      "bytes": 2240
+    },
+    "enemy_escort_2": {
+      "uses": 1437,
+      "starts": 48,
+      "decisions": 48,
+      "any": 48,
+      "routes": 15,
+      "contacts": 48,
+      "timing": 24,
+      "party": 22,
+      "battles": 10,
+      "result": 4,
+      "gained": 0,
+      "lost": 4,
+      "example": {
+        "seed": 926562046,
+        "mission": 0,
+        "formation": 0,
+        "layout": 3,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              8,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              8,
+              2,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            581,
+            581,
+            620,
+            619
+          ],
+          "cp": 5,
+          "won": 3,
+          "lost": 1,
+          "seconds": 82.63
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              6,
+              2,
+              0
+            ],
+            [
+              9,
+              1,
+              0
+            ]
+          ],
+          "places": [
+            581,
+            581,
+            620,
+            620
+          ],
+          "cp": 9,
+          "won": 3,
+          "lost": 1,
+          "seconds": 80.1
+        }
+      },
+      "sha256": "c410f5d7bf447bc9c7a5aa748912a5c53d26f3f645c94877b75857b70acae1e8",
+      "bytes": 2240
+    },
+    "enemy_escort_3": {
+      "uses": 1180,
+      "starts": 46,
+      "decisions": 46,
+      "any": 41,
+      "routes": 17,
+      "contacts": 41,
+      "timing": 20,
+      "party": 23,
+      "battles": 14,
+      "result": 4,
+      "gained": 1,
+      "lost": 3,
+      "example": {
+        "seed": 645204502,
+        "mission": 2,
+        "formation": 1,
+        "layout": 3,
+        "full": {
+          "ally": 1,
+          "party": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              9,
+              1,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            830,
+            831,
+            830
+          ],
+          "cp": 9,
+          "won": 4,
+          "lost": 1,
+          "seconds": 105.53
+        },
+        "without": {
+          "ally": 0,
+          "party": [
+            [
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              5,
+              2,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            790,
+            831,
+            790
+          ],
+          "cp": 5,
+          "won": 3,
+          "lost": 2,
+          "seconds": 109.37
+        }
+      },
+      "sha256": "f637d4179bd0416e0e41237b4c3f5fac9d776d976a3883b14317d426c65549d3",
+      "bytes": 2240
+    },
+    "enemy_escort_4": {
+      "uses": 2071,
+      "starts": 46,
+      "decisions": 46,
+      "any": 43,
+      "routes": 17,
+      "contacts": 43,
+      "timing": 22,
+      "party": 28,
+      "battles": 16,
+      "result": 9,
+      "gained": 0,
+      "lost": 9,
+      "example": {
+        "seed": 71785532,
+        "mission": 1,
+        "formation": 0,
+        "layout": 4,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              12,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "places": [
+            490,
+            490,
+            410,
+            490,
+            490,
+            490
+          ],
+          "cp": 5,
+          "won": 3,
+          "lost": 3,
+          "seconds": 115.77
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              12,
+              3,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              8,
+              2,
+              0
+            ],
+            [
+              9,
+              2,
+              0
+            ]
+          ],
+          "places": [
+            490,
+            490,
+            490,
+            491
+          ],
+          "cp": 9,
+          "won": 4,
+          "lost": 0,
+          "seconds": 82.47
+        }
+      },
+      "sha256": "bb785aca050848e666f2f4f6eb185f3e87ef5c351caaeefc9d5c1c964b38fced",
+      "bytes": 2240
+    },
+    "gate_ally_map": {
+      "uses": 1096,
+      "starts": 72,
+      "decisions": 72,
+      "any": 54,
+      "routes": 47,
+      "contacts": 40,
+      "timing": 43,
+      "party": 34,
+      "battles": 31,
+      "result": 13,
+      "gained": 5,
+      "lost": 8,
+      "example": {
+        "seed": 265626225,
+        "mission": 2,
+        "formation": 0,
+        "layout": 3,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              5,
+              2,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            790,
+            831,
+            831
+          ],
+          "cp": 5,
+          "won": 3,
+          "lost": 2,
+          "seconds": 109.53
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            751,
+            751,
+            751,
+            791
+          ],
+          "cp": 9,
+          "won": 4,
+          "lost": 1,
+          "seconds": 106.33
+        }
+      },
+      "sha256": "8ad3bc0c0aab62b5b3156fcd0c2f67bd0b58fea9fa77679a04845cd9d10bacd2",
+      "bytes": 2240
+    },
+    "gate_enemy_map": {
+      "uses": 738,
+      "starts": 72,
+      "decisions": 72,
+      "any": 49,
+      "routes": 44,
+      "contacts": 44,
+      "timing": 43,
+      "party": 38,
+      "battles": 21,
+      "result": 12,
+      "gained": 8,
+      "lost": 4,
+      "example": {
+        "seed": 862745305,
+        "mission": 0,
+        "formation": 0,
+        "layout": 0,
+        "full": {
+          "ally": 1,
+          "party": [
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              8,
+              3,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            581,
+            581,
+            541,
+            581
+          ],
+          "cp": 9,
+          "won": 3,
+          "lost": 1,
+          "seconds": 79.83
+        },
+        "without": {
+          "ally": 0,
+          "party": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              3,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              5,
+              1,
+              0
+            ]
+          ],
+          "places": [
+            581,
+            620,
+            580,
+            580
+          ],
+          "cp": 5,
+          "won": 2,
+          "lost": 2,
+          "seconds": 82.57
+        }
+      },
+      "sha256": "74f779a73ed6ab85b48f560c0921b25698532cbc8e99ae6216d042dab96630d8",
+      "bytes": 2240
+    },
+    "gate_ally_battle": {
+      "uses": 10147,
+      "starts": 72,
+      "decisions": 72,
+      "any": 72,
+      "routes": 37,
+      "contacts": 72,
+      "timing": 57,
+      "party": 53,
+      "battles": 26,
+      "result": 10,
+      "gained": 4,
+      "lost": 6,
+      "example": {
+        "seed": 29344924,
+        "mission": 2,
+        "formation": 2,
+        "layout": 0,
+        "full": {
+          "ally": 1,
+          "party": [
+            [
+              10,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              1,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            791,
+            791,
+            790,
+            750
+          ],
+          "cp": 9,
+          "won": 1,
+          "lost": 4,
+          "seconds": 105.7
+        },
+        "without": {
+          "ally": 0,
+          "party": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              3,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            791,
+            791,
+            830,
+            790
+          ],
+          "cp": 5,
+          "won": 2,
+          "lost": 3,
+          "seconds": 111.6
+        }
+      },
+      "sha256": "1cd399f80da4f9bf68fe656d39f4b002c5ee630aafdcf3957ea0d38b724c6521",
+      "bytes": 2240
+    },
+    "gate_enemy_battle": {
+      "uses": 8837,
+      "starts": 72,
+      "decisions": 72,
+      "any": 70,
+      "routes": 21,
+      "contacts": 69,
+      "timing": 45,
+      "party": 34,
+      "battles": 16,
+      "result": 7,
+      "gained": 3,
+      "lost": 4,
+      "example": {
+        "seed": 265626225,
+        "mission": 2,
+        "formation": 0,
+        "layout": 3,
+        "full": {
+          "ally": 0,
+          "party": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              5,
+              2,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            790,
+            831,
+            831
+          ],
+          "cp": 5,
+          "won": 3,
+          "lost": 2,
+          "seconds": 109.53
+        },
+        "without": {
+          "ally": 1,
+          "party": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              9,
+              0,
+              0
+            ]
+          ],
+          "places": [
+            791,
+            831,
+            790,
+            791,
+            790
+          ],
+          "cp": 9,
+          "won": 2,
+          "lost": 3,
+          "seconds": 105.8
+        }
+      },
+      "sha256": "e18ff736e94367830876e6c6185056672dbf479f8b0da3ad35f385a41c7455a0",
+      "bytes": 2240
+    },
+    "objective": {
+      "views": 24,
+      "changed": 24,
+      "validation": {
+        "brier": 0.19511
+      },
+      "constant": {
+        "brier": 0.23587
+      },
+      "by_class": {
+        "base": {
+          "rows": 576,
+          "validation": {
+            "brier": 0.1939
+          },
+          "constant": {
+            "brier": 0.24088
+          }
+        },
+        "promoted": {
+          "rows": 159,
+          "validation": {
+            "brier": 0.19951
+          },
+          "constant": {
+            "brier": 0.2177
+          }
+        }
+      },
+      "sha256": "4cc7c3ff64b80e552338764868ab31e50321ee3f0a5d62e00f6919b06f30b857",
+      "bytes": 5632
+    },
+    "future_1": {
+      "views": 24,
+      "changed": 24,
+      "validation": {
+        "hp_mae": 2.653,
+        "troop_mae": 0.4237,
+        "survival_brier": 3e-05
+      },
+      "constant": {
+        "hp_mae": 4.0274,
+        "troop_mae": 1.2553,
+        "survival_brier": 1e-05
+      },
+      "by_class": {
+        "base": {
+          "rows": 576,
+          "validation": {
+            "hp_mae": 2.7028,
+            "troop_mae": 0.4418,
+            "survival_brier": 3e-05
+          },
+          "constant": {
+            "hp_mae": 3.996,
+            "troop_mae": 1.2708,
+            "survival_brier": 1e-05
+          }
+        },
+        "promoted": {
+          "rows": 159,
+          "validation": {
+            "hp_mae": 2.4724,
+            "troop_mae": 0.358,
+            "survival_brier": 6e-05
+          },
+          "constant": {
+            "hp_mae": 4.1411,
+            "troop_mae": 1.1992,
+            "survival_brier": 1e-05
+          }
+        }
+      },
+      "sha256": "c8d711710e574f2006f361a351fb8a5962807e24cb133c19e4d558712cd0e5b3",
+      "bytes": 5632
+    },
+    "future_2": {
+      "views": 24,
+      "changed": 24,
+      "validation": {
+        "hp_mae": 1.0719,
+        "troop_mae": 0.32,
+        "survival_brier": 0.0079
+      },
+      "constant": {
+        "hp_mae": 2.3559,
+        "troop_mae": 0.6594,
+        "survival_brier": 0.00811
+      },
+      "by_class": {
+        "base": {
+          "rows": 576,
+          "validation": {
+            "hp_mae": 1.0885,
+            "troop_mae": 0.3165,
+            "survival_brier": 0.00672
+          },
+          "constant": {
+            "hp_mae": 2.3352,
+            "troop_mae": 0.6473,
+            "survival_brier": 0.00691
+          }
+        },
+        "promoted": {
+          "rows": 159,
+          "validation": {
+            "hp_mae": 1.012,
+            "troop_mae": 0.333,
+            "survival_brier": 0.01221
+          },
+          "constant": {
+            "hp_mae": 2.4307,
+            "troop_mae": 0.7033,
+            "survival_brier": 0.01242
+          }
+        }
+      },
+      "sha256": "77ba2af2a363ef59202a2e0c1dbbd26bc82c898502f6f27d1f914c32280ce93c",
+      "bytes": 5632
+    },
+    "future_3": {
+      "views": 24,
+      "changed": 24,
+      "validation": {
+        "hp_mae": 1.966,
+        "troop_mae": 0.5668,
+        "survival_brier": 0.00137
+      },
+      "constant": {
+        "hp_mae": 3.1307,
+        "troop_mae": 0.9783,
+        "survival_brier": 0.00137
+      },
+      "by_class": {
+        "base": {
+          "rows": 576,
+          "validation": {
+            "hp_mae": 1.9744,
+            "troop_mae": 0.58,
+            "survival_brier": 2e-05
+          },
+          "constant": {
+            "hp_mae": 3.0902,
+            "troop_mae": 0.9608,
+            "survival_brier": 2e-05
+          }
+        },
+        "promoted": {
+          "rows": 159,
+          "validation": {
+            "hp_mae": 1.9356,
+            "troop_mae": 0.5188,
+            "survival_brier": 0.00624
+          },
+          "constant": {
+            "hp_mae": 3.2777,
+            "troop_mae": 1.0417,
+            "survival_brier": 0.00625
+          }
+        }
+      },
+      "sha256": "14d1e1eb2224b5dc5b1ad9c34292712584ae4b54cd9a981fdfa5ee1be487d3d5",
+      "bytes": 5632
+    },
+    "future_4": {
+      "views": 24,
+      "changed": 24,
+      "validation": {
+        "hp_mae": 2.4858,
+        "troop_mae": 0.6636,
+        "survival_brier": 0.00407
+      },
+      "constant": {
+        "hp_mae": 3.094,
+        "troop_mae": 0.8932,
+        "survival_brier": 0.00407
+      },
+      "by_class": {
+        "base": {
+          "rows": 576,
+          "validation": {
+            "hp_mae": 2.5897,
+            "troop_mae": 0.6766,
+            "survival_brier": 0.00518
+          },
+          "constant": {
+            "hp_mae": 3.0732,
+            "troop_mae": 0.8922,
+            "survival_brier": 0.00518
+          }
+        },
+        "promoted": {
+          "rows": 159,
+          "validation": {
+            "hp_mae": 2.1094,
+            "troop_mae": 0.6164,
+            "survival_brier": 6e-05
+          },
+          "constant": {
+            "hp_mae": 3.1697,
+            "troop_mae": 0.8967,
+            "survival_brier": 3e-05
+          }
+        }
+      },
+      "sha256": "a4f29c25707fa6c540081fbd4f2081edb34ce5736aa646683b00335a437fc1be",
+      "bytes": 5632
+    }
+  },
+  "selection": {
+    "teams": {
+      "allies": "previous",
+      "enemies": "new",
+      "field": "new"
+    },
+    "sha256": {
+      "allies": "335347abc9ed9af8844fa2d49438623001c1eb3137439569f8e6115e5951b9e8",
+      "enemies": "fc9e1073fb361d12eb67de9ba0539eef0652c3cfd690d49269e5f1eef69f69ca",
+      "field": "9cb343d20e9e21b72a7df7c60964b96aa85d1d6b313320c5f75a2282a1908acd"
+    },
+    "starts": 96,
+    "fights": 386,
+    "decisions": 32581,
+    "after_promotion": 6243,
+    "parties": 39,
+    "equipped": 48,
+    "combinations": 8,
+    "compared": 1,
+    "paired_starts": 108,
+    "switched": false,
+    "sets": [
+      {
+        "trained": 48,
+        "ally_off": 40,
+        "enemy_off": 74
+      },
+      {
+        "trained": 58,
+        "ally_off": 47,
+        "enemy_off": 76
+      }
+    ]
+  }
+}

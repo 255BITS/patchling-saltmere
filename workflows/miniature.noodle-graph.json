@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "source",
+      "type": "upload",
+      "name": "Original illustration",
+      "fields": {},
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "finish",
+      "type": "edit",
+      "name": "Full body for rigging",
+      "fields": {
+        "model": "nano-banana-3",
+        "size": "1024x1024",
+        "prompt": "Translate this officer to a single standing collectible low-poly tactical miniature. Match the character's face, adult features, hair silhouette, clasp and uniform colors. Show the complete figure in a relaxed symmetrical A pose, front on, both boots visible and slightly separated. Keep the head large and expressive, about four heads tall overall. Short fitted cloak, two hands empty and clear of the body. Bright clean flat painted colors, crisp contrasting boots and cuffs. Neutral even light against pure white. One centered character fills 90 percent of the frame. No floor, shadow, base, equipment in hands, props, scenery, text, panels or annotations.",
+        "modelOpts": {
+          "resolution": "1k",
+          "output_format": "png"
+        }
+      },
+      "x": 480,
+      "y": 60,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-finish",
+      "from": {
+        "node": "source",
+        "port": "image"
+      },
+      "to": {
+        "node": "finish",
+        "port": "image"
+      }
+    }
+  ]
+}

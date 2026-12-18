@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "source",
+      "type": "upload",
+      "name": "Original illustration",
+      "fields": {},
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "finish",
+      "type": "edit",
+      "name": "Painted overhead terrain",
+      "fields": {
+        "model": "nano-banana-3",
+        "size": "1536x1024",
+        "prompt": "One landscape 3:2 production animation sheet of exactly SIX isolated drawings on a completely uniform bright green chroma key background (#00ff00). EXACTLY THREE EQUAL COLUMNS by TWO EQUAL ROWS. Centers at x 16.67%, 50%, 83.33%, y 25%, 75%. Each drawing fully inside its own invisible square with generous empty green gutters at ALL edges. Every single tip and boot fits. No grid lines or lettering. Pure green is only the backdrop. No ground, cast shadow, lettering, divisions, checkerboard, sparkle, scenery or motion effects. All outlines closed. Borrow the illustration's world and sunlight. Exactly six DIFFERENT detailed isometric terrain objects from a high three-quarter overhead camera. Glorious 1990s fantasy strategy RPG hand-painted tiny landscape miniatures. Intricate gouache, soft atmospheric layers, crisp midnight outlines and cast shadows within each object. In order across the TOP row show (1) a lush dark blue-green grove of clustered pines and one amber tree, (2) a high slate and chalk rocky mountain ridge, (3) a walled stone castle with crimson pennants. Across the BOTTOM row show (4) a cluster of red roofed cottages, (5) an old horizontal stone arch bridge, (6) a fortified watchtower with blue flags. No green in objects, use deep petrol blue for leaves. No rectangular bases or hex tiles. Leave empty green gutters.",
+        "modelOpts": {
+          "resolution": "2k",
+          "output_format": "png"
+        }
+      },
+      "x": 480,
+      "y": 60,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-finish",
+      "from": {
+        "node": "source",
+        "port": "image"
+      },
+      "to": {
+        "node": "finish",
+        "port": "image"
+      }
+    }
+  ]
+}

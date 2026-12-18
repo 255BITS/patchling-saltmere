@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Browser smoke test for a served copy of the static release. No generation."""
+import argparse
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+from playwright.sync_api import sync_playwright
+
+
+def validate(page, root, phone):
+    def go(path=""):
+        page.goto(urljoin(root, path), wait_until="domcontentloaded", timeout=90000)
+
+    def press(selector):
+        target = page.locator(selector)
+        target.tap() if phone else target.click()
+
+    def fits():
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), page.url
+
+    go()
+    page.wait_for_function("!document.getElementById('apply').disabled")
+    fits()
+    assert page.evaluate("document.querySelectorAll('[id]').length===new Set(Array.from(document.querySelectorAll('[id]'), n=>n.id)).size")
+    assert "burning_core" in page.inner_text("#sample")
+    press("#apply")
+    page.locator("#status.ok").wait_for()
+    assert page.inner_text("#status") == "14/14 hunks · both files match"
+    assert page.locator("#digests li").count() == 2
+    press("#before")
+    assert page.inner_text("#take-label") == "Before"
+    press("#after")
+    assert page.inner_text("#take-label") == "After"
+    press("#motion")
+    page.wait_for_function('document.querySelector("#pair").currentTime>0.05')
+    press("#motion")
+    press("#apply")
+    assert page.locator("#after").is_disabled()
+    print("  Patchling replay and reset passed")
+    fits()
+
+    for key, duration in (("trailer", 30), ("gameplay", 123.6), ("director", 14.6), ("farewell", 25.33)):
+        press(f'a[data-film="{key}"]')
+        page.wait_for_function('document.querySelector("#player").currentTime>0.05')
+        player = page.locator("#player")
+        assert abs(player.evaluate("v=>v.duration") - duration) < 0.15
+        player.evaluate("v=>v.textTracks[0].mode='showing'")
+        page.wait_for_function('document.querySelector("#player").textTracks[0]?.cues?.length>0')
+        assert page.get_attribute("#download", "href").endswith(f"/media/{key}.mp4")
+        press("#close")
+        page.locator("#cinema").wait_for(state="hidden")
+        page.wait_for_function('document.querySelector("#player").paused && !document.querySelector("#player").hasAttribute("src")')
+    print("  All films and caption tracks played")
+
+    press(".intro a[href='play/']")
+    page.locator('#sheet[open][data-kind="deploy"]').wait_for()
+    assert "Bell Bridge" in page.inner_text("#sheettitle")
+    assert "5 Gold" in page.inner_text("#wallet")
+    fits()
+    snapshot = page.evaluate("JSON.stringify(localStorage)")
+    press("#lookAhead")
+    press("#trialOff")
+    assert page.get_attribute("#trialOff", "aria-pressed") == "true"
+    press("#trialOn")
+    press("#visionExit")
+    assert snapshot == page.evaluate("JSON.stringify(localStorage)")
+    print("  Deployment and no-save tactics preview passed")
+
+    go("play/networks/#teams")
+    page.locator("#surveyRows tr").first.wait_for()
+    assert page.locator("#surveyRows tr").count() == 4
+    press("#trialButton")
+    page.locator("#impactRows tr").first.wait_for()
+    assert page.locator("#impactRows tr").count() == 4
+    print("  Four-way comparison completed")
+    # Hash navigation within an open study is interactive. Open a new
+    # document as a visitor following the reversal link would do.
+    go()
+    press('a[href="play/networks/#turning-point"]')
+    page.locator("body[data-cut][data-ready]").wait_for()
+    assert "Lab result reproduced" in page.inner_text("#seed")
+    assert page.get_attribute("#painted", "aria-pressed") == "true"
+    fits()
+    press("#closeCut")
+    page.locator("body:not([data-cut])").wait_for()
+    assert snapshot == page.evaluate("JSON.stringify(localStorage)")
+    print("  Paired battle replay passed")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("url", help="base URL of the exported site")
+    args = parser.parse_args()
+    root = args.url.rstrip("/") + "/"
+    assert urlsplit(root).scheme in ("https", "http")
+    with sync_playwright() as api:
+        browser = api.chromium.launch(
+            channel="chrome" if Path("/opt/google/chrome/chrome").is_file() else None,
+            chromium_sandbox=True, args=["--mute-audio", "--disable-background-networking"])
+        for width, height in ((1366, 768), (390, 844)):
+            print(f"Testing {width} × {height}")
+            mobile = width < 500
+            context = browser.new_context(
+                viewport={"width": width, "height": height}, has_touch=mobile,
+                is_mobile=mobile, reduced_motion="reduce", service_workers="block")
+            page = context.new_page()
+            page.set_default_timeout(60000)
+            errors = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.on("response", lambda r: errors.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+            validate(page, root, mobile)
+            assert not errors, errors
+            context.close()
+        browser.close()

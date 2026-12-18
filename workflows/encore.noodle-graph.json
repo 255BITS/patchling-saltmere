@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "source",
+      "type": "upload",
+      "name": "Original illustration",
+      "fields": {},
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "finish",
+      "type": "edit",
+      "name": "Six extra motion and emotion poses",
+      "fields": {
+        "model": "nano-banana-3",
+        "size": "1536x1024",
+        "prompt": "One landscape 3:2 production animation sheet of exactly SIX isolated drawings on a completely uniform bright green chroma key background (#00ff00). EXACTLY THREE EQUAL COLUMNS by TWO EQUAL ROWS. Centers at x 16.67%, 50%, 83.33%, y 25%, 75%. Each drawing fully inside its own invisible square with generous empty green gutters at ALL edges. Every single tip and boot fits. No grid lines or lettering. Pure green is only the backdrop. No ground, cast shadow, lettering, divisions, checkerboard, sparkle, scenery or motion effects. All outlines closed. Use the six-panel picture as the exact registration and character model. Keep ALL clothing, weapon, face, ink and colors identical. Replace the poses with SIX DIFFERENT FULL BODY action drawings of this same fighter facing RIGHT, following an animation exposure sheet. Each head, boot, weapon and fold stays inside its own square. Upper row left to right: (1) run, left foot extended in front, right foot stretched far back, (2) run, passing step one foot planted under hips, other knee lifted, (3) run, right foot extended, left foot stretched far back. Bottom row left to right: (4) END of the attack, leaning forward, weapon extended AFTER contact. For an archer, show the bow arm extended to the right holding a RELAXED EMPTY bow, straight undrawn bowstring, other hand flung back BEHIND the ear, arrow gone. (5) Victory! Triumphant raised weapon, roaring, strong upward silhouette. (6) Fallen in defeat, lying fully prone along the floor facing right, motionless, closed eyes, weapon lowered. No blood, text, frames, magic, scenery or arrows in flight. Keep empty pure green space between all six drawings.",
+        "modelOpts": {
+          "resolution": "2k",
+          "output_format": "png"
+        }
+      },
+      "x": 480,
+      "y": 60,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-finish",
+      "from": {
+        "node": "source",
+        "port": "image"
+      },
+      "to": {
+        "node": "finish",
+        "port": "image"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1679 @@
+{
+  "edition": 2,
+  "title": "The Bells of Saltmere",
+  "engine": "Odin \u00b7 freestanding_wasm32",
+  "simulation": {
+    "careers": {
+      "count": 28,
+      "paths": 16,
+      "heroes_earning_by_two": 4,
+      "trials": 1856,
+      "standard_trials": 320,
+      "standard_paths": 16,
+      "additional_paths": [],
+      "access": {
+        "formation1": {
+          "trials": 64,
+          "first_two": 64,
+          "mastered": 62,
+          "deaths": 0
+        },
+        "formation2": {
+          "trials": 64,
+          "first_two": 52,
+          "mastered": 58,
+          "deaths": 2
+        },
+        "hire": {
+          "trials": 64,
+          "first_two": 56,
+          "mastered": 58,
+          "deaths": 0
+        },
+        "item1": {
+          "trials": 384,
+          "first_two": 0,
+          "mastered": 360,
+          "deaths": 6
+        },
+        "item2": {
+          "trials": 384,
+          "first_two": 0,
+          "mastered": 372,
+          "deaths": 0
+        },
+        "item3": {
+          "trials": 384,
+          "first_two": 0,
+          "mastered": 356,
+          "deaths": 4
+        },
+        "reserve": {
+          "trials": 384,
+          "first_two": 356,
+          "mastered": 362,
+          "deaths": 4
+        },
+        "save": {
+          "trials": 64,
+          "first_two": 56,
+          "mastered": 58,
+          "deaths": 2
+        },
+        "spell": {
+          "trials": 64,
+          "first_two": 52,
+          "mastered": 58,
+          "deaths": 0
+        }
+      },
+      "skill_use": [
+        [
+          "Abbess",
+          110,
+          110,
+          110,
+          2.0
+        ],
+        [
+          "Angel",
+          110,
+          110,
+          110,
+          1.0
+        ],
+        [
+          "Bard",
+          113,
+          113,
+          113,
+          1
+        ],
+        [
+          "Dragon Rider",
+          115,
+          115,
+          115,
+          1
+        ],
+        [
+          "Falconer",
+          104,
+          104,
+          104,
+          1.0
+        ],
+        [
+          "Fire Mage",
+          116,
+          113,
+          116,
+          1.0
+        ],
+        [
+          "Frost Mage",
+          116,
+          113,
+          116,
+          1.0
+        ],
+        [
+          "Griffin Rider",
+          108,
+          108,
+          108,
+          1.0
+        ],
+        [
+          "Horse Archer",
+          104,
+          102,
+          104,
+          1.0
+        ],
+        [
+          "Ice Knight",
+          111,
+          111,
+          111,
+          1
+        ],
+        [
+          "Knight",
+          115,
+          111,
+          115,
+          1
+        ],
+        [
+          "Lancer",
+          108,
+          108,
+          108,
+          1.0
+        ],
+        [
+          "Paladin",
+          109,
+          109,
+          109,
+          1
+        ],
+        [
+          "Priestess",
+          113,
+          113,
+          113,
+          1
+        ],
+        [
+          "Scout",
+          116,
+          115,
+          116,
+          1.0
+        ],
+        [
+          "Sentinel",
+          115,
+          110,
+          115,
+          1
+        ],
+        [
+          "Siege Archer",
+          107,
+          107,
+          107,
+          1
+        ],
+        [
+          "Siege Guard",
+          109,
+          109,
+          109,
+          1
+        ],
+        [
+          "Sniper",
+          116,
+          116,
+          116,
+          1.0
+        ],
+        [
+          "Storm Caller",
+          111,
+          111,
+          111,
+          1
+        ],
+        [
+          "Sun Priest",
+          115,
+          115,
+          115,
+          1
+        ],
+        [
+          "Swan Rider",
+          108,
+          108,
+          108,
+          1.0
+        ],
+        [
+          "War Drummer",
+          108,
+          108,
+          108,
+          1.0
+        ],
+        [
+          "Wind Archer",
+          107,
+          107,
+          107,
+          1
+        ]
+      ],
+      "unique_skills": 28
+    },
+    "spells": [
+      [
+        {
+          "command": 0,
+          "won": 0,
+          "men": 10,
+          "hp": 27,
+          "casualties": 2,
+          "cp": 5,
+          "contact": 581,
+          "end_tick": 538
+        },
+        {
+          "command": 5,
+          "won": 0,
+          "men": 10,
+          "hp": 27,
+          "casualties": 2,
+          "cp": 4,
+          "contact": 581,
+          "end_tick": 538
+        },
+        {
+          "command": 6,
+          "won": 0,
+          "men": 10,
+          "hp": 27,
+          "casualties": 2,
+          "cp": 4,
+          "contact": 581,
+          "end_tick": 535
+        }
+      ],
+      [
+        {
+          "command": 0,
+          "won": 0,
+          "men": 9,
+          "hp": 33,
+          "casualties": 3,
+          "cp": 5,
+          "contact": 581,
+          "end_tick": 535
+        },
+        {
+          "command": 5,
+          "won": 1,
+          "men": 10,
+          "hp": 35,
+          "casualties": 2,
+          "cp": 4,
+          "contact": 581,
+          "end_tick": 534
+        },
+        {
+          "command": 6,
+          "won": 1,
+          "men": 8,
+          "hp": 35,
+          "casualties": 4,
+          "cp": 4,
+          "contact": 581,
+          "end_tick": 535
+        }
+      ],
+      [
+        {
+          "command": 0,
+          "won": 0,
+          "men": 10,
+          "hp": 28,
+          "casualties": 2,
+          "cp": 5,
+          "contact": 581,
+          "end_tick": 536
+        },
+        {
+          "command": 5,
+          "won": 0,
+          "men": 10,
+          "hp": 28,
+          "casualties": 2,
+          "cp": 4,
+          "contact": 581,
+          "end_tick": 536
+        },
+        {
+          "command": 6,
+          "won": 1,
+          "men": 10,
+          "hp": 27,
+          "casualties": 2,
+          "cp": 4,
+          "contact": 581,
+          "end_tick": 537
+        }
+      ]
+    ],
+    "map": {
+      "layout_cells_changed": [
+        8,
+        34,
+        23,
+        8,
+        36,
+        23,
+        8,
+        35,
+        23,
+        8,
+        35,
+        23
+      ],
+      "visits": 36,
+      "samples": 23,
+      "box": [
+        24,
+        14
+      ],
+      "unique_battle_tiles": 23,
+      "paired_starts": 12,
+      "orders_changed_fights": 12,
+      "orders_changed_results": 12,
+      "missions": {
+        "0": {
+          "loss": 0.40095,
+          "priority": "Make the fight attainable without making the opponent passive",
+          "campaigns": 4,
+          "battles": 16,
+          "idle_battle_win": 0.6875,
+          "objective_rate": 0.75,
+          "contact": 1,
+          "median_first_s": 6.0,
+          "median_battle_s": 11.23,
+          "by_mission": {
+            "0": 0.75
+          },
+          "by_formation": {
+            "0": 0.75
+          },
+          "mean_deaths": 0.25,
+          "mean_followers": 6.5,
+          "spells": 0,
+          "objective_lift": null,
+          "hp_lift": null
+        },
+        "1": {
+          "loss": 0.554198,
+          "priority": "Keep every objective competitive for a party saving Gold",
+          "campaigns": 4,
+          "battles": 16,
+          "idle_battle_win": 0.5625,
+          "objective_rate": 0.25,
+          "contact": 1,
+          "median_first_s": 0,
+          "median_battle_s": 11.0,
+          "by_mission": {
+            "1": 0.25
+          },
+          "by_formation": {
+            "0": 0.25
+          },
+          "mean_deaths": 0,
+          "mean_followers": 10.5,
+          "spells": 0,
+          "objective_lift": null,
+          "hp_lift": null
+        },
+        "2": {
+          "loss": 0.476401,
+          "priority": "Bring the opening threat into focus earlier without a sudden cut",
+          "campaigns": 4,
+          "battles": 19,
+          "idle_battle_win": 0.6316,
+          "objective_rate": 0.75,
+          "contact": 1,
+          "median_first_s": 0,
+          "median_battle_s": 11.23,
+          "by_mission": {
+            "2": 0.75
+          },
+          "by_formation": {
+            "0": 0.75
+          },
+          "mean_deaths": 0,
+          "mean_followers": 5.5,
+          "spells": 0,
+          "objective_lift": null,
+          "hp_lift": null
+        }
+      }
+    },
+    "offers": {
+      "verified": 7,
+      "first": {
+        "seed": 17,
+        "chapter": 1,
+        "clash": 2,
+        "hero": 0,
+        "tier": "line",
+        "cp": 5,
+        "delay": 36,
+        "prices": [
+          4,
+          4
+        ],
+        "deferred_to_save": false
+      },
+      "mastery": {
+        "seed": 17,
+        "chapter": 3,
+        "clash": 11,
+        "hero": 0,
+        "tier": "star",
+        "cp": 9,
+        "delay": 36,
+        "prices": [
+          6,
+          6
+        ],
+        "deferred_to_save": false
+      }
+    },
+    "dynamics": {
+      "direct": 25,
+      "steps": 1754,
+      "saved": 1662,
+      "continuous": 1662,
+      "intersections": 92,
+      "impulses": 92,
+      "linked": 25,
+      "by_kind": {
+        "0": 14,
+        "2": 7,
+        "1": 4
+      },
+      "examples": [
+        [
+          5,
+          2,
+          0,
+          255,
+          0.9513,
+          22.4612
+        ],
+        [
+          2,
+          5,
+          0,
+          255,
+          0.9594,
+          27.2169
+        ],
+        [
+          26,
+          14,
+          0,
+          255,
+          0.955,
+          24.2334
+        ],
+        [
+          27,
+          5,
+          3,
+          255,
+          0.7914,
+          5.2695
+        ],
+        [
+          28,
+          5,
+          3,
+          255,
+          0.5095,
+          2.2425
+        ],
+        [
+          29,
+          14,
+          0,
+          255,
+          0.9601,
+          27.2656
+        ],
+        [
+          14,
+          29,
+          0,
+          255,
+          0.9673,
+          33.552
+        ],
+        [
+          15,
+          29,
+          0,
+          255,
+          0.97,
+          36.5862
+        ]
+      ],
+      "perturbed": 9,
+      "changed": 9,
+      "misses": 9,
+      "roster_delta": 3
+    },
+    "volleys": [
+      {
+        "formation": 0,
+        "peak": 8,
+        "simultaneous": 4,
+        "ticks": [
+          {
+            "frame": 255,
+            "beat": 3,
+            "lanes": [
+              [
+                5,
+                2,
+                0,
+                5
+              ],
+              [
+                2,
+                5,
+                0,
+                1
+              ],
+              [
+                26,
+                14,
+                0,
+                2
+              ],
+              [
+                27,
+                5,
+                3,
+                1
+              ],
+              [
+                28,
+                5,
+                3,
+                1
+              ],
+              [
+                29,
+                14,
+                0,
+                0
+              ],
+              [
+                14,
+                29,
+                0,
+                2
+              ],
+              [
+                15,
+                29,
+                0,
+                0
+              ],
+              [
+                16,
+                29,
+                0,
+                0
+              ]
+            ],
+            "sources": 6
+          },
+          {
+            "frame": 335,
+            "beat": 3,
+            "lanes": [
+              [
+                2,
+                5,
+                0,
+                0
+              ],
+              [
+                5,
+                2,
+                0,
+                0
+              ],
+              [
+                15,
+                2,
+                3,
+                1
+              ],
+              [
+                16,
+                2,
+                3,
+                1
+              ],
+              [
+                26,
+                5,
+                3,
+                1
+              ],
+              [
+                27,
+                5,
+                3,
+                1
+              ],
+              [
+                28,
+                5,
+                3,
+                1
+              ]
+            ],
+            "sources": 5
+          },
+          {
+            "frame": 417,
+            "beat": 3,
+            "lanes": [
+              [
+                1,
+                6,
+                2,
+                2
+              ],
+              [
+                5,
+                2,
+                0,
+                1
+              ],
+              [
+                10,
+                1,
+                3,
+                1
+              ],
+              [
+                11,
+                1,
+                3,
+                1
+              ],
+              [
+                12,
+                1,
+                3,
+                1
+              ],
+              [
+                26,
+                5,
+                3,
+                1
+              ],
+              [
+                27,
+                5,
+                3,
+                1
+              ],
+              [
+                28,
+                5,
+                3,
+                1
+              ]
+            ],
+            "sources": 8
+          },
+          {
+            "frame": 493,
+            "beat": 2,
+            "lanes": [
+              [
+                4,
+                4,
+                3,
+                2
+              ]
+            ],
+            "sources": 1
+          },
+          {
+            "frame": 500,
+            "beat": 3,
+            "lanes": [
+              [
+                6,
+                1,
+                2,
+                2
+              ],
+              [
+                30,
+                11,
+                2,
+                2
+              ],
+              [
+                31,
+                11,
+                2,
+                0
+              ],
+              [
+                32,
+                11,
+                2,
+                0
+              ],
+              [
+                33,
+                11,
+                2,
+                0
+              ],
+              [
+                22,
+                33,
+                1,
+                2
+              ],
+              [
+                23,
+                33,
+                1,
+                0
+              ],
+              [
+                24,
+                33,
+                1,
+                0
+              ]
+            ],
+            "sources": 3
+          }
+        ]
+      },
+      {
+        "formation": 1,
+        "peak": 5,
+        "simultaneous": 4,
+        "ticks": [
+          {
+            "frame": 255,
+            "beat": 3,
+            "lanes": [
+              [
+                5,
+                10,
+                0,
+                2
+              ],
+              [
+                2,
+                5,
+                0,
+                0
+              ],
+              [
+                26,
+                14,
+                0,
+                2
+              ],
+              [
+                27,
+                5,
+                3,
+                1
+              ],
+              [
+                28,
+                5,
+                3,
+                1
+              ],
+              [
+                29,
+                14,
+                0,
+                0
+              ],
+              [
+                14,
+                29,
+                0,
+                2
+              ],
+              [
+                15,
+                29,
+                0,
+                0
+              ],
+              [
+                16,
+                29,
+                0,
+                0
+              ]
+            ],
+            "sources": 5
+          },
+          {
+            "frame": 335,
+            "beat": 3,
+            "lanes": [
+              [
+                2,
+                5,
+                0,
+                0
+              ],
+              [
+                5,
+                1,
+                0,
+                0
+              ],
+              [
+                26,
+                5,
+                3,
+                1
+              ],
+              [
+                27,
+                5,
+                3,
+                1
+              ],
+              [
+                28,
+                5,
+                3,
+                1
+              ]
+            ],
+            "sources": 3
+          },
+          {
+            "frame": 414,
+            "beat": 3,
+            "lanes": [
+              [
+                6,
+                1,
+                2,
+                0
+              ],
+              [
+                1,
+                5,
+                2,
+                3
+              ],
+              [
+                30,
+                12,
+                2,
+                2
+              ],
+              [
+                31,
+                12,
+                2,
+                0
+              ],
+              [
+                32,
+                12,
+                2,
+                0
+              ],
+              [
+                33,
+                12,
+                2,
+                0
+              ],
+              [
+                11,
+                1,
+                3,
+                1
+              ],
+              [
+                12,
+                1,
+                3,
+                1
+              ],
+              [
+                19,
+                1,
+                3,
+                2
+              ]
+            ],
+            "sources": 5
+          },
+          {
+            "frame": 497,
+            "beat": 3,
+            "lanes": [
+              [
+                1,
+                5,
+                2,
+                0
+              ],
+              [
+                5,
+                2,
+                0,
+                2
+              ],
+              [
+                26,
+                5,
+                3,
+                1
+              ],
+              [
+                27,
+                5,
+                3,
+                1
+              ],
+              [
+                28,
+                5,
+                3,
+                1
+              ]
+            ],
+            "sources": 4
+          }
+        ]
+      },
+      {
+        "formation": 2,
+        "peak": 6,
+        "simultaneous": 4,
+        "ticks": [
+          {
+            "frame": 255,
+            "beat": 3,
+            "lanes": [
+              [
+                5,
+                2,
+                0,
+                5
+              ],
+              [
+                2,
+                5,
+                0,
+                1
+              ],
+              [
+                26,
+                14,
+                0,
+                2
+              ],
+              [
+                27,
+                5,
+                3,
+                1
+              ],
+              [
+                28,
+                5,
+                3,
+                1
+              ],
+              [
+                29,
+                14,
+                0,
+                0
+              ],
+              [
+                14,
+                29,
+                0,
+                2
+              ],
+              [
+                15,
+                29,
+                0,
+                0
+              ],
+              [
+                16,
+                29,
+                0,
+                0
+              ]
+            ],
+            "sources": 6
+          },
+          {
+            "frame": 336,
+            "beat": 3,
+            "lanes": [
+              [
+                2,
+                5,
+                0,
+                0
+              ],
+              [
+                5,
+                2,
+                0,
+                0
+              ],
+              [
+                15,
+                2,
+                3,
+                1
+              ],
+              [
+                16,
+                2,
+                3,
+                1
+              ],
+              [
+                26,
+                5,
+                3,
+                1
+              ],
+              [
+                27,
+                5,
+                3,
+                1
+              ],
+              [
+                28,
+                5,
+                3,
+                1
+              ]
+            ],
+            "sources": 5
+          },
+          {
+            "frame": 418,
+            "beat": 3,
+            "lanes": [
+              [
+                6,
+                3,
+                2,
+                1
+              ],
+              [
+                3,
+                6,
+                1,
+                4
+              ],
+              [
+                30,
+                18,
+                2,
+                2
+              ],
+              [
+                31,
+                18,
+                2,
+                0
+              ],
+              [
+                32,
+                18,
+                2,
+                0
+              ],
+              [
+                33,
+                18,
+                2,
+                0
+              ],
+              [
+                18,
+                32,
+                1,
+                2
+              ],
+              [
+                19,
+                32,
+                1,
+                0
+              ],
+              [
+                20,
+                32,
+                1,
+                0
+              ],
+              [
+                24,
+                3,
+                3,
+                2
+              ]
+            ],
+            "sources": 5
+          },
+          {
+            "frame": 498,
+            "beat": 3,
+            "lanes": [
+              [
+                3,
+                6,
+                1,
+                3
+              ],
+              [
+                5,
+                2,
+                0,
+                1
+              ],
+              [
+                26,
+                5,
+                3,
+                1
+              ],
+              [
+                27,
+                5,
+                3,
+                1
+              ],
+              [
+                28,
+                5,
+                3,
+                1
+              ]
+            ],
+            "sources": 5
+          }
+        ]
+      }
+    ],
+    "shop": [
+      {
+        "hero": "Bram",
+        "name": "Gull Pin",
+        "effect": "Bram takes hits for allies 1 hex farther away.",
+        "price": 2
+      },
+      {
+        "hero": "Bram",
+        "name": "Lead Boots",
+        "effect": "Stop Bram's first shove each clash, not damage.",
+        "price": 3
+      },
+      {
+        "hero": "Bram",
+        "name": "Arm Brace",
+        "effect": "Bram blocks 2 more for allies, not himself.",
+        "price": 3
+      },
+      {
+        "hero": "Linn",
+        "name": "Spyglass",
+        "effect": "Linn shoots 1 hex farther when standing still.",
+        "price": 3
+      },
+      {
+        "hero": "Linn",
+        "name": "Oil Flask",
+        "effect": "Linn adds 2 damage against foes in reeds.",
+        "price": 2
+      },
+      {
+        "hero": "Linn",
+        "name": "Twin Quiver",
+        "effect": "Linn fires 1 extra arrow on her first volley.",
+        "price": 3
+      },
+      {
+        "hero": "Odo",
+        "name": "Coal Ring",
+        "effect": "Odo adds 2 damage against Holt's company.",
+        "price": 3
+      },
+      {
+        "hero": "Odo",
+        "name": "Silk Fan",
+        "effect": "Odo hits 1 extra troop for 2 fire damage.",
+        "price": 2
+      },
+      {
+        "hero": "Odo",
+        "name": "Reed Skis",
+        "effect": "Odo crosses reeds for 1 step instead of 2.",
+        "price": 2
+      },
+      {
+        "hero": "Maud",
+        "name": "Hymnal",
+        "effect": "Maud heals 1 more wounded ally in range.",
+        "price": 2
+      },
+      {
+        "hero": "Maud",
+        "name": "Pearl Crown",
+        "effect": "Maud heals 2 extra HP, up to full health.",
+        "price": 3
+      },
+      {
+        "hero": "Maud",
+        "name": "Censer",
+        "effect": "Save 1 of Maud's troops at 1 HP per clash.",
+        "price": 2
+      }
+    ],
+    "companies": [
+      {
+        "mission": 1,
+        "deployed": [
+          4,
+          2
+        ],
+        "moved": [
+          4,
+          2
+        ],
+        "steps": [
+          1,
+          1,
+          2,
+          3,
+          1,
+          3
+        ]
+      },
+      {
+        "mission": 2,
+        "deployed": [
+          4,
+          2
+        ],
+        "moved": [
+          4,
+          2
+        ],
+        "steps": [
+          2,
+          2,
+          3,
+          2,
+          2,
+          3
+        ]
+      },
+      {
+        "mission": 3,
+        "deployed": [
+          4,
+          4
+        ],
+        "moved": [
+          4,
+          4
+        ],
+        "steps": [
+          3,
+          2,
+          1,
+          1,
+          3,
+          1,
+          3,
+          1
+        ]
+      }
+    ],
+    "layouts": {
+      "starts_per_layout": 84,
+      "missions": {
+        "1": {
+          "layouts": [
+            {
+              "wins": 48,
+              "wins_by_formation": [
+                17,
+                16,
+                15
+              ],
+              "with_fights": 84,
+              "median_battles": 4.0,
+              "median_seconds": 82.5,
+              "fallen": 2
+            },
+            {
+              "wins": 61,
+              "wins_by_formation": [
+                23,
+                15,
+                23
+              ],
+              "with_fights": 84,
+              "median_battles": 4.0,
+              "median_seconds": 81.9,
+              "fallen": 1
+            }
+          ],
+          "advantage_left": 8,
+          "advantage_right": 21,
+          "changed_encounters": 83
+        },
+        "2": {
+          "layouts": [
+            {
+              "wins": 64,
+              "wins_by_formation": [
+                17,
+                25,
+                22
+              ],
+              "with_fights": 84,
+              "median_battles": 2.0,
+              "median_seconds": 42.1,
+              "fallen": 0
+            },
+            {
+              "wins": 26,
+              "wins_by_formation": [
+                12,
+                10,
+                4
+              ],
+              "with_fights": 84,
+              "median_battles": 6.0,
+              "median_seconds": 123.1,
+              "fallen": 0
+            }
+          ],
+          "advantage_left": 45,
+          "advantage_right": 7,
+          "changed_encounters": 84
+        },
+        "3": {
+          "layouts": [
+            {
+              "wins": 50,
+              "wins_by_formation": [
+                20,
+                17,
+                13
+              ],
+              "with_fights": 84,
+              "median_battles": 5.0,
+              "median_seconds": 105.0,
+              "fallen": 5
+            },
+            {
+              "wins": 50,
+              "wins_by_formation": [
+                16,
+                20,
+                14
+              ],
+              "with_fights": 84,
+              "median_battles": 5.0,
+              "median_seconds": 104.4,
+              "fallen": 5
+            }
+          ],
+          "advantage_left": 17,
+          "advantage_right": 17,
+          "changed_encounters": 82
+        }
+      }
+    },
+    "equipment": [
+      {
+        "hero": "Bram",
+        "name": "Gull Pin",
+        "price": 2,
+        "paired": 24,
+        "changed": 20,
+        "wins_gained": 2,
+        "wins_lost": 4,
+        "strength": -0.095,
+        "risk": 1.3339,
+        "returning": {
+          "paired": 50,
+          "changed": 42,
+          "wins_gained": 4,
+          "wins_lost": 4,
+          "strength": -0.0632,
+          "risk": 1.3742
+        }
+      },
+      {
+        "hero": "Bram",
+        "name": "Lead Boots",
+        "price": 3,
+        "paired": 24,
+        "changed": 20,
+        "wins_gained": 3,
+        "wins_lost": 2,
+        "strength": 0.4396,
+        "risk": 1.1338,
+        "returning": {
+          "paired": 50,
+          "changed": 32,
+          "wins_gained": 4,
+          "wins_lost": 2,
+          "strength": 0.1933,
+          "risk": 1.1865
+        }
+      },
+      {
+        "hero": "Bram",
+        "name": "Arm Brace",
+        "price": 3,
+        "paired": 24,
+        "changed": 18,
+        "wins_gained": 1,
+        "wins_lost": 3,
+        "strength": -0.02,
+        "risk": 1.1096,
+        "returning": {
+          "paired": 50,
+          "changed": 35,
+          "wins_gained": 4,
+          "wins_lost": 0,
+          "strength": 0.0733,
+          "risk": 1.003
+        }
+      },
+      {
+        "hero": "Linn",
+        "name": "Spyglass",
+        "price": 3,
+        "paired": 24,
+        "changed": 18,
+        "wins_gained": 3,
+        "wins_lost": 3,
+        "strength": 0.0733,
+        "risk": 1.3597,
+        "returning": {
+          "paired": 50,
+          "changed": 35,
+          "wins_gained": 4,
+          "wins_lost": 5,
+          "strength": -0.0854,
+          "risk": 1.0919
+        }
+      },
+      {
+        "hero": "Linn",
+        "name": "Oil Flask",
+        "price": 2,
+        "paired": 24,
+        "changed": 17,
+        "wins_gained": 3,
+        "wins_lost": 1,
+        "strength": 0.345,
+        "risk": 1.2151,
+        "returning": {
+          "paired": 50,
+          "changed": 34,
+          "wins_gained": 7,
+          "wins_lost": 2,
+          "strength": 0.2724,
+          "risk": 1.1614
+        }
+      },
+      {
+        "hero": "Linn",
+        "name": "Twin Quiver",
+        "price": 3,
+        "paired": 24,
+        "changed": 20,
+        "wins_gained": 2,
+        "wins_lost": 2,
+        "strength": 0.4073,
+        "risk": 1.2699,
+        "returning": {
+          "paired": 50,
+          "changed": 45,
+          "wins_gained": 6,
+          "wins_lost": 2,
+          "strength": 0.137,
+          "risk": 1.2122
+        }
+      },
+      {
+        "hero": "Odo",
+        "name": "Coal Ring",
+        "price": 3,
+        "paired": 24,
+        "changed": 19,
+        "wins_gained": 6,
+        "wins_lost": 1,
+        "strength": 0.6635,
+        "risk": 1.5705,
+        "returning": {
+          "paired": 49,
+          "changed": 36,
+          "wins_gained": 3,
+          "wins_lost": 1,
+          "strength": 0.2774,
+          "risk": 1.0993
+        }
+      },
+      {
+        "hero": "Odo",
+        "name": "Silk Fan",
+        "price": 2,
+        "paired": 24,
+        "changed": 23,
+        "wins_gained": 6,
+        "wins_lost": 2,
+        "strength": 0.8575,
+        "risk": 1.7512,
+        "returning": {
+          "paired": 49,
+          "changed": 47,
+          "wins_gained": 1,
+          "wins_lost": 2,
+          "strength": 0.1997,
+          "risk": 1.1318
+        }
+      },
+      {
+        "hero": "Odo",
+        "name": "Reed Skis",
+        "price": 2,
+        "paired": 24,
+        "changed": 23,
+        "wins_gained": 4,
+        "wins_lost": 4,
+        "strength": -0.0306,
+        "risk": 1.4121,
+        "returning": {
+          "paired": 49,
+          "changed": 44,
+          "wins_gained": 2,
+          "wins_lost": 1,
+          "strength": 0.0203,
+          "risk": 0.9839
+        }
+      },
+      {
+        "hero": "Maud",
+        "name": "Hymnal",
+        "price": 2,
+        "paired": 24,
+        "changed": 17,
+        "wins_gained": 3,
+        "wins_lost": 3,
+        "strength": 0.2348,
+        "risk": 1.462,
+        "returning": {
+          "paired": 50,
+          "changed": 37,
+          "wins_gained": 3,
+          "wins_lost": 3,
+          "strength": 0.0348,
+          "risk": 0.8892
+        }
+      },
+      {
+        "hero": "Maud",
+        "name": "Pearl Crown",
+        "price": 3,
+        "paired": 24,
+        "changed": 19,
+        "wins_gained": 2,
+        "wins_lost": 3,
+        "strength": 0.0458,
+        "risk": 1.1909,
+        "returning": {
+          "paired": 50,
+          "changed": 41,
+          "wins_gained": 3,
+          "wins_lost": 4,
+          "strength": -0.0362,
+          "risk": 1.4258
+        }
+      },
+      {
+        "hero": "Maud",
+        "name": "Censer",
+        "price": 2,
+        "paired": 24,
+        "changed": 18,
+        "wins_gained": 4,
+        "wins_lost": 3,
+        "strength": 0.3104,
+        "risk": 1.218,
+        "returning": {
+          "paired": 50,
+          "changed": 45,
+          "wins_gained": 2,
+          "wins_lost": 2,
+          "strength": 0.1243,
+          "risk": 1.063
+        }
+      }
+    ]
+  }
+}

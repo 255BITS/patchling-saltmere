@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "brief",
+      "type": "text",
+      "name": "Art direction",
+      "fields": {
+        "text": "Painted background for premium fantasy war anime on 35mm film. A breathtaking original panoramic Japanese animation establishing shot, intense theatrical side lighting, sun burning through storm clouds, wind ripping glowing amber leaves through deep ultramarine shadows. A very specific epic fortress or natural monument high on the horizon. Hand painted gouache architecture, rich material detail and layered atmospheric perspective. SIDE VIEW low to the ground. Horizon on upper third. Entire lower half is a continuous gently lit empty flat field with broken rock and painted grass underfoot, darker toward the viewer, a clean fighting stage. No people, crowds, weapons, typography, character art, borders, pixel art, low-poly or vector graphics."
+      },
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "paint",
+      "type": "image",
+      "name": "Battle stage",
+      "fields": {
+        "model": "krea/v2/large/text-to-image",
+        "size": "3:2",
+        "variations": "1"
+      },
+      "x": 480,
+      "y": 60,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-paint",
+      "from": {
+        "node": "brief",
+        "port": "text"
+      },
+      "to": {
+        "node": "paint",
+        "port": "prompt"
+      }
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1422">
+  <title>The Bells of Saltmere · A playable Patchling example</title>
+  <meta name="description" content="Play a tactical RPG in your browser, apply a real Patchling edit to its Odin source and see how 40 trained networks shape the battle.">
+  <meta property="og:title" content="The Bells of Saltmere">
+  <meta property="og:description" content="Play the game. Watch the films. Try the Patchling edit that changed Odo’s fireball.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://255bits.github.io/patchling-saltmere/">
+  <meta property="og:image" content="https://255bits.github.io/patchling-saltmere/images/share.jpg">
+  <meta property="og:image:alt" content="Bram with his red shield on the coast of Saltmere">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="saltmere.css">
+  <script type="module" src="saltmere.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the game</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.5 11.5 0 0 0-3.64 22.41c.57.1.78-.25.78-.55v-2.14c-3.19.69-3.87-1.35-3.87-1.35-.52-1.33-1.27-1.68-1.27-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.3-.52-1.47.11-3.04 0 0 .97-.31 3.17 1.18a10.86 10.86 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.57.23 2.74.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.13c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .6Z"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M6 4.8q0-2 1.9-1L21 11q1.5 1 0 2L7.9 20.2Q6 21.2 6 19Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-pad" viewBox="0 0 24 24"><path d="M8 5h8c3.1 0 4.4 1.6 5.1 5l1.2 6.5c.5 3-1.8 4.2-3.7 2.3L15.8 16H8.2l-2.8 2.8c-1.9 1.9-4.2.7-3.7-2.3L2.9 10C3.6 6.6 4.9 5 8 5Z"/><path d="M6 10.5h5M8.5 8v5M15.6 11.7h.05M18 9.3h.05" stroke-width="2.1"/></symbol>
+    <symbol id="icon-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0c1.8 12 2.5 13 13 16-10.5 3-11.2 4-13 16-1.8-12-2.5-13-13-16C13.5 13 14.2 12 16 0Z"/></symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M3.5 10a9 9 0 1 1 2.6 8M3 4v6h6"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h.6"/></symbol>
+  </svg>
+  <header class="mast">
+    <nav class="wrap" aria-label="Main">
+      <a class="logo" href="https://patchling.app/"><img src="mark.svg" alt="" width="35" height="35">Patchling</a>
+      <a class="parent" href="https://255bits.github.io/patchling-examples/gallery.html">Examples</a>
+      <div class="menu">
+        <a href="#films">Films</a>
+        <a href="#patch">Try a patch</a>
+        <a href="#how">How it works</a>
+        <a class="repo" aria-label="Source code" href="https://github.com/255BITS/patchling-saltmere"><svg><use href="#icon-github"/></svg>Source<span class="long"> code</span><svg class="out"><use href="#icon-out"/></svg></a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="scene" aria-hidden="true">
+        <div class="coast"></div>
+        <div class="portrait">
+          <img class="bram" src="images/bram.webp" width="950" height="950" alt="" fetchpriority="high">
+          <img class="shield" src="images/shield.webp" width="950" height="950" alt="">
+          <img class="petals" src="images/petals.webp" width="950" height="950" alt="">
+        </div>
+      </div>
+      <div class="wrap intro">
+        <p class="eyebrow crest"><span class="filigree"><svg><use href="#icon-star"/></svg></span>Idle strategy RPG</p>
+        <h1 id="title"><span>The Bells of</span> Saltmere</h1>
+        <p class="lede">Equip four commanders, choose your formation and watch your company fight its way across the coast of Saltmere.</p>
+        <div class="actions">
+          <a class="btn gold" href="play/"><svg><use href="#icon-pad"/></svg>Play game</a>
+          <a class="btn outline" data-film="trailer" href="media/trailer.mp4"><svg><use href="#icon-play"/></svg>Watch trailer</a>
+        </div>
+        <p class="fine">Runs in your browser <span>◆</span> No account or API key needed</p>
+      </div>
+    </section>
+    <section class="wrap films" id="films" aria-labelledby="films-title">
+      <div class="section-head">
+        <h2 id="films-title">Game footage</h2>
+        <span class="rule"></span>
+        <a href="media/trailer.mp4" class="soft-link" download><svg><use href="#icon-download"/></svg>Download trailer</a>
+      </div>
+      <div class="film-list">
+        <a class="film" data-film="gameplay" href="media/gameplay.mp4">
+          <div class="still"><img src="images/gameplay.webp" width="850" height="378" alt="Bram’s company attacks beneath a giant bell."><span class="disc"><svg><use href="#icon-play"/></svg></span><time datetime="PT123.6S">2:04</time></div>
+          <h3>Hold the bridge</h3><p>From the first purchase to the next campaign map.</p>
+        </a>
+        <a class="film" data-film="director" href="media/director.mp4">
+          <div class="still"><img src="images/director.webp" width="850" height="619" alt="A close shot and a wide shot of the same attack."><span class="disc"><svg><use href="#icon-play"/></svg></span><time datetime="PT14.6S">0:15</time></div>
+          <h3>Two cameras, one clash</h3><p>Watch the learned camera track a strike above a fixed view.</p>
+        </a>
+        <a class="film" data-film="farewell" href="media/farewell.mp4">
+          <div class="still"><img src="images/farewell.webp" width="850" height="377" alt="Odo faces a charge at the abbey."><span class="disc"><svg><use href="#icon-play"/></svg></span><time datetime="PT25.33S">0:25</time></div>
+          <h3>Farewell, Odo</h3><p>A fatal blow, a few last words and a gap in the party.</p>
+        </a>
+      </div>
+    </section>
+    <section class="case" id="patch" aria-labelledby="patch-title">
+      <div class="wrap">
+        <p class="eyebrow"><svg><use href="#icon-star"/></svg>Try Patchling</p>
+        <h2 id="patch-title">Give Odo’s fireball a trail.</h2>
+        <p class="summary">Run a real edit from the motion pass. Patchling applies a saved diff to two Odin files in memory. Your browser checks both results against the game’s source.</p>
+        <div class="demo" id="demo">
+          <div class="stage">
+            <div class="take">
+              <video id="pair" preload="none" muted playsinline loop poster="images/spell.webp" src="media/spell.mp4" aria-label="Odo’s fireball crossing the courtyard in a recorded comparison"></video>
+              <span id="take-label">Before</span>
+            </div>
+            <div class="transport">
+              <button id="motion" class="icon-btn" aria-label="Play comparison clip" title="Play or pause clip"><svg><use href="#icon-play"/></svg></button>
+              <input id="seek" type="range" aria-label="Comparison frame" min="0" max="63" value="33">
+              <small>½ speed</small>
+              <div class="segments" role="group" aria-label="Choose recorded render">
+                <button id="before" aria-pressed="true">Before</button>
+                <button id="after" aria-pressed="false" disabled>After</button>
+              </div>
+            </div>
+          </div>
+          <div class="diff">
+            <div class="file"><a href="https://github.com/255BITS/patchling-saltmere/blob/main/replay/motion.patch">motion.patch <svg class="out"><use href="#icon-out"/></svg></a><span>2 files · 14 hunks</span></div>
+            <pre aria-label="Excerpt from the patch" tabindex="0"><code id="sample">Loading the saved edit…</code></pre>
+            <div class="run">
+              <button class="btn gold" id="apply" disabled><svg><use href="#icon-play"/></svg>Apply patch</button>
+              <output id="status" aria-live="polite">Local replay · no API calls</output>
+            </div>
+          </div>
+        </div>
+        <details class="verify"><summary>What exactly changed?</summary>
+          <p>The original proposal covered nine files. Patchling matched 32 hunks but found stale context in one file and a mismatched deletion in another. The build loop supplied the diagnostics and current files to GPT-6.3 Astra. Its smaller follow-up is the patch above.</p>
+          <p><code>volley_art.odin</code> changes the launch point, burning core and impact. <code>flourish.odin</code> also lets a promoted officer’s cape follow their heading. The recording isolates the projectile renderer. Both clips use the same battle, camera, weights and ticks. Only the version of <code>volley_art.odin</code> differs.</p>
+          <p>The button calls Patchling’s JavaScript <code>planAnchored</code> and compares SHA-256 digests. The footage comes from two precompiled Odin builds. To check the Python CLI and recompile the game yourself, <a href="https://github.com/255BITS/patchling-saltmere#replay-the-real-edit">run the local replay</a>.</p>
+          <ul id="digests"></ul>
+        </details>
+      </div>
+    </section>
+    <section class="wrap how" id="how" aria-labelledby="how-title">
+      <p class="eyebrow"><svg><use href="#icon-star"/></svg>The build loop</p>
+      <h2 id="how-title">How Patchling made the game</h2>
+      <p class="summary">Two shell scripts run a small game studio. Patchling turns a brief and selected files into a diff. The studio compiles the result, plays it and brings the evidence to the next pass.</p>
+      <div class="columns">
+        <ol class="steps">
+          <li><h3>Plan the next edition</h3><p><a href="https://github.com/255BITS/patchling-saltmere/blob/main/bootstrap.sh">bootstrap.sh</a> installs the toolchain and seeds reusable Nanoodle art workflows. The first plan defines a party, battle rules and a visual language. Later plans start from measured outcomes and screenshots.</p></li>
+          <li><h3>Change one part at a time</h3><p><a href="https://github.com/255BITS/patchling-saltmere/blob/main/run.sh">run.sh</a> sends a focused brief, relevant files and images to the Patchling CLI. GPT-6.3 Astra writes the proposals. Patchling tries local matching first. Only unresolved merges can use Luna.</p></li>
+          <li><h3>Test the actual game</h3><p>Odin compiles to WebAssembly. Python runs that same binary for simulations and ParticleGAN training. Chrome plays the interface at desktop and phone sizes. A failed check can prompt a bounded repair.</p></li>
+          <li><h3>Keep the last playable build</h3><p>Only a passing candidate replaces the previous game. The next run reads the results, including losses, gear tradeoffs and frame times. You decide when to run another edition.</p></li>
+        </ol>
+        <aside class="terminal" aria-label="Try the example locally">
+          <div class="file"><span>Terminal</span><button id="copy" type="button"><svg><use href="#icon-copy"/></svg>Copy</button></div>
+          <pre tabindex="0"><code id="commands">git clone --depth 1 https://github.com/255BITS/patchling-saltmere.git
+cd patchling-saltmere
+./run.sh --dry-run
+./bootstrap.sh --setup-only
+python3 tools/replay.py --compile</code></pre>
+          <p>Linux x86-64 with uv and Bubblewrap. Setup downloads the toolchain. These commands use no model credits.</p>
+          <p>Generating a new game costs money. Check the <a href="https://github.com/255BITS/patchling-saltmere#build-your-own-campaign">setup and billing notes</a> first.</p>
+          <a class="btn outline" href="https://github.com/255BITS/patchling-saltmere"><svg><use href="#icon-github"/></svg>Explore the code<svg class="out"><use href="#icon-out"/></svg></a>
+        </aside>
+      </div>
+    </section>
+    <section class="research" id="networks" aria-labelledby="research-title">
+      <div class="wrap">
+        <div class="evidence">
+          <p class="eyebrow"><svg><use href="#icon-star"/></svg>40 trained networks</p>
+          <h2 id="research-title">Who holds the bridge?</h2>
+          <p>Keep the same map and starting party. Switch off the allies’ learned tactics and watch a decision change the outcome. Then try the other side.</p>
+          <div class="bar" style="--score:59.37%"><span>Both armies trained</span><strong>1,603 wins</strong></div>
+          <div class="bar muted" style="--score:42.26%"><span>Allied tactics off</span><strong>1,141 wins</strong></div>
+          <p class="note">Player wins across 2,700 matched starts per setting, spanning all three scenarios. Results describe these starts. Your next game can play out differently.</p>
+          <div class="actions"><a class="btn gold" href="play/networks/#turning-point">Replay a reversal<svg><use href="#icon-arrow"/></svg></a><a class="soft-link" href="play/networks/#teams">Test both armies <svg class="out"><use href="#icon-out"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="logo" href="https://patchling.app/"><img src="mark.svg" alt="" width="31" height="31">Patchling</a>
+      <a href="play/">Play Saltmere</a>
+      <a href="https://github.com/255BITS/patchling-saltmere/releases/tag/edition-2">Download edition 2</a>
+      <a href="https://github.com/255BITS/patchling-saltmere/blob/main/NOTICE.md">Credits</a>
+      <a href="https://255bits.github.io/patchling-examples/gallery.html">More examples <svg class="out"><use href="#icon-out"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="cinema" aria-labelledby="film-title">
+    <div class="film-head"><h2 id="film-title">Film</h2><button class="icon-btn" aria-label="Close film" id="close"><svg><use href="#icon-close"/></svg></button></div>
+    <video controls playsinline preload="none" id="player" aria-label="Game footage"></video>
+    <div class="film-foot"><p id="film-description"></p><a id="download" class="soft-link" download><svg><use href="#icon-download"/></svg>Save MP4</a></div>
+  </dialog>
+</body>
+</html>

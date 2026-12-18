@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "brief",
+      "type": "text",
+      "name": "Art direction",
+      "fields": {
+        "text": "Original widescreen cel animation background for an epic 1990s Japanese fantasy strategy RPG. Painted gouache on board. Sweeping view from a low rise across a contested land at the instant sunlight breaks through a storm. Great receding planes of saturated lapis, verdigris, apricot and amber. A tremendous specific silhouette on the upper third, curling lit cloud edges and a monumental sense of scale. Gentle open shapes and lower contrast in the lower half, room for moving pixel companies to read. Atmospheric depth and clean grouping at small scale. Landscape alone. No figures, UI, type, borders or logos."
+      },
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "paint",
+      "type": "image",
+      "name": "Theater painting",
+      "fields": {
+        "model": "krea/v2/large/text-to-image",
+        "size": "3:2",
+        "variations": "1"
+      },
+      "x": 480,
+      "y": 60,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-paint",
+      "from": {
+        "node": "brief",
+        "port": "text"
+      },
+      "to": {
+        "node": "paint",
+        "port": "prompt"
+      }
+    }
+  ]
+}

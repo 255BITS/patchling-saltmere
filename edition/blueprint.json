@@ -1,0 +1,92 @@
+{
+  "title": "The Bells of Saltmere",
+  "promise": "Be the god who spots the killing shot. Fit Bram's Gull Pin or trust his feet. Choose ground, arrange four companies and watch them fight without orders. Spend Gold on a miracle or save for a promotion. Turn the same foot guard into a mounted rescuer or a living wall. Build the next formation around the people he brought home.",
+  "stakes": "Vey can kill Linn from two hexes away. Ward Linn and the same Vey may swing south to help Holt, three hexes from Maud. If Bram dives north, the bridge lies open. ParticleGAN supplies every intent. Four learned gates weigh the full range of four shared tactics: press, protect, flank or withdraw. An isolated preview gives four learned health forecasts and one objective forecast.",
+  "firstTurn": "Hold Bell Bridge at 20,14 when turn 4 ends or lose. Two free layouts: High Road lets Bram beat Holt there but exposes Linn to Vey. Reed Ford screens Linn from Vey but gives Holt a shortcut to Maud. Switch Open Line to Shield Line free. Before each battle frame both fronts and the goal in a 1.85:1 strip. Scout opens the full field. Party sits beside Shop. Confirm Deploy in the planning window. Keep the bottom edge clear.",
+  "tactics": "Axial starts, 3 troops per ally, 4 per foe. North: Linn (19,13) faces Vey (21,13). South: Maud (18,15) faces Holt (21,15). Bram (19,14) and Odo (18,14) cover both. Vey's hunters seek clear shots. Holt's pikes shove foes off crossings. Kitt's axemen circle shields. Ansel's monks rush to heal or smite. Each of eight commands has independent learned march, fight and escort policies. A guard weighs a strike against his leader's peril.",
+  "counterplay": "Three steps per turn. Adjacent road costs one, reeds two. Wings cross water for one. Horses need dry ground. Pikes reach two and stop a charge. Bows reach three over pikes. Reeds cut arrow damage by two but Fireball burns them at three. Healing reaches two. Shields stop frontal shots but not flanking axes. Shield Line puts a guard across Linn's lane, masking one opening shot she gets in Open Line.",
+  "combat": "Side on, Linn at 6 HP with 3 archers faces Vey at 8 HP with 4 hunters. Four overlapping waves can fill twelve seconds. When the hawk closes, Heart Shot threatens 6 damage. A frontal Shield Leap from one hex blocks 4. Only fighters in reach join. Fixed steps settle footing, movement, contact and survival. Simultaneous hits count against the same living ranks. Arrows outlive their archers. Show each hit, then net HP and survivors.",
+  "spells": "Intervene stays available throughout combat from fight one, even paused. Ward, 1 Gold: glass rings around a living ally, absorbing up to 4 damage this clash. Bram blocked 4 damage. Freeze, 1 Gold: ice cracks shut on a living enemy officer's hands for the next wave. Vey frozen for 1 wave. Shots in flight still land. A white wing rises before Bram's automatic Shield Leap. A gold hawk shuts its beak before Vey's automatic Heart Shot.",
+  "progress": "Start with 5 Gold. Surviving a clash gives 1 XP. Conquest adds 1 XP and 4 Gold. Level 2 at 2 XP opens a 4 Gold fork. Next fight Bram rides to save at two hexes or seals two lanes on foot. Linn separately chooses a running or longer shot. Level 3 at 4 XP offers either next branch for 6 Gold. Hire one follower for 1 Gold up to four. Revival costs 8 Gold. At council preview and confirm or defer. Party keeps earned choices while idle.",
+  "world": "ParticleGAN shapes a scrollable 40 by 28 hex coast. Keep the bell between two banks, a ridge above it and a passable tidal shelf below on every seed. Saffron roofs climb chalk cliffs. Nets cast lace across the ford. Tide lines run beneath faint hex edges. Sharply inked anime cels stride over luminous gouache. Cloud shadows cross fields of moving grain. Keep conquered flags, broken cover and survivors on their exact cells.",
+  "chapters": "Sun at Bell Bridge: hold the arch at turn 4 against Hunter Vey and Pikeman Holt for a forward camp. Rain at Twin Mills: own both mill flags together by turn 6 against Raider Kitt and Priest Ansel to drain the abbey yard. Gale at Gull Abbey: keep the 10 HP bell standing through turn 5 against all four roles to claim the coast. Miss a goal and lose. Either result advances, from the abbey to a fresh coast. New officers replace dead foes.",
+  "lesson": "Hold Bell Bridge at turn 4. Vey can kill Linn. Shield Line costs one shot, no Gold. In battle, Ward on Linn blocks 4 damage for 1 Gold.",
+  "test": "Replay one High Road seed unattended. In Open Line Bram's escort presses, Vey kills Linn and Holt holds. Change only to Shield Line. A guard takes the bolt, Linn breaks Holt's front and Bram holds instead. Buy Knight. Verify riders intercept from two dry hexes where Guard cannot. Check steady names and totals muted at 320 pixels and in short landscape. Isolate all forty models on matched seeds. Trace changed routes, survivors and wins, not scores.",
+  "vista": "The chipped bronze bell from the map hangs huge against a pale noon sky. Its missing wedge throws a moving triangle of sun through the shadow. Shell ropes swing close to the eye. White stone and red fishing nets frame a spacious fighting deck. Beyond it, green tidal pools give way to a silver inlet, chalk headlands, tiny orange sails and successive hazy ridges. Keep the hottest gold for contact.",
+  "silhouettes": "Leave a pocket of sky around each larger officer. Bram the Guard folds behind a tall gull shield, then vaults sideways. Linn the Archer plants wide, her long braid tracing the reverse of her bow. Odo the Mage turns a hollow sun staff around his shoulders. Maud the Cleric swings a great bell from below the knee to breast height. Keep their planted feet, costume accents and steady nameplates recognizable through every change of class.",
+  "effects": "ParticleGAN flight shapes every shot, spell, swing, ward and shard. Bram sweeps a white crescent into a ringing catch. Sparks skip under skidding boots. Linn's string snaps. A hot tip arcs with a thinning tail, spits chips and lights reeds. Fire coils around Odo's wrist, packs into a racing core and blooms on armor. Ash sinks past buckling knees. Maud's bell rolls a widening gold wave of droplets. A wounded ally straightens.",
+  "loss": "Show the killer, finish committed shots, then give a named death three still seconds. Bram kneels beneath his shield. Horns stop. Bram fell. Linn lost her guard. Linn folds over her bow, taking the high strings and fire arrows. Odo's hoop rolls from limp hands. Bass drum and fire cease. Maud sinks sideways, burying her bell. Chimes and healing vanish. A soldier leaves a gap and a changed count. A rout says withdrew.",
+  "layouts": "Mark the chosen layout Active. Bell Bridge: High Road speeds Bram across exposed stone. Reed Ford hides Linn but shortens Holt's march. Twin Mills: Stone Dam links the flags under axe attacks. Orchard Paths shelter separate approaches beyond healing range. Gull Abbey: Choir Steps funnel raiders into single file but give hunters a perch. Cloister Pools screen the bell but divide its defenders around two flooded courts.",
+  "curve": "Issued gear can save Linn. A new Knight can cover both mill approaches from the dam but abbey pikes stop him cold. A planted Sniper can silence Ansel or be caught by Kitt. After defeat survivors rest to full HP, not full ranks. Try sheltered ground from the rear camp. A wiped party can borrow 8 Gold for revival against two future conquests. Keep a viable attack and counter on every seed. Never guarantee a result.",
+  "equipment": "Bram, shield: Gull Pin guards 1 hex farther, Lead Boots stop 1 shove, Arm Brace blocks 2 more damage. Linn, bow: Spyglass adds 1 hex at rest, Oil Flask adds 2 damage in reeds, Twin Quiver adds 1 opening arrow. Odo, staff: Coal Ring adds 2 damage to pikes, Silk Fan burns 1 extra lane, Reed Skis save 1 step in reeds. Maud, bell: Hymnal heals 1 more ally, Pearl Crown adds 2 HP per heal, Censer saves 1 monk per battle. ParticleGAN learns prices of 1 to 4 Gold.",
+  "returns": "One slot each. Gull Pin lets Bram reach Linn from the bell. Spyglass lets Linn outrange Vey. Silk Fan lets Odo scorch a second file. Hymnal lets Maud heal both leads. Save 4 Gold for promotion instead. Party and Shop keep four faces, one selected. Show each item on its wearer, one row with price, effect and shortfall. Inventory marks worn gear and allows free swaps. Death leaves the hex vacant and the kit on its owner's dim portrait.",
+  "initiative": "One learned sequence. Turn 1. Now Linn. Next Holt. Both flanks advance on bright tracks. Dipped flags wait. First arrival reserves a hex. Tied rivals stop short. First wave: Now Vey. Next Odo. Bram intercepts for Linn. Now Bram. Next Odo. His catch lets Linn hold at 19,13 with two archers. Restore that exact tile. Turn 2. Now Holt. Next Maud. Turn 3. Now Maud. Next Bram. Follow actual handoffs, including the rear guard.",
+  "resolution": "First show who held or withdrew on the field. Then give the result four seconds. Victory at Bell Bridge. Bram held the arch. Gained 4 Gold. His shield rises, guards answer, brass swells and the gull crest climbs the arch. His second XP opens Knight or Sentinel at council. Defeat at Bell Bridge. Holt held the arch. Gained 0 Gold. No salute. Bram keeps 1 XP and two surviving guards. Both councils open onto the Twin Mills plan.",
+  "rival": "Vey, 38, a lean woman with a hooked nose, warm olive skin, bright brown eyes and a delighted crooked grin. White hair sweeps up like a breaking wave above a black feathered collar. A huge black crossbow bears two folding gold hawk wings. Bright frontal daylight, painted anime inks. Give the company paintings distinct leads: red-bearded Holt under a forked blue pennant with his pikes, Kitt in a striped axe coat and Ansel in a round ivory hood.",
+  "volley": "Linn and three archers loose as Vey and four hunters fire back. Leave daylight around the saffron scarf and gold hawk. A hot arrow folds a hunter. Odo's fire knocks Vey sideways. In the falling bell shadow one wedge of sun finds Bram's white gull in midleap. Music cuts. The bolt splinters against it in a fan of silver quills. Bram skids, 12 HP to 10. Linn keeps 6 HP, but a second bolt cuts her archers from 3 to 2.",
+  "direction": "Three anchors for the ParticleGAN director. Settle on converging crests beneath the chipped bell. Carry its swing through a half-second dissolve to the same facing ranks. Glide with the decisive catch in one smooth take, both ends visible and names fixed by lane. Hold dead still for a loss. Once boots settle, match back through the bell to the contested hex and its changed flag. Spend no attack under a fade. Reduced motion holds both subjects.",
+  "hero1": "Bram, Guard, man of 32. Painted 1990s anime RPG bust in bright frontal daylight. Warm bronze skin, broad cheekbones, light in both hazel eyes and a fearless lopsided smile. Thick chestnut hair kicks up in three swept tufts. Vermilion coat, ivory shoulder plates and one tall red shield painted with a white diving gull. Lean forward as if already moving to protect someone. Natural warm shadows. No lettering.",
+  "tree1": [
+    "Guard",
+    "Knight",
+    "Sentinel",
+    "Griffin Rider",
+    "Lancer",
+    "Paladin",
+    "Siege Guard"
+  ],
+  "gifts1": "Shield Leap parts guards for a one-hex catch. Knight riders use Ride By to intercept two dry hexes away. Sentinel shieldmen plant Shield Wall across two lanes but cannot pivot. Griffin Rider and hawks use Lift to pluck a friend over a wall. Lancer outriders break ranks with Charge after three straight steps. Paladin squires heal 2 HP on a Holy Block. Siege Guard and ram crew roll Shield Roof over advancing allies.",
+  "kit1": [
+    "Gull Pin",
+    "Lead Boots",
+    "Arm Brace"
+  ],
+  "hero2": "Linn, Archer, woman of 23. Painted 1990s anime RPG bust in bright frontal daylight. Warm freckled tan, high cheeks, pointed chin and bright amber eyes narrowed in a competitive grin. One long black braid springs high and curves like her yew longbow. Saffron scarf over a pine green split tunic with a fitted leather shoulder guard. Keep the bow's elegant hooked tip clear of her face. Natural skin shadows. No lettering.",
+  "tree2": [
+    "Archer",
+    "Scout",
+    "Sniper",
+    "Falconer",
+    "Horse Archer",
+    "Siege Archer",
+    "Wind Archer"
+  ],
+  "gifts2": "Fire Arrow burns a reed screen for the archers behind Linn. Scout runners use Parting Shot during a one-hex retreat. Sniper spotters guide Long Shot four hexes if still. Falconer hawks use Flush to drive a healer out of cover. Horse Archer outriders circle a shield for Side Shot. Siege Archer crews crank Piercing Shot through two ranks. Wind Archer spirits bend Gale Shot around a screen.",
+  "kit2": [
+    "Spyglass",
+    "Oil Flask",
+    "Twin Quiver"
+  ],
+  "hero3": "Odo, Mage, man of 64. Painted 1990s anime RPG bust in bright frontal daylight. Luminous deep brown skin with warm copper undertones, rounded nose, brilliant dark eyes beneath silver brows and an amused half smile. A fan of snowy curls and a short divided beard frame his face. Turquoise mantle over an ochre pleated robe. One brass staff crowned with a hollow sun wheel. Warm natural facial shadows. No lettering.",
+  "tree3": [
+    "Mage",
+    "Fire Mage",
+    "Frost Mage",
+    "Dragon Rider",
+    "Sun Priest",
+    "Ice Knight",
+    "Storm Caller"
+  ],
+  "gifts3": "Apprentices feed Fireball at three hexes. Fire Mage torchbearers lay Fire Wall across a lane for two waves. Frost Mage spirits make an Ice Bridge over one water hex. Dragon Rider and young drakes fly a Fire Sweep along three files. Sun Priest acolytes strip armor with Sunbeam. Ice Knight skaters follow a mounted Rush over frozen water. Storm Caller ravens guide Hail onto two adjacent companies.",
+  "kit3": [
+    "Coal Ring",
+    "Silk Fan",
+    "Reed Skis"
+  ],
+  "hero4": "Maud, Cleric, woman of 47. Painted 1990s anime RPG bust in bright frontal daylight. Warm rosy olive complexion, strong aquiline profile, smile lines and clear dark eyes with twin catchlights. A raised brow and firm little smile suggest absolute confidence. Auburn curls form a broad braided crown. Moss green sleeves and a pearl white embroidered mantle. Carry one great brass handbell with a forked handle. No colored facial light or lettering.",
+  "tree4": [
+    "Cleric",
+    "Priestess",
+    "Bard",
+    "Abbess",
+    "Angel",
+    "War Drummer",
+    "Swan Rider"
+  ],
+  "gifts4": "Monks shelter Mend, restoring 3 HP within two hexes. Priestess sisters add a Blessing that absorbs the next 2 damage after healing. Bard pipers give a healed company one extra step with Quick Step. Abbess nuns plant Sanctuary against one volley. Angel and winged pages fly over walls to catch a fatal strike with Mercy. War Drummer guards beat Rally to halt a retreat. Swan Rider and water birds skim a river to heal both banks with Echo.",
+  "kit4": [
+    "Hymnal",
+    "Pearl Crown",
+    "Censer"
+  ]
+}

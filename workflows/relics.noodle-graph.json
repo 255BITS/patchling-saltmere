@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "source",
+      "type": "upload",
+      "name": "Original illustration",
+      "fields": {},
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "finish",
+      "type": "edit",
+      "name": "Illustrated equipment",
+      "fields": {
+        "model": "nano-banana-3",
+        "size": "1536x1024",
+        "prompt": "One landscape 3:2 production animation sheet of exactly SIX isolated drawings on a completely uniform bright green chroma key background (#00ff00). EXACTLY THREE EQUAL COLUMNS by TWO EQUAL ROWS. Centers at x 16.67%, 50%, 83.33%, y 25%, 75%. Each drawing fully inside its own invisible square with generous empty green gutters at ALL edges. Every single tip and boot fits. No grid lines or lettering. Pure green is only the backdrop. No ground, cast shadow, lettering, divisions, checkerboard, sparkle, scenery or motion effects. All outlines closed. Six unique illustrated treasures for the shop in an original hand-inked 1990s adventure RPG. Follow the ordered names appended to this brief. Left to right in the TOP row, then left to right in the BOTTOM row. One isolated object centered per cell, each with a unique instantly readable bold silhouette. Match the exquisite craftsmanship of the reference's costume. Painted highlights on polished metal, colored enamel, crimson thread, glinting jewel facets, dark brown ink edges, simple expressive volumes, rich bright contrast especially at thumbnail size. All objects completely in frame and well separated. No people or parts of people, no stands, borders, tiles, typography, labels, shadows or extra objects. Absolutely no green on the objects.",
+        "modelOpts": {
+          "resolution": "2k",
+          "output_format": "png"
+        }
+      },
+      "x": 480,
+      "y": 60,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-finish",
+      "from": {
+        "node": "source",
+        "port": "image"
+      },
+      "to": {
+        "node": "finish",
+        "port": "image"
+      }
+    }
+  ]
+}

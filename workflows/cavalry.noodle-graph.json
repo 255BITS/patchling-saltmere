@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "source",
+      "type": "upload",
+      "name": "Original illustration",
+      "fields": {},
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "finish",
+      "type": "edit",
+      "name": "Mounted officer",
+      "fields": {
+        "model": "nano-banana-3",
+        "size": "1536x1024",
+        "prompt": "One landscape 3:2 production animation sheet of exactly SIX isolated drawings on a completely uniform bright green chroma key background (#00ff00). EXACTLY THREE EQUAL COLUMNS by TWO EQUAL ROWS. Centers at x 16.67%, 50%, 83.33%, y 25%, 75%. Each drawing fully inside its own invisible square with generous empty green gutters at ALL edges. Every single tip and boot fits. No grid lines or lettering. Pure green is only the backdrop. No ground, cast shadow, lettering, divisions, checkerboard, sparkle, scenery or motion effects. All outlines closed. Original hand inked 1990s fantasy OVA. Six side views of the SAME adult officer from the reference in full costume ON the specified mount. Ride toward the RIGHT. Show the entire animal in profile, all legs, muzzle, mane, tail, rider, tack and weapon comfortably INSIDE every cell. The subject is one rider firmly seated in the saddle in all six drawings. Paint convincing reins, weight, moving cloth, narrow rim light and rich cel shadows. Correct gait and anatomy for this species. Keep scale constant, ground the hooves on a common baseline. Reading order 1 ready, 2 gathering stride, 3 raise weapon to attack, 4 decisive charge with weapon thrust forward, 5 recoiling from impact, 6 kneeling exhausted with rider leaning forward. No speed lines or effects. ",
+        "modelOpts": {
+          "resolution": "2k",
+          "output_format": "png"
+        }
+      },
+      "x": 480,
+      "y": 60,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-finish",
+      "from": {
+        "node": "source",
+        "port": "image"
+      },
+      "to": {
+        "node": "finish",
+        "port": "image"
+      }
+    }
+  ]
+}

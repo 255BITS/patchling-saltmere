@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "brief",
+      "type": "text",
+      "name": "Art direction",
+      "fields": {
+        "text": "A single original adult fantasy commander. Draw an exceptionally appealing, expressive close-up in hand-inked 1990s Japanese theatrical animation. Sunlit color cel on warm ivory stock. A bright DAYTIME portrait. Soft warm sunlight illuminates the FRONT of the whole face, direct eye contact, both expressive eyes clearly lit with tiny sharp catchlights. Natural human skin in the character's own complexion, rich warm reflected light, lively rosy cheek and ear, honey and warm terracotta shadows, a tiny bright edge on the nose. Fine tapered dark sepia inks. A few windblown locks framing a strong distinctive face, confident linework, curved hair highlights. One unforgettable detail on their collar and a little movement in loose cloth. Tight square head and shoulders with the entire face large, centered and legible even at 48 pixels. Airy pale cream sky behind them. Keep saturated color on fabric and accents. No blue or violet lighting, shadow mask, backlight, silhouette, color wash, text, border, extra people, 3D or pixels."
+      },
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "paint",
+      "type": "image",
+      "name": "Key animation portrait",
+      "fields": {
+        "model": "krea/v2/large/text-to-image",
+        "size": "1:1",
+        "variations": "1"
+      },
+      "x": 480,
+      "y": 60,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-paint",
+      "from": {
+        "node": "brief",
+        "port": "text"
+      },
+      "to": {
+        "node": "paint",
+        "port": "prompt"
+      }
+    }
+  ]
+}

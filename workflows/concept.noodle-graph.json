@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "brief",
+      "type": "text",
+      "name": "Art direction",
+      "fields": {
+        "text": "Original 16-bit fantasy strategy art study with a connected top-down tile landscape, coastlines, crossroads, strongholds and one iconic solid guardian. Hand clustered pixels, limited palette, coherent late afternoon light. No type or interface."
+      },
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "paint",
+      "type": "image",
+      "name": "Optional map concept",
+      "fields": {
+        "model": "bytedance/seedream-v5.5",
+        "size": "1k",
+        "variations": "1"
+      },
+      "x": 480,
+      "y": 60,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-paint",
+      "from": {
+        "node": "brief",
+        "port": "text"
+      },
+      "to": {
+        "node": "paint",
+        "port": "prompt"
+      }
+    }
+  ]
+}

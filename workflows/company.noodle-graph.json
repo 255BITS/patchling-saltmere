@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "source",
+      "type": "upload",
+      "name": "Original illustration",
+      "fields": {},
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "finish",
+      "type": "edit",
+      "name": "Six keyed company poses",
+      "fields": {
+        "model": "nano-banana-3",
+        "size": "1536x1024",
+        "prompt": "One landscape 3:2 production animation sheet of exactly SIX isolated drawings on a completely uniform bright green chroma key background (#00ff00). EXACTLY THREE EQUAL COLUMNS by TWO EQUAL ROWS. Centers at x 16.67%, 50%, 83.33%, y 25%, 75%. Each drawing fully inside its own invisible square with generous empty green gutters at ALL edges. Every single tip and boot fits. No grid lines or lettering. Pure green is only the backdrop. No ground, cast shadow, lettering, divisions, checkerboard, sparkle, scenery or motion effects. All outlines closed. Hand-drawn action cels for a lavish Japanese fantasy war OVA. Same one adult fighter six times, all facing RIGHT in side view. Identical full costume and colors, match the portrait. Six heads tall heroic proportions, expressive face, handsome hands correctly gripping ONE consistent weapon. Clean fine indigo contours varying with weight, deep ink shadows, brilliant narrow rim light and saturated jewel tones. Dramatic billowing cloth. NOT pixel art or 3D. Full bodies at identical scale, no portrait inset. Reading order left to right, then second row. 1 ready with weapon, 2 sprinting forward, 3 winding up for a strike or drawing the bowstring, 4 STRIKING to the right in powerful full extension or releasing, 5 staggering from a blow, 6 deeply bowed on one knee. Keep weapon and hair inside each cell, never cross the gutters. Only borrow the palette and ink technique of the reference. Design a NEW anonymous helmeted conscript with an opaque dark visor and neat simple equipment. No distinctive face, no hero hair or hero accessories. ",
+        "modelOpts": {
+          "resolution": "2k",
+          "output_format": "png"
+        }
+      },
+      "x": 480,
+      "y": 60,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-finish",
+      "from": {
+        "node": "source",
+        "port": "image"
+      },
+      "to": {
+        "node": "finish",
+        "port": "image"
+      }
+    }
+  ]
+}

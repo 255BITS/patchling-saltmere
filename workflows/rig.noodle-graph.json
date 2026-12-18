@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "source",
+      "type": "upload",
+      "name": "Original illustration",
+      "fields": {},
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "finish",
+      "type": "model3d",
+      "name": "Rig and movement clips",
+      "fields": {
+        "model": "speridlabs/idol/max/turbo",
+        "prompt": "",
+        "modelOpts": {
+          "image_type": "synthetic",
+          "enable_pbr": false,
+          "rig": true,
+          "mesh_resolution": 1024,
+          "animations": [
+            "walk",
+            "run",
+            "idle"
+          ]
+        }
+      },
+      "x": 480,
+      "y": 60,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-finish",
+      "from": {
+        "node": "source",
+        "port": "image"
+      },
+      "to": {
+        "node": "finish",
+        "port": "image"
+      }
+    }
+  ]
+}

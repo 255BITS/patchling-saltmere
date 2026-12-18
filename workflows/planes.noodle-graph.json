@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "source",
+      "type": "upload",
+      "name": "Original illustration",
+      "fields": {},
+      "x": 30,
+      "y": 60,
+      "w": 350
+    },
+    {
+      "id": "finish",
+      "type": "edit",
+      "name": "Registered depth planes",
+      "fields": {
+        "model": "nano-banana-3",
+        "size": "1024x1024",
+        "prompt": "Separate the illustration into four aligned full-canvas PNG depth layers back to front. 1 complete opaque sky and distant clouds. 2 the fabric standard behind the officer. 3 the entire intact officer including every hair, face and garment together as one cel. 4 near drifting petals. Fill in hidden areas behind occluders. Transparent pixels outside each upper subject. Preserve the identity, expression, framing, colors and precise registration. No panels, labels, checkerboard, fragments or extra people.",
+        "modelOpts": {
+          "nano_banana_3_mode": "layer-decomposition",
+          "num_layers": 4,
+          "resolution": "1k"
+        }
+      },
+      "x": 480,
+      "y": 60,
+      "w": 350
+    }
+  ],
+  "links": [
+    {
+      "id": "to-finish",
+      "from": {
+        "node": "source",
+        "port": "image"
+      },
+      "to": {
+        "node": "finish",
+        "port": "image"
+      }
+    }
+  ]
+}
