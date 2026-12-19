@@ -1,6 +1,6 @@
 # From brief to browser
 
-[Play Saltmere](https://255bits.github.io/patchling-saltmere/play/) · [Watch the before and after](https://gptdiff.255labs.xyz/examples/saltmere/) · [Try the short scripts](../mini/) · [Build instructions](../README.md)
+[Play Saltmere](https://255bits.github.io/patchling-saltmere/play/) · [Watch the before and after](https://gptdiff.255labs.xyz/examples/saltmere/#fireball) · [Try the short scripts](../mini/) · [Build instructions](../README.md)
 
 You can use a model to invent a game once. The more interesting part is teaching it **how to make the next edition**. Write down the design rules that should survive every run. Separately, describe how to find a weak decision, change it and tell whether the change worked. Keep those instructions and give each run the last playable version.
 
@@ -70,12 +70,13 @@ Take a real observation from [the campaign survey](networks.md). At Twin Mills t
 
 These are proposals. A win rate alone cannot tell you which game feels better. Compare the same decision before and after the change. Keep the edition you prefer and feed its results to the next run.
 
-[![A battle at Bell Bridge](../web/images/gameplay.webp)](https://255bits.github.io/patchling-saltmere/#patch)
-
-
-A wizard shoots across a crowded screen. A player needs to see where the fireball starts, who takes the hit and when the next attacker can move. This is a useful editing goal because you can change the drawing while checking that damage, timing and the target stay the same.
-
 ## Follow one correction
+
+[![The same instant in two builds. Before, Odo’s fireball appears beside his face. After, it leaves the tip of his staff.](../web/images/fireball-release.jpg)](https://255bits.github.io/patchling-saltmere/#patch)
+
+Where did the shot come from? Odo holds his staff at arm’s length, but his fireball starts beside his face. A useful brief is to move the launch point to the staff while keeping the target, damage and timing fixed.
+
+[Compare the two builds](https://255bits.github.io/patchling-saltmere/#patch). **Release** shows the new launch point. Choose **Flight** to see sparks break away from the tail. At **Impact**, look below the burst. The embers fall farther. **Play both** follows the shot at quarter speed.
 
 In the motion pass, [the driver](../run.sh) gathered stage screenshots, measurements and 36 selected source files. Patchling proposed edits in nine files. Of 34 hunks, 30 matched existing text and two created files. Two could not be placed. A hunk is one group of changed lines and its surrounding context.
 
@@ -104,7 +105,7 @@ diff -u edition/flourish.odin "$work/flourish.odin"
 
 The two comparisons should print nothing. [tools/replay.py](../tools/replay.py) runs this test and cleans up its temporary files. With `--compile` it adds the rest of the Odin package, compiles in Bubblewrap and compares the binary with the shipped hash. The two files on their own are only part of a game.
 
-The web example runs the same fixture through [Patchling for JavaScript](https://github.com/255BITS/patchling). It calls `planAnchored(patch, files)`, checks every hunk and hashes the resulting strings with Web Crypto. The toggle uses a separate recording of both renders. For that comparison, only `volley_art.odin` is rolled back. The controller, cape and all other files stay the same. The browser does not compile Odin.
+**Apply patch** runs the same fixture through [Patchling for JavaScript](https://github.com/255BITS/patchling). It calls `planAnchored(patch, files)`, checks every hunk and hashes the resulting strings with Web Crypto. The viewer shows two precompiled builds from [one synchronized recording](../web/compare/compare.js). Only `volley_art.odin` is rolled back in the first build. The controller, cape and all other files stay the same. You can inspect either view before applying the patch.
 
 ## What the two scripts do
 

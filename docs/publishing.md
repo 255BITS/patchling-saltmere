@@ -58,4 +58,8 @@ For the full lab, load the release in a clean studio as described in the [README
 
 [Gameplay](https://255bits.github.io/patchling-saltmere/media/gameplay.mp4), [paired cameras](https://255bits.github.io/patchling-saltmere/media/director.mp4) and [a loss](https://255bits.github.io/patchling-saltmere/media/farewell.mp4) come from the final build. The [trailer](https://255bits.github.io/patchling-saltmere/media/trailer.mp4) is a short edit with a title card. The fifth media file contains the two synchronized fireball views shown in the patch demo.
 
+The [fireball viewer](../web/compare/) reads the upper and lower halves of each frame of `media/spell.mp4` or its WebM counterpart. One camera follows both shots, preserving the changed launch point. The three rows in `matched.webp` are frames 26, 34 and 49 (counting from zero), cropped from the 1152 × 512 master per view. They appear immediately without loading a video. **Full view** uses the entire battlefield.
+
+If you change the viewer, keep the [Patchling guide](https://github.com/255BITS/patchling-py/tree/main/docs/examples/saltmere-media) in sync. It serves the same JavaScript, CSS and stills with local copies of the film named `paired.mp4` and `paired.webm`. Check the stills, the common timeline and the patch button independently. Applying and resetting the patch must leave the selected frame alone.
+
 To record your own campaign after it passes, run `./run.sh --record`, `./run.sh --director` and `./run.sh --farewell`. A loss recording needs an observed loss. The exporter is specific to the reviewed Saltmere snapshot. Review new media, regenerate its manifest and update captions, survey data and examples before publishing a different game.

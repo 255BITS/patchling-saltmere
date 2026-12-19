@@ -81,7 +81,7 @@ def check(page, base):
 
     counts.clear()
     failures.clear()
-    ext = page.locator("#pair").get_attribute("src").rsplit(".", 1)[1]
+    ext = page.locator("#pair").get_attribute("data-src").rsplit(".", 1)[1]
     failures.update({f"spell.{ext}": 1, f"trailer.{ext}": 1, "trailer.vtt": 1})
     page.locator("#motion").click()
     page.wait_for_function("document.querySelector('#pair').currentTime > 0.05")
@@ -108,6 +108,21 @@ def check(page, base):
         "v => v.paused && !v.hasAttribute('src') && v.networkState === v.NETWORK_EMPTY")
     assert not errors, errors
     print("Closing the film canceled the pending retry")
+
+    # A movie outage must still leave the three matched close-ups usable.
+    counts.clear()
+    failures.clear()
+    failures[f"spell.{ext}"] = 99
+    page.reload(wait_until="domcontentloaded")
+    page.locator("#motion").click()
+    page.locator(".sal-readout").filter(has_text="Video unavailable").wait_for()
+    assert counts == {f"spell.{ext}": 3}, counts
+    for beat in ("flight", "impact", "release"):
+        page.locator(f'[data-pose="{beat}"]').click()
+        page.locator(f'[data-beat="{beat}"]:not([data-live])').wait_for()
+    assert counts == {f"spell.{ext}": 3}, counts
+    assert not errors, errors
+    print("All three stills remained available during a persistent movie outage")
 
 
 if __name__ == "__main__":

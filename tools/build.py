@@ -95,6 +95,9 @@ def copy_public_site(out):
         shutil.copyfile(WEB / single, out / single)
     demo = (WEB / "saltmere.js").read_text(encoding="utf-8")
     (out / "saltmere.js").write_text(static_loader(demo, target="demo"), encoding="utf-8")
+    (out / "compare").mkdir()
+    for name in ("compare.css", "compare.js", "matched.webp"):
+        shutil.copyfile(WEB / "compare" / name, out / "compare" / name)
     types = {
         "captions": (".vtt",), "fonts": (".woff2", ".txt"),
         "images": (".webp", ".jpg", ".svg"), "vendor/patchling": (".js",),

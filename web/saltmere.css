@@ -33,7 +33,7 @@ p a,.verify a { color:var(--gold); text-decoration:underline; text-decoration-th
 .wrap { width:min(86%,1230px); margin-inline:auto }
 .skip { position:absolute; top:-100px; z-index:50; background:var(--base); padding:10px 20px }
 .skip:focus { top:10px; left:20px }
-.mast nav, .menu, .logo, .repo, .actions, .btn, .section-head, .soft-link, .eyebrow, .file, #copy, .run, .transport, .film-head, .film-foot, footer .wrap { display:flex; align-items:center }
+.mast nav, .menu, .logo, .repo, .actions, .btn, .section-head, .soft-link, .eyebrow, .file, #copy, .run, .film-head, .film-foot, footer .wrap { display:flex; align-items:center }
 .logo { gap:9px; color:white; font-size:23px; font-weight:760; letter-spacing:-.055em; line-height:1 }
 .eyebrow { color:var(--gold); font-size:13px; line-height:1.3; font-weight:750; text-transform:uppercase; letter-spacing:.18em; gap:10px; margin-bottom:16px }
 .eyebrow svg { width:20px; height:20px }
@@ -162,21 +162,12 @@ time { position:absolute; bottom:11px; right:11px; padding:3px 8px; color:#fff7e
 .case,.how,.research { padding-block:clamp(65px,7vw,105px) }
 .case { background:linear-gradient(145deg,#132439,#0e1c2d); border-block:1px solid var(--edge) }
 .summary { font-size:clamp(18px,1.35vw,20px); margin:18px 0 35px; max-width:69ch }
-.demo { display:grid; grid-template-columns:1.3fr 1fr; border-radius:12px; border:1px solid #ffffff36; background:#07111c; overflow:hidden }
+.demo { display:grid; grid-template-columns:1.65fr 1fr; border-radius:12px; border:1px solid #ffffff36; background:#07111c; overflow:hidden }
 .demo>* { min-width:0 }
-.stage { display:flex; flex-direction:column; justify-content:center; background:#030913 }
-.take { display:block; aspect-ratio:2.25; position:relative; overflow:hidden }
-.take video { width:100%; height:200%; object-fit:fill; display:block }
-.take.patched video { transform:translateY(-50%) }
-.take span { position:absolute; bottom:12px; left:12px; font-weight:700; background:#0d1523eb; padding:3px 10px; border-radius:5px; font-size:14px }
-.take.patched span { background:var(--gold); color:#1a140e }
-.transport { gap:13px; padding:10px 19px 10px 12px; border-top:1px solid var(--edge); color:#c3cbd6; font-size:15px; background:#0b1929 }
+.stage { display:flex; flex-direction:column; justify-content:center; background:#0c1a27 }
+.stage .sal-compare { border-radius:0 }
 .icon-btn { display:grid; place-items:center; color:#fff7ee; width:44px; height:44px; border-radius:100%; flex:none }
 .icon-btn:hover { color:var(--gold); background:#ffffff14 }
-#seek { flex:1; margin:0; min-width:30px; accent-color:var(--gold); cursor:pointer }
-.segments { display:flex; gap:2px; background:#07111c; border-radius:6px; padding:3px }
-.segments button { padding:6px 13px; font-size:14px; border-radius:4px; font-weight:600 }
-.segments [aria-pressed="true"] { color:#ffdc93; background:#293a50 }
 .diff,.terminal { background:#08111e; display:flex; flex-direction:column; border-left:1px solid var(--edge) }
 .file,.run { justify-content:space-between; padding:16px 22px; font-size:14px; font-weight:550; border-bottom:1px solid var(--edge); gap:12px; flex-wrap:wrap }
 .file { background:#ffffff07; color:#edf0f4 }
@@ -247,12 +238,15 @@ footer .logo { margin-right:auto }
   .intro .actions { gap:20px }
   .columns { gap:4% }
   .film h3 { font-size:26px }
-  .demo { grid-template-columns:1.15fr 1fr }
-  .transport small { display:none }
+  .demo { grid-template-columns:1.6fr 1fr }
   .section-head { gap:18px }
   .captain { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:4% }
   .profile { font-size:16px }
   figcaption { font-size:19px }
+}
+@media(max-width:1080px) {
+  .demo { grid-template-columns:1fr }
+  .diff { border-left:0; border-top:1px solid var(--edge) }
 }
 @media(max-width:1000px){
   .wide { width:94% }
@@ -286,11 +280,8 @@ footer .logo { margin-right:auto }
   .film p,.soft-link { font-size:15px }
   .still { aspect-ratio:1.55 }
   .disc { width:44px }
-  .demo,.columns { grid-template-columns:1fr }
-  .columns { gap:32px }
-  .diff { border-left:0; border-top:1px solid var(--edge) }
+  .columns { grid-template-columns:1fr; gap:32px }
   #sample { font-size:14px }
-  .transport small { display:block }
   .research::before { background:linear-gradient(90deg,#061323f5,#071321d1 58%,#09172563) }
   footer .wrap { gap:16px 22px }
   footer .logo { flex-basis:100% }
@@ -367,14 +358,13 @@ footer .logo { margin-right:auto }
   .section-head { justify-content:space-between; gap:6px }
   .section-head h2 { font-size:32px }
   .section-head .soft-link { font-size:13px; gap:5px }
-  .rule,.transport small { display:none }
+  .rule { display:none }
   .file,.run { padding:14px }
   #sample span { padding-inline:13px }
   #sample { font-size:12px }
-  .transport { padding:6px 8px 6px 3px; gap:7px }
-  .segments button { padding:5px 9px; font-size:13px }
-  .take span { font-size:12px; left:7px; bottom:7px }
   .how,.case,.research { padding-block:54px }
+  .case { scroll-margin-top:-54px }
+  .case .summary { margin:10px 0 18px }
   .summary { font-size:17px; margin:15px 0 26px }
   h2 { font-size:39px }
   .columns { margin-top:30px }

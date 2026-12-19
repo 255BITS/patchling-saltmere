@@ -26,7 +26,11 @@ In edition 2 this opening flips from Holt holding the arch to Bram holding it. F
 
 ## Replay the real edit
 
-The [browser example](https://255bits.github.io/patchling-saltmere/#patch) uses Patchling for JavaScript. To run the same saved correction through the Python CLI, use a terminal with Git, Python 3.10+ and [uv](https://docs.astral.sh/uv/).
+[![Before, the fireball appears beside Odo’s face. After, it leaves the tip of his staff.](web/images/fireball-release.jpg)](https://255bits.github.io/patchling-saltmere/#patch)
+
+[Compare the same shot in both builds](https://255bits.github.io/patchling-saltmere/#patch). Pick **Release**, **Flight** or **Impact** to freeze both views, or play them together at quarter speed. **Apply patch** uses Patchling for JavaScript to check all 14 hunks against the original Odin source in your browser.
+
+To run the same saved correction through the Python CLI, use a terminal with Git, Python 3.10+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone --depth 1 https://github.com/255BITS/patchling-saltmere.git
