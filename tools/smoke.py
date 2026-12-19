@@ -55,20 +55,48 @@ def validate(page, root, phone):
         "loop-mobile.svg" if phone else "loop.svg")
     print("  Commander clips, promotions, no-save preview and loop diagram passed")
     assert "burning_core" in page.inner_text("#sample")
+    viewer = page.locator("[data-compare]")
+    assert viewer.locator(".sal-heading b").all_text_contents() == ["Before", "After"]
+    before, after = [pane.bounding_box() for pane in viewer.locator(".sal-crop").all()]
+    assert all(abs(before[key] - after[key]) < 0.1 for key in ("width", "height"))
+    assert after["y" if phone else "x"] > before["y" if phone else "x"]
+    for beat, frame in (("release", 26), ("impact", 49), ("flight", 34)):
+        press(f'[data-pose="{beat}"]')
+        assert page.input_value("#seek") == str(frame)
+        assert viewer.get_attribute("data-beat") == beat
+        assert viewer.get_attribute("data-live") is None
+        assert page.locator("#pair").evaluate("v => v.paused")
+        fits()
+    assert "sparks" in viewer.inner_text().lower()
+    assert page.inner_text("#motion") == "Play both"
+    assert page.locator("#pair").get_attribute("src") is None
+    press(".sal-scale")
+    page.locator("[data-wide][data-live]").wait_for()
+    # A decoder can report success while returning empty frames.
+    assert viewer.locator("canvas").evaluate_all("""panes => {
+        const [before, after] = panes.map(c => c.getContext('2d').getImageData(0, 0, 900, 400).data);
+        return before[3] === 255 && after[3] === 255 && before.some((v, i) => Math.abs(v - after[i]) > 30);
+    }""")
+    press(".sal-scale")
+    assert viewer.get_attribute("data-live") is None
+    page.locator("#seek").press("ArrowRight")
+    page.locator("[data-compare][data-live]").wait_for()
+    assert page.input_value("#seek") == "35"
     press("#apply")
     page.locator("#status.ok").wait_for()
     assert page.inner_text("#status") == "14/14 hunks · both files match"
     assert page.locator("#digests li").count() == 2
-    press("#before")
-    assert page.inner_text("#take-label") == "Before"
-    press("#after")
-    assert page.inner_text("#take-label") == "After"
+    assert page.locator("#pair").evaluate("v => v.paused")
+    assert page.input_value("#seek") == "35"
+    press('[data-pose="release"]')
     press("#motion")
-    page.wait_for_function('document.querySelector("#pair").currentTime>0.05')
+    page.wait_for_function("document.querySelector('[data-playing][data-live]') && document.querySelector('#seek').value > 27")
     press("#motion")
+    assert page.locator("#pair").evaluate("v => v.paused && v.playbackRate === 0.5")
     press("#apply")
-    assert page.locator("#after").is_disabled()
-    print("  Patchling replay and reset passed")
+    assert not page.locator("#digests li").count()
+    assert viewer.locator(".sal-crop").nth(1).is_visible()
+    print("  Matched close-ups, full view, playback, Patchling replay and reset passed")
     fits()
 
     for key, duration in (("trailer", 30), ("gameplay", 123.6), ("director", 14.6), ("farewell", 25.33)):
