@@ -17,6 +17,8 @@ The [MIT license](LICENSE) covers the original source code, shell scripts, promp
 
 ## Recordings
 
-The films use the game's own audio and art. The trailer is a 30-second edit of the Bell Bridge recording with an end card and level adjustment. The four short, silent commander previews are excerpts of that battle. The director film shows a synchronized comparison. Farewell follows a separate run at Gull Abbey. The spell comparison isolates the projectile renderer in two otherwise identical builds. It plays the captured frames at half speed.
+The films use the game's own audio and art. The trailer is a 30-second edit of the Bell Bridge recording with an end card and level adjustment. The four short, silent commander previews are excerpts of that battle. The director film shows a synchronized comparison. Farewell follows a separate run at Gull Abbey.
+
+The spell comparison isolates the projectile renderer in two otherwise identical builds. The paired film encodes the captured frames at half speed. The viewer slows that film by half again for quarter-speed playback. Both views use the same frame and crop. The three still pairs come from the original recording.
 
 Source code, model manifests and instructions are at [255BITS/patchling-saltmere](https://github.com/255BITS/patchling-saltmere).

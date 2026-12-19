@@ -118,50 +118,11 @@ cinema.addEventListener('close', () => {
   player.load();
 });
 
-// Both takes are in one movie, stacked vertically. Selecting a take never
-// changes the clock. The poster shows the same two frames before decoding.
-const seek = $('seek');
 const preferWebM = !player.canPlayType('video/mp4; codecs="avc1.640028"') &&
   player.canPlayType('video/webm; codecs="vp9"');
 const useWebM = preferWebM && document.documentElement.hasAttribute('data-webm');
 const movieURL = url => useWebM ? url.replace(/\.mp4$/, '.webm') : url;
-if (useWebM) pair.src = movieURL(pair.src);
 const icon = id => '<svg aria-hidden="true"><use href="#icon-' + id + '"/></svg>';
-function take(patched) {
-  pair.parentElement.classList.toggle('patched', patched);
-  $('before').setAttribute('aria-pressed', String(!patched));
-  $('after').setAttribute('aria-pressed', String(patched));
-  $('take-label').textContent = patched ? 'After' : 'Before';
-}
-$('before').onclick = () => take(false);
-$('after').onclick = () => take(true);
-function motionLabel() {
-  $('motion').innerHTML = icon(pair.paused ? 'play' : 'pause');
-  $('motion').setAttribute('aria-label', (pair.paused ? 'Play' : 'Pause') + ' comparison clip');
-}
-$('motion').onclick = async () => {
-  if (!pair.paused) return stopClip(pair);
-  try { await startClip(pair); }
-  catch { $('motion').title = 'Cannot play the clip. The still comparison is available.'; }
-};
-pair.addEventListener('play', motionLabel);
-pair.addEventListener('pause', motionLabel);
-pair.addEventListener('timeupdate', () => {
-  if (!pair.paused) seek.value = Math.floor(pair.currentTime * 15);
-});
-function seekFrame() { pair.currentTime = (Number(seek.value) + 0.3) / 15; }
-seek.addEventListener('input', () => {
-  stopClip(pair);
-  if (pair.readyState) seekFrame();
-  else {
-    pair.addEventListener('loadedmetadata', seekFrame, {once:true});
-    if (pair.networkState !== pair.NETWORK_LOADING) pair.load();
-  }
-});
-new IntersectionObserver(entries => {
-  if (!entries[0].isIntersecting) stopClip(pair);
-}).observe(pair);
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopClip(pair); });
 
 // Apply to an allowlisted set of inputs. The patch, preimages and expected
 // hashes all ship with the static site. No model or account is involved.
@@ -213,10 +174,8 @@ async function initReplay() {
     matched = false;
     button.innerHTML = icon('play') + 'Apply patch';
     status.className = '';
-    status.textContent = 'Local replay · no API calls';
+    status.textContent = 'Verify the edit locally';
     $('digests').replaceChildren();
-    $('after').disabled = true;
-    take(false);
   }
   button.onclick = async () => {
     if (matched) return reset();
@@ -245,12 +204,7 @@ async function initReplay() {
       status.className = 'ok';
       status.textContent = plan.hunks.length + '/14 hunks · both files match';
       button.innerHTML = icon('reset') + 'Reset';
-      $('after').disabled = false;
-      take(true);
       matched = true;
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && pair.paused) {
-        startClip(pair).catch(() => {});
-      }
     } catch {
       status.textContent = crypto.subtle ? 'Could not verify this patch. Reload to retry.' : 'Open over HTTPS or localhost to check hashes.';
     } finally { button.disabled = false; }

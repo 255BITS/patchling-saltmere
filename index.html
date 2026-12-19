@@ -18,8 +18,10 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/cinzel-decorative.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="saltmere.css">
-  <script type="module" src="saltmere.js"></script>
+  <link rel="stylesheet" href="saltmere.css?compare=1">
+  <link rel="stylesheet" href="compare/compare.css">
+  <script type="module" src="saltmere.js?compare=1"></script>
+  <script type="module" src="compare/compare.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -161,21 +163,41 @@
       <div class="wrap">
         <p class="eyebrow"><svg><use href="#icon-star"/></svg>Try Patchling</p>
         <h2 id="patch-title">Follow the fireball</h2>
-        <p class="summary">Can you see who took the hit? Apply a saved Patchling edit to two Odin files. Then switch between the two recordings at the same instant.</p>
+        <p class="summary">The patch moves Odo’s fireball from beside his face to the tip of his staff.</p>
         <div class="demo" id="demo">
           <div class="stage">
-            <div class="take">
-              <video id="pair" preload="none" muted playsinline loop poster="images/spell.webp" src="media/spell.mp4" aria-label="Odo’s fireball crossing the courtyard in a recorded comparison"></video>
-              <span id="take-label">Before</span>
-            </div>
-            <div class="transport">
-              <button id="motion" class="icon-btn" aria-label="Play comparison clip" title="Play or pause clip"><svg><use href="#icon-play"/></svg></button>
-              <input id="seek" type="range" aria-label="Comparison frame" min="0" max="63" value="33">
-              <small>½ speed</small>
-              <div class="segments" role="group" aria-label="Choose recorded render">
-                <button id="before" aria-pressed="true">Before</button>
-                <button id="after" aria-pressed="false" disabled>After</button>
+            <div class="sal-compare" data-compare data-beat="release" role="group" aria-label="Odo’s fireball before and after the patch">
+              <div class="sal-controls" hidden>
+                <div class="sal-beats" role="group" aria-label="Freeze on a moment">
+                  <button type="button" aria-pressed="true" data-pose="release">Release</button>
+                  <button type="button" aria-pressed="false" data-pose="flight">Flight</button>
+                  <button type="button" aria-pressed="false" data-pose="impact">Impact</button>
+                </div>
+                <button type="button" class="sal-scale" title="Show the full battlefield">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+                  <span>Full view</span>
+                </button>
               </div>
+              <div class="sal-panes">
+                <div class="sal-pane">
+                  <div class="sal-heading"><b>Before</b><span>Beside Odo’s face</span></div>
+                  <div class="sal-crop" role="img" aria-label="Before the patch, the fireball appears beside Odo’s face."><canvas width="512" height="288" aria-hidden="true"></canvas></div>
+                </div>
+                <div class="sal-pane">
+                  <div class="sal-heading"><b>After</b><span>Above his staff</span></div>
+                  <div class="sal-crop" role="img" aria-label="After the patch, the fireball appears above the tip of Odo’s staff."><canvas width="512" height="288" aria-hidden="true"></canvas></div>
+                </div>
+              </div>
+              <div class="sal-player" hidden>
+                <button id="motion" type="button">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path class="sal-play" d="M4 2 18 10 4 18Z"/><path class="sal-pause" d="M4 2H8V18H4ZM12 2H16V18H12Z"/></svg>
+                  <span>Play both</span>
+                </button>
+                <input id="seek" type="range" aria-label="Compare the same frame" min="19" max="49" value="26" step="1">
+                <span class="sal-speed">¼ speed</span>
+              </div>
+              <div class="sal-readout" role="status"></div>
+              <video id="pair" preload="none" muted playsinline aria-hidden="true" data-src="media/spell.mp4"></video>
             </div>
           </div>
           <div class="diff">
@@ -183,13 +205,13 @@
             <pre aria-label="Excerpt from the patch" tabindex="0"><code id="sample">Loading the saved edit…</code></pre>
             <div class="run">
               <button class="btn gold" id="apply" disabled><svg><use href="#icon-play"/></svg>Apply patch</button>
-              <output id="status" aria-live="polite">Local replay · no API calls</output>
+              <output id="status" aria-live="polite">Verify the edit locally</output>
             </div>
           </div>
         </div>
         <details class="verify"><summary>What exactly changed?</summary>
           <p>The original proposal covered nine files. Patchling matched 32 hunks but found stale context in one file and a mismatched deletion in another. The build loop supplied the diagnostics and current files to GPT-6.3 Astra. Its smaller follow-up is the patch above.</p>
-          <p><code>volley_art.odin</code> changes the launch point, burning core and impact. <code>flourish.odin</code> also lets a promoted officer’s cape follow their heading. The recording isolates the projectile renderer. Both clips use the same battle, camera, weights and ticks. Only the version of <code>volley_art.odin</code> differs.</p>
+          <p><code>volley_art.odin</code> changes the launch point, burning core and impact. <code>flourish.odin</code> also lets a promoted officer’s cape follow their heading. The close-ups use the same 4.5× magnification and framing in both halves. The recording isolates the projectile renderer. Both clips use the same battle, camera, weights and ticks. Only the version of <code>volley_art.odin</code> differs.</p>
           <p>The button calls Patchling’s JavaScript <code>planAnchored</code> and compares SHA-256 digests. The footage comes from two precompiled Odin builds. To check the Python CLI and recompile the game yourself, <a href="https://github.com/255BITS/patchling-saltmere#replay-the-real-edit">run the local replay</a>.</p>
           <ul id="digests"></ul>
         </details>
