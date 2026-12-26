@@ -5336,7 +5336,7 @@ venv="$PWD/.isekai/venv"
     # Pin the tested CLI, including its offline matcher and merge flags.
     patchling=${PATCHLING_SOURCE:-"patchling @ https://github.com/255BITS/patchling-py/archive/e88cbb6b85c2c2f016aa437f84862b76406394d1.tar.gz"}
     uv pip install --python "$venv/bin/python" --torch-backend cpu --link-mode copy \
-        "$patchling" openai==3.68.0 python-dotenv==1.2.4 \
+        "$patchling" openai==3.72.0 python-dotenv==1.2.4 \
         particlegan==0.18.0 torch==2.15.0 playwright==1.66.0 \
         nanoodle==0.9.2 pillow==13.0.0 wasmtime==51.0.0 imageio-ffmpeg==0.8.2
     "$venv/bin/patchling" --version
